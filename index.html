@@ -78,14 +78,15 @@
 
 
 /* ============================================================
-   1. BASIS & GRID-STRUKTUR (Bild 2 Look)
+   1. BASIS & GRID-STRUKTUR
    ============================================================ */
 body { 
     font-family: 'Segoe UI', 'Oswald', sans-serif; 
     background: #1a1a1a; 
     color: white; 
-    padding: 20px; 
+    padding: 15px; 
     margin: 0;
+    box-sizing: border-box; 
 }
 
 :root {
@@ -96,46 +97,238 @@ body {
 }
 
 /* Das Haupt-Grid */
-#plan-container, .grid { 
-    display: grid; 
-    grid-template-columns: 120px repeat(5, 1fr); 
-    gap: 2px; 
-    max-width: 1000px; 
+#plan-container, .grid {  
+    display: grid;  
+    grid-template-columns: 120px repeat(5, 1fr);  
+    gap: 2px;  
+    max-width: 1000px;  
     margin: auto;
+    margin-top: 107px !important; /* Platz für die fixierten Leisten oben */
     pointer-events: auto;
+    box-sizing: border-box;
 }
 
 
+
+
 /* ============================================================
-   2. NAVIGATION & STICKY CONTROLS (CLEAN LOOK - FINAL)
+   KOPFBEREICH, NAVIGATION & DATUMSZEILE (KOMPLETT-KAPITEL)
    ============================================================ */
-.date-control {
+
+/* 1. Haupt-Kopfzeile (Fixiert oben, exakt bündig auf PC & Handy) */
+.app-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
     max-width: 1000px;
-    margin: 0 auto;
-    padding: 10px 0;
-    background: #1a1a1a;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    box-sizing: border-box;
+    z-index: 60;
+    
+    /* Perfekte Fixierung und Ausrichtung für alle Bildschirmgrößen */
+    position: fixed;
+    top: 15px; /* Passt sich perfekt an das 15px Body-Padding an */
+    left: 50%;
+    transform: translateX(-50%);
+    /* width: 100% minus den linken/rechten Body-Abstand auf Handys */
+    width: calc(100% - 30px); 
 }
 
-.nav-section { display: flex; align-items: center; gap: 8px; } /* Gap leicht reduziert für mehr Platz */
-.nav-left { flex: 1; justify-content: flex-start; }
-.nav-center { flex: 2; justify-content: center; gap: 6px; }
-.nav-right { flex: 1; justify-content: flex-end; }
-.nav-group { display: flex; gap: 5px; }
+.header-left, .header-center, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
-/* Buttons & Container - Clean & Uniform */
-.nav-btn, .refresh-btn, .date-container { 
-    height: 40px; 
-    background: #262626; 
-    border: 1px solid #333; 
+/* Logo-Container (Ganz links oben) */
+.app-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-weight: bold;
     color: #e67e22;
-    border-radius: 8px; 
+    font-size: 16px;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+.app-logo:hover {
+    background: #2d2d2d;
+    border-color: #e67e22;
+}
+
+/* Haupt-Navigationslinks */
+.header-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    height: 36px;
+    box-sizing: border-box;
+}
+
+.header-nav-link .material-symbols-outlined {
+    font-size: 18px;
+    color: #888;
+    transition: color 0.2s;
+    margin-right: 0px !important;
+}
+
+.header-nav-link:hover {
+    color: #eee;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.header-nav-link:hover .material-symbols-outlined {
+    color: #e67e22;
+}
+
+.header-nav-link.active {
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
+}
+
+.header-nav-link.active .material-symbols-outlined {
+    color: #e67e22;
+}
+
+/* Rechte Symbole im Header (User-Avatar, Chat, Refresh, News) */
+.header-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #e67e22;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    
+    /* WICHTIG: Erlaubt dem Badge, sich exakt an diesem Button auszurichten */
+    position: relative; 
+}
+
+.header-icon-btn:hover {
+    background: #2d2d2d;
+    border-color: #e67e22;
+}
+
+.header-icon-btn .material-symbols-outlined {
+    font-size: 18px;
+    color: #e67e22;
+    margin: 0;
+}
+
+/* Badge (Oranger Punkt für ungelesene News / Chat-Nachrichten) */
+.header-icon-btn .badge,
+.news-btn-premium .badge, 
+.chat-btn-premium .badge {
+    position: absolute; 
+    top: -3px; 
+    right: -3px; 
+    width: 9px; 
+    height: 9px;
+    background: #e67e22; 
+    border-radius: 50%; 
+    border: 2px solid #1a1a1a;
+    box-shadow: 0 0 8px rgba(230, 126, 34, 0.6);
+    pointer-events: none; /* Verhindert Klick-Blockaden auf dem Punkt */
+}
+
+
+
+    
+/* Benutzer-Initialen-Button */
+.user-avatar-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #eee;
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+.user-avatar-btn:hover {
+    background: #2d2d2d;
+    border-color: #e67e22;
+}
+
+
+/* 2. Datumszeile & Navigations-Controls */
+.date-control {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 6px; 
+    margin-bottom: 2px; 
+    padding: 11px 12px;
+    background-color: #333333 !important; 
+    border: 1px solid #444; 
+    border-radius: 0; 
+    box-sizing: border-box;
+    
+    /* Fixierung und identische responsive Ausrichtung wie der Header */
+    position: fixed;
+    top: 53px; /* Exakt unter der Kopfzeile */
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+    z-index: 55; 
+}
+
+.nav-section { 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+}
+
+.nav-left, .nav-center, .nav-right { 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.nav-group { 
+    display: flex; 
+    gap: 5px; 
+}
+
+.nav-btn, .refresh-btn, .date-container { 
+    height: 38px; 
+    background: #262626; 
+    border: 1px solid #444; 
+    color: #e67e22;
+    border-radius: 4px; 
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -144,18 +337,17 @@ body {
     cursor: pointer;
 }
 
-.nav-btn, .refresh-btn { width: 40px; }
+.nav-btn, .refresh-btn { width: 38px; }
 .nav-btn:hover, .refresh-btn:hover, .date-container:hover { 
-    background: #2d2d2d; 
+    background: #333; 
     border-color: #e67e22; 
 }
 
-/* Spezielles Styling für den neuen Datum-Button */
 .date-container {
-    padding: 0 10px; /* Reduziert für mobile Ansicht */
+    padding: 0 10px;
     gap: 6px;
     font-family: inherit;
-    font-size: 13px; /* Etwas kleiner für mehr Platz */
+    font-size: 13px;
 }
 
 .date-container span:first-child {
@@ -163,25 +355,23 @@ body {
     font-weight: 500;
 }
 
-/* Zentrierung aller Icons */
 .nav-btn .material-symbols-outlined, 
 .refresh-btn .material-symbols-outlined,
 .date-container .material-symbols-outlined,
 .news-btn-premium .material-symbols-outlined,
-.chat-btn-premium .material-symbols-outlined { /* Chat Icon hinzugefügt */
-    font-size: 20px; /* Icon-Grösse minimal verkleinert für besseren Flow auf Mobile */
+.chat-btn-premium .material-symbols-outlined {
+    font-size: 20px;
     color: #e67e22;
     margin: 0;
     transition: color 0.2s;
 }
 
-/* Der alte DatePicker-Indicator (versteckt) */
 #datePicker { 
     display: none; 
     pointer-events: none; 
 }
 
-/* News & Chat Button Premium Style - Einheitlich & Platzsparend */
+/* News & Chat Button Premium Style */
 .news-btn-premium, .chat-btn-premium {
     display: flex;
     align-items: center;
@@ -189,10 +379,10 @@ body {
     background: #262626;
     border: 1px solid #333;
     border-radius: 8px;
-    padding: 0 8px; /* Padding reduziert, macht den Button schmaler */
-    gap: 5px; /* Abstand zwischen Icon und Text */
+    padding: 0 8px;
+    gap: 5px;
     cursor: pointer;
-    height: 40px;
+    height: 38px;
     position: relative;
     transition: all 0.2s;
 }
@@ -203,10 +393,10 @@ body {
 
 .news-btn-premium .btn-text, .chat-btn-premium .btn-text {
     color: #eee; 
-    font-size: 12px; /* Schrift etwas kleiner, um Breite zu sparen */
-    letter-spacing: 0.5px; /* Weniger Abstand zwischen den Buchstaben */
+    font-size: 12px;
+    letter-spacing: 0.5px;
     font-weight: 400;
-    margin: 0; /* Margin entfernt, da wir 'gap' auf dem Container nutzen */
+    margin: 0;
 }
 
 .news-btn-premium .badge, .chat-btn-premium .badge {
@@ -221,6 +411,92 @@ body {
     box-shadow: 0 0 8px rgba(230, 126, 34, 0.6);
 }
 
+
+/* 3. Dropdown-Menüs & Overlays */
+.header-nav-container {
+    position: relative;
+    display: inline-block;
+}
+
+.app-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(1.5px);
+    z-index: 58;
+    display: none;
+}
+
+.header-dropdown-menu {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    background: #222;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    width: max-content;
+    min-width: 100%;
+    z-index: 70;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: dropdownFadeIn 0.15s ease;
+}
+
+@keyframes dropdownFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    color: #ddd;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+    border-bottom: 1px solid #2c2c2c;
+}
+
+.header-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.header-dropdown-item:hover {
+    background: #2a2a2a;
+    color: #e67e22;
+}
+
+.header-dropdown-item .material-symbols-outlined {
+    font-size: 18px;
+    color: #e67e22;
+}
+
+
+
+/* ============================================================
+   SCHWARZER HINTERGRUND-BLOCK (VERSTECKT DIE SCROLLENDE TABELLE)
+   ============================================================ */
+.header-scroll-overlay {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 122px; 
+    background-color: #1a1a1a; 
+    z-index: 45; 
+    pointer-events: false; 
+}
+    
+    
 
 /* ============================================================
    KALENDER MODAL DESIGN (FINAL MIT NAVIGATION)
@@ -4085,6 +4361,11 @@ input.stellvertretung-input {
     }
 }
     
+
+   
+
+
+
     
 </style>
 
@@ -4139,190 +4420,204 @@ input.stellvertretung-input {
     </div>
 </div>
 
+
+    
+
+<!-- ============================================================
+     1. ZEILE: HAUPT-KOPFZEILE (LOGO, NAVIGATION & PROFIL)
+     ============================================================ -->
+
+ <!-- Unsichtbarer, schwarzer Deckungs-Bereich für das Scrollen -->
+<div class="header-scroll-overlay"></div>   
     
     
-  <div class="date-control">
-    <div class="nav-section nav-left">
-    <!-- News-Button -->
-    <div id="news-btn-container" style="display: none;">
-        <div class="news-btn-premium" onclick="refreshAndShowNews()">
-            <span class="btn-text">NEWS</span>
-            <span class="material-symbols-outlined bell-icon">notifications</span>
-            <div id="news-dot" class="badge" style="display: none;"></div>
+<div class="app-header">
+    <!-- Links: Logo & Hauptmenü-Links -->
+    <div class="header-left">
+        <!-- Logo mit icon-512.png (Aktualisiert bei Klick die Seite) -->
+        <a href="#" class="app-logo" onclick="location.reload(); return false;" title="Seite aktualisieren">
+            <img src="icon-512.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+        </a>
+
+        <!-- UNTERRICHT MIT DROPDOWN-MENÜ -->
+        <div class="header-nav-container">
+            <button class="header-nav-link" id="stundenplan-menu-btn" onclick="toggleHeaderDropdown('stundenplan-dropdown', event)">
+                <span class="material-symbols-outlined">calendar_month</span>
+                <span>UNTERRICHT</span>
+            </button>
+
+            <!-- Das Dropdown-Menü unterhalb des Stundenplan-Buttons -->
+            <div id="stundenplan-dropdown" class="header-dropdown-menu">
+                <div class="header-dropdown-item" onclick="openStellvertretung(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">person_search</span> 
+                    <span>Stellvertretung suchen</span>
+                </div>
+                <div class="header-dropdown-item" onclick="oeffneVertretungsDialog(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">swap_horiz</span> 
+                    <span>Stellvertretung eintragen</span>
+                </div>
+                <div class="header-dropdown-item" onclick="startAddMode(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">add_circle</span> 
+                    <span>Lektion hinzufügen</span>
+                </div>
+                <div class="header-dropdown-item" onclick="startRemoveMode(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">remove_circle</span> 
+                    <span>Lektion entfernen</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEAM MIT DROPDOWN-MENÜ -->
+        <div class="header-nav-container">
+            <button class="header-nav-link" id="team-menu-btn" onclick="toggleHeaderDropdown('team-dropdown', event)">
+                <span class="material-symbols-outlined">groups</span>
+                <span>TEAM</span>
+            </button>
+
+            <!-- Das Dropdown-Menü unterhalb des Team-Buttons -->
+            <div id="team-dropdown" class="header-dropdown-menu">
+                <div class="header-dropdown-item" onclick="openTeamkasse(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">payments</span> 
+                    <span>Teamkasse</span>
+                </div>
+                <div class="header-dropdown-item" onclick="openIdeen(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">lightbulb</span> 
+                    <span>Ideenbrett</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFRASTRUKTUR MIT DROPDOWN-MENÜ -->
+        <div class="header-nav-container">
+            <button class="header-nav-link" id="infrastruktur-menu-btn" onclick="toggleHeaderDropdown('infrastruktur-dropdown', event)">
+                <span class="material-symbols-outlined">domain</span>
+                <span>INFRASTRUKTUR</span>
+            </button>
+
+            <!-- Das Dropdown-Menü unterhalb des Infrastruktur-Buttons -->
+            <div id="infrastruktur-dropdown" class="header-dropdown-menu">
+                <div class="header-dropdown-item" onclick="openBanner(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">campaign</span> 
+                    <span>Bannermeldung</span>
+                </div>
+                <div class="header-dropdown-item" onclick="openMeldungen(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">build</span> 
+                    <span>Meldungen (Defekte)</span>
+                </div>
+                <div class="header-dropdown-item" onclick="openKruecken(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">accessible</span> 
+                    <span>Krücken</span>
+                </div>
+                <div class="header-dropdown-item" onclick="openApotheke(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">medical_services</span> 
+                    <span>Apotheke</span>
+                </div>
+                <div class="header-dropdown-item" onclick="openMaterialWunsche(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">inventory_2</span> 
+                    <span>Materialwünsche</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LINKS MIT DROPDOWN-MENÜ (Mit OneNote-Links zuoberst & dynamischem Container) -->
+        <div class="header-nav-container">
+            <button class="header-nav-link" id="links-menu-btn" onclick="toggleHeaderDropdown('links-dropdown', event)">
+                <span class="material-symbols-outlined">link</span>
+                <span>LINKS</span>
+            </button>
+
+            <!-- Das Dropdown-Menü unterhalb des Links-Buttons -->
+            <div id="links-dropdown" class="header-dropdown-menu">
+                <!-- Statischer OneNote-Eintrag zuoberst -->
+                <div class="header-dropdown-item" onclick="openOneNoteSettingsModal(); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">menu_book</span> 
+                    <span>OneNote-Links</span>
+                </div>
+
+                <!-- Trennlinie -->
+                <div style="height: 1px; background: #333; margin: 4px 0;"></div>
+
+                <!-- Dynamischer Container für weitere Links -->
+                <div id="links-container" style="display: flex; flex-direction: column; width: 100%;"></div>
+            </div>
         </div>
     </div>
 
-    <!-- Chat-Button (jetzt exakt gleich aufgebaut: Text zuerst, Icon rechts) -->
-    <div id="chat-btn-container" style="display: none;">
-        <div class="chat-btn-premium" onclick="openChat()">
-            <span class="btn-text">CHAT</span>
+    <!-- Rechts: News, Chat, Refresh & Profil -->
+    <div class="header-right">
+        <!-- News-Button -->
+        <button class="header-icon-btn" id="news-btn-container" onclick="refreshAndShowNews()" title="Neuigkeiten anzeigen" style="display: none;">
+            <span class="material-symbols-outlined">notifications</span>
+            <div id="news-dot" class="badge" style="display: none;"></div>
+        </button>
+        
+        <!-- Chat Schnellzugriff -->
+        <button class="header-icon-btn" id="chat-btn-container" onclick="openChat()" title="Chat öffnen" style="display: none;">
             <span class="material-symbols-outlined">chat</span>
             <div id="chat-dot" class="badge" style="display: none;"></div>
+        </button>
+
+        <!-- BENUTZER-AVATAR / PROFIL MIT DROPDOWN -->
+        <div class="header-nav-container">
+            <button class="header-icon-btn" id="header-user-avatar-container" onclick="toggleHeaderDropdown('user-dropdown', event)" title="Angemeldet">
+                <span class="material-symbols-outlined">run_circle</span>
+            </button>
+
+            <!-- Das Dropdown-Menü unterhalb des Avatar-Buttons (nach links ausgerichtet) -->
+            <div id="user-dropdown" class="header-dropdown-menu" style="right: 0; left: auto;">
+                <div class="header-dropdown-item" onclick="triggerLogout(event); closeAllHeaderDropdowns();">
+                    <span class="material-symbols-outlined">logout</span> 
+                    <span>Abmelden</span>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
-    <div class="nav-section nav-center">
-        <div class="nav-group">
-            <button class="nav-btn" onclick="changeDate(-7)" title="1 Woche zurück">
-                <span class="material-symbols-outlined">keyboard_double_arrow_left</span>
-            </button>
-            <button id="prev-day" class="nav-btn" onclick="changeDate(-1)" title="1 Tag zurück">
-                <span class="material-symbols-outlined">chevron_left</span>
-            </button>
-        </div>
-        
-        <button class="nav-btn" onclick="goToToday()" title="Heute">
-            <span class="material-symbols-outlined">home</span>
-        </button>
-        
-        <button class="date-container" onclick="openCalendar()">
-            <span id="date-display">...</span>
-            <span class="material-symbols-outlined">calendar_today</span>
-        </button>
-        <input type="date" id="datePicker" onchange="changeDayAndLoad(this.value); updateDateText(this.value)" style="display: none;">
-        
-        <div class="nav-group">
-            <button id="next-day" class="nav-btn" onclick="changeDate(1)" title="1 Tag vor">
-                <span class="material-symbols-outlined">chevron_right</span>
-            </button>
-            <button class="nav-btn" onclick="changeDate(7)" title="1 Woche vor">
-                <span class="material-symbols-outlined">keyboard_double_arrow_right</span>
-            </button>
-        </div>
-    </div>
-
-    <div class="nav-section nav-right">
-        <button class="refresh-btn" id="menu-trigger" onclick="toggleExtraMenu(event)" title="Mehr Optionen">
-            <span class="material-symbols-outlined">menu</span>
-        </button>
-
-        <button class="refresh-btn" onclick="changeDayAndLoad(document.getElementById('datePicker').value, 'refresh')" title="Aktualisieren">
-            <span class="material-symbols-outlined">refresh</span>
-        </button>
-    </div>
-</div>
-
+<!-- Globales Backdrop-Overlay für die Kopfzeilen-Dropdowns -->
+<div id="app-backdrop" class="app-backdrop" onclick="closeAllHeaderDropdowns()"></div>
 
 
     
-<div id="extra-menu" class="extra-menu-panel" style="display: none;">
+<!-- ============================================================
+     KOMPAKTE DATUMS-NAVIGATION (ERSETZT DIE ALTE TEXTZEILE)
+     ============================================================ -->
+<div class="date-control">
+    <!-- Linke Gruppe: 1 Woche zurück & 1 Tag zurück -->
+    <div class="nav-group" style="display: flex; gap: 5px;">
+        <button id="prev-week" class="nav-btn" onclick="changeDate(-7)" title="1 Woche zurück">
+            <span class="material-symbols-outlined">keyboard_double_arrow_left</span>
+        </button>
+        <button id="prev-day" class="nav-btn" onclick="changeDate(-1)" title="1 Tag zurück">
+            <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+    </div>
     
-    <!-- 📅 Kategorie 1: Unterricht -->
-    <div class="menu-category">
-        <div class="menu-category-header" onclick="toggleCategory(this, event)">
-            <span>
-                <span class="material-symbols-outlined arrow-icon">expand_more</span>
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin: 0 8px;">school</span>Unterricht
-            </span>
-        </div>
-        <div class="category-submenu">
-            <div class="category-submenu-inner">
-                <div class="menu-item" onclick="startAddMode()">
-                    <span class="material-symbols-outlined">add_circle</span> Lektion hinzufügen
-                </div>
-                <div class="menu-item" onclick="oeffneVertretungsDialog()">
-                    <span class="material-symbols-outlined">swap_horiz</span> Vertretung eintragen
-                </div>
-                <div class="menu-item" onclick="openBanner()">
-                    <span class="material-symbols-outlined">campaign</span> Bannermeldungen
-                </div>
-                <div class="menu-item" onclick="openMaterialWunsche()">
-                    <span class="material-symbols-outlined">inventory_2</span> Materialwünsche
-                </div>
-                <!-- 🆕 NEU: OneNote-Einstellungen aufrufen -->
-                <div class="menu-item" onclick="openOneNoteSettingsModal()">
-                    <span class="material-symbols-outlined">menu_book</span> OneNote-Links
-                </div>
-            </div>
-        </div>
+    <!-- Heute-Button -->
+    <button class="nav-btn" onclick="goToToday()" title="Heute">
+        <span class="material-symbols-outlined">home</span>
+    </button>
+    
+    <!-- Datum-Button inklusive Wochentag -->
+    <button class="date-container" onclick="openCalendar()" style="display: flex; align-items: center; gap: 8px; padding: 0 12px; cursor: pointer;">
+        <span id="date-display" style="font-size: 14px; font-weight: 500; color: #fff;">...</span>
+        <span class="material-symbols-outlined" style="font-size: 18px; color: #e67e22;">calendar_today</span>
+    </button>
+    
+    <!-- Das unsichtbare Date-Input -->
+    <input type="date" id="datePicker" onchange="changeDayAndLoad(this.value); updateDateText(this.value)" style="display: none;">
+    
+    <!-- Rechte Gruppe: 1 Tag vor & 1 Woche vor -->
+    <div class="nav-group" style="display: flex; gap: 5px;">
+        <button id="next-day" class="nav-btn" onclick="changeDate(1)" title="1 Tag vor">
+            <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+        <button class="nav-btn" onclick="changeDate(7)" title="1 Woche vor">
+            <span class="material-symbols-outlined">keyboard_double_arrow_right</span>
+        </button>
     </div>
-
-    <hr class="menu-divider">
-
-    <!-- 🤝 Kategorie 2: Team -->
-    <div class="menu-category">
-        <div class="menu-category-header" onclick="toggleCategory(this, event)">
-            <span>
-                <span class="material-symbols-outlined arrow-icon">expand_more</span>
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin: 0 8px;">group</span>Team
-            </span>
-        </div>
-        <div class="category-submenu">
-            <div class="category-submenu-inner">
-                <div class="menu-item" onclick="openTeamkasse()">
-                    <span class="material-symbols-outlined">payments</span> Teamkasse
-                </div>
-                <div class="menu-item" onclick="openStellvertretung()">
-                    <span class="material-symbols-outlined">person_search</span> Stellvertretung
-                </div>
-                <div class="menu-item" onclick="openIdeen()">
-                    <span class="material-symbols-outlined">emoji_objects</span> Ideenbrett
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <hr class="menu-divider">
-
-    <!-- 🏗️ Kategorie 3: Infrastruktur -->
-    <div class="menu-category">
-        <div class="menu-category-header" onclick="toggleCategory(this, event)">
-            <span>
-                <span class="material-symbols-outlined arrow-icon">expand_more</span>
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin: 0 8px;">apartment</span>Infrastruktur
-            </span>
-        </div>
-        <div class="category-submenu">
-            <div class="category-submenu-inner">
-                <div class="menu-item" onclick="openMeldungen()">
-                    <span class="material-symbols-outlined">build</span> Meldungen (Defekte)
-                </div>
-                <div class="menu-item" onclick="openKruecken()">
-                    <span class="material-symbols-outlined">accessible</span> Krücken
-                </div>
-                <div class="menu-item" onclick="openApotheke()">
-                    <span class="material-symbols-outlined">medical_services</span> Apotheke
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <hr class="menu-divider">
-
-    <!-- 🔗 Kategorie 4: Links (Lädt die Links dynamisch direkt ins Untermenü) -->
-    <div class="menu-category">
-        <div class="menu-category-header" onclick="toggleCategory(this, event)">
-            <span>
-                <span class="material-symbols-outlined arrow-icon">expand_more</span>
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin: 0 8px;">link</span>Links
-            </span>
-        </div>
-        <div class="category-submenu">
-            <div class="category-submenu-inner" id="links-container">
-                <!-- Deine Links werden hier dynamisch per JavaScript eingefügt -->
-            </div>
-        </div>
-    </div>
-
-    <hr class="menu-divider">
-
-    <!-- 🚪 Kategorie 5: Abmelden -->
-    <div class="menu-category">
-        <div class="menu-category-header" onclick="triggerLogout(event)" style="cursor: pointer;">
-            <span>
-                <!-- Unsichtbarer Platzhalter, damit es bündig mit den Pfeilen der anderen Kategorien ausgerichtet ist -->
-                <span class="material-symbols-outlined arrow-icon" style="visibility: hidden;">expand_more</span>
-                <span class="material-symbols-outlined" style="vertical-align: middle; font-size: 18px; margin: 0 8px;">logout</span>Abmelden
-            </span>
-        </div>
-    </div>
-
 </div>
 
-
-<!-- Dezenter Backdrop fürs Zusatzmenü -->
-<div id="menu-backdrop" class="menu-backdrop" onclick="closeExtraMenuViaBackdrop()" style="display: none;"></div>
 
 
     
@@ -5199,7 +5494,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         pruefeAusrichtung();
 
-        // Datum initialisieren
+        // Datum initialisieren und Wochentag im UI anzeigen
         const now = new Date();
         const localDateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         
@@ -5242,7 +5537,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             await Promise.all([
                 window.initSperrzeitenCache(),
                 window.initTeachersCache(),
-                loadOneNotePathsFromSupabase() // <--- GENAU HIER EINFÜGEN (Komma in der Zeile darüber nicht vergessen!)
+                loadOneNotePathsFromSupabase()
             ]);
         } catch (cacheErr) {
             console.warn("⚠️ Caches konnten nicht geladen werden:", cacheErr);
@@ -5948,13 +6243,15 @@ document.addEventListener('DOMContentLoaded', () => {
     
 
 /* ============================================================
-    ZENTRALE EVENT-DELEGATION (Inkl. OneNote master_db & teachers Integration)
-    ============================================================ */
+   ZENTRALE EVENT-DELEGATION (Inkl. OneNote master_db & teachers Integration)
+   ============================================================ */
+
+// Globaler Timeout für Einfach-/Doppelklick-Erkennung
+let clickTimeout = null; 
+
 const planContainer = document.getElementById('plan-container');
 
 if (planContainer) {
-    let clickTimeout = null;
-
     // 1. RECHTSKLICK: Kopieren
     planContainer.addEventListener('contextmenu', function(e) {
         if (window.moveMode) return;
@@ -6022,118 +6319,127 @@ if (planContainer) {
             }
         }, 250);
     });
-
-    // 3. DOPPELKLICK: Entweder allgemeines Notizbuch (auf Header) oder Klassen-Link (auf Box)
-    planContainer.addEventListener('dblclick', async function(e) {
-        if (window.moveMode) {
-            e.stopPropagation();
-            return;
-        }
-
-        // Den wartenden Einfachklick-Timer löschen
-        if (clickTimeout) {
-            clearTimeout(clickTimeout);
-            clickTimeout = null;
-        }
-
-        // --- FALL A: Doppelklick auf die Datums-/Header-Zeile (.header-row) ---
-        const headerRow = e.target.closest('.box.header-row');
-        if (headerRow) {
-            e.stopPropagation();
-
-            let aktuellerUser = localStorage.getItem('userKuerzel') || "";
-            aktuellerUser = String(aktuellerUser || "").trim().toLowerCase();
-            if (!aktuellerUser) return;
-
-            try {
-                // Allgemeines Notizbuch aus der teachers-Tabelle laden (Korrektur: Spalte 'lehrer')
-                const { data, error } = await window.supabaseClient
-                    .from('teachers')
-                    .select('notizbuch')
-                    .ilike('lehrer', `%${aktuellerUser}%`)
-                    .single();
-
-                if (error || !data || !data.notizbuch) return;
-
-                let generalUrl = data.notizbuch.trim();
-                if (!generalUrl) return;
-
-                // URL/Protokoll intelligent öffnen
-                if (generalUrl.toLowerCase().startsWith('http://') || generalUrl.toLowerCase().startsWith('https://') || generalUrl.toLowerCase().startsWith('www.')) {
-                    if (generalUrl.toLowerCase().startsWith('www.')) {
-                        generalUrl = 'https://' + generalUrl;
-                    }
-                    const a = document.createElement('a');
-                    a.href = generalUrl;
-                    a.target = '_blank';
-                    a.rel = 'noopener noreferrer';
-                    document.body.appendChild(a);
-                    setTimeout(() => {
-                        a.click();
-                        document.body.removeChild(a);
-                    }, 10);
-                } else {
-                    if (!generalUrl.toLowerCase().startsWith('onenote:')) {
-                        generalUrl = `onenote:${generalUrl}`;
-                    }
-                    window.location.href = generalUrl;
-                }
-            } catch (err) {
-                console.error("Fehler beim Öffnen des allgemeinen Notizbuchs:", err);
-            }
-            return;
-        }
-
-        // --- FALL B: Doppelklick auf eine normale Unterrichtsbox ---
-        const box = e.target.closest('.box:not(.zeit-box):not(.header-row)');
-        if (!box) return;
-
-        const isMine = box.classList.contains('is-mine');
-        const isStv = box.classList.contains('is-stv');
-        const canEdit = isMine || isStv;
-
-        // WICHTIG: Wenn es nicht deine Box ist -> Sofort abbrechen!
-        if (!canEdit) return;
-
-        e.stopPropagation(); // Verhindert unerwünschte Nebeneffekte
-
-        // 1. Klasse aus der Box auslesen
-        const klasse = box.querySelector('.klasse-label')?.innerText.trim() || "";
-        if (!klasse) return;
-
-        // 2. Pfad aus dem Cache (master_db) holen
-        const savedPaths = window.oneNotePaths || {};
-        const targetPath = savedPaths[klasse];
-
-        if (!targetPath) return;
-
-        let finalUrl = targetPath.trim();
-        if (!finalUrl) return;
-
-        // 3. Unterscheiden zwischen Web-Link und App-Protokoll
-        if (finalUrl.toLowerCase().startsWith('http://') || finalUrl.toLowerCase().startsWith('https://') || finalUrl.toLowerCase().startsWith('www.')) {
-            if (finalUrl.toLowerCase().startsWith('www.')) {
-                finalUrl = 'https://' + finalUrl;
-            }
-
-            const a = document.createElement('a');
-            a.href = finalUrl;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            document.body.appendChild(a);
-            
-            setTimeout(() => {
-                a.click();
-                document.body.removeChild(a);
-            }, 10);
-        } else {
-            if (!finalUrl.toLowerCase().startsWith('onenote:')) {
-                finalUrl = `onenote:${finalUrl}`;
-            }
-            window.location.href = finalUrl;
-        }
-    });
 }
+
+// 3. DOPPELKLICK: Globaler Listener für Datumszeile (.date-control) & Unterrichtsboxen
+document.addEventListener('dblclick', async function(e) {
+    if (window.moveMode) {
+        e.stopPropagation();
+        return;
+    }
+
+    // WICHTIG: Wenn auf Buttons, Inputs, Links oder Steuerelemente geklickt wird -> sofort abbrechen!
+    if (e.target.closest('button, input, a, .nav-btn, .refresh-btn, .date-container, .header-icon-btn, .user-avatar-btn')) {
+        return;
+    }
+
+    // Den wartenden Einfachklick-Timer löschen
+    if (clickTimeout) {
+        clearTimeout(clickTimeout);
+        clickTimeout = null;
+    }
+
+    // --- FALL A: Doppelklick auf die fixierte Datumszeile (.date-control) (freie Fläche) ---
+    const dateControl = e.target.closest('.date-control');
+    if (dateControl) {
+        e.stopPropagation();
+
+        let aktuellerUser = localStorage.getItem('userKuerzel') || "";
+        aktuellerUser = String(aktuellerUser || "").trim().toLowerCase();
+        if (!aktuellerUser) return;
+
+        try {
+            // Allgemeines Notizbuch aus der teachers-Tabelle laden
+            const { data, error } = await window.supabaseClient
+                .from('teachers')
+                .select('notizbuch')
+                .ilike('lehrer', `%${aktuellerUser}%`)
+                .single();
+
+            if (error || !data || !data.notizbuch) return;
+
+            let generalUrl = data.notizbuch.trim();
+            if (!generalUrl) return;
+
+            // URL/Protokoll intelligent öffnen
+            if (generalUrl.toLowerCase().startsWith('http://') || generalUrl.toLowerCase().startsWith('https://') || generalUrl.toLowerCase().startsWith('www.')) {
+                if (generalUrl.toLowerCase().startsWith('www.')) {
+                    generalUrl = 'https://' + generalUrl;
+                }
+                const a = document.createElement('a');
+                a.href = generalUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                setTimeout(() => {
+                    a.click();
+                    document.body.removeChild(a);
+                }, 10);
+            } else {
+                if (!generalUrl.toLowerCase().startsWith('onenote:')) {
+                    generalUrl = `onenote:${generalUrl}`;
+                }
+                window.location.href = generalUrl;
+            }
+        } catch (err) {
+            console.error("Fehler beim Öffnen des allgemeinen Notizbuchs:", err);
+        }
+        return;
+    }
+
+    // --- FALL B: Doppelklick auf eine normale Unterrichtsbox im Plan ---
+    const box = e.target.closest('.box:not(.zeit-box):not(.header-row)');
+    if (!box) return;
+
+    // Prüfen, ob der Event innerhalb des planContainers passiert ist
+    const activePlanContainer = document.getElementById('plan-container') || document.querySelector('.grid');
+    if (activePlanContainer && !activePlanContainer.contains(box)) return;
+
+    const isMine = box.classList.contains('is-mine');
+    const isStv = box.classList.contains('is-stv');
+    const canEdit = isMine || isStv;
+
+    // Wenn es nicht deine Box ist -> Abbrechen!
+    if (!canEdit) return;
+
+    e.stopPropagation(); // Verhindert unerwünschte Nebeneffekte
+
+    // 1. Klasse aus der Box auslesen
+    const klasse = box.querySelector('.klasse-label')?.innerText.trim() || "";
+    if (!klasse) return;
+
+    // 2. Pfad aus dem Cache (master_db) holen
+    const savedPaths = window.oneNotePaths || {};
+    const targetPath = savedPaths[klasse];
+
+    if (!targetPath) return;
+
+    let finalUrl = targetPath.trim();
+    if (!finalUrl) return;
+
+    // 3. Unterscheiden zwischen Web-Link und App-Protokoll
+    if (finalUrl.toLowerCase().startsWith('http://') || finalUrl.toLowerCase().startsWith('https://') || finalUrl.toLowerCase().startsWith('www.')) {
+        if (finalUrl.toLowerCase().startsWith('www.')) {
+            finalUrl = 'https://' + finalUrl;
+        }
+
+        const a = document.createElement('a');
+        a.href = finalUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        
+        setTimeout(() => {
+            a.click();
+            document.body.removeChild(a);
+        }, 10);
+    } else {
+        if (!finalUrl.toLowerCase().startsWith('onenote:')) {
+            finalUrl = `onenote:${finalUrl}`;
+        }
+        window.location.href = finalUrl;
+    }
+});
 
 
 /* ============================================================
@@ -6286,7 +6592,9 @@ window.goToToday = (mode = 'day') => {
     }
 };
 
-// Korrektur: Die Sichtbarkeit im updateNavButtons muss auch auf <= heute prüfen
+/* ============================================================
+   AKTUALISIERUNG DER NAVIGATIONS-BUTTONS (SICHTBARKEIT)
+   ============================================================ */
 function updateNavButtons() {
     const dp = document.getElementById('datePicker');
     if (!dp || !dp.value) return;
@@ -6296,30 +6604,27 @@ function updateNavButtons() {
     const heute = new Date();
     heute.setHours(0, 0, 0, 0);
 
-    // 1. Tag-Buttons (1 Tag zurück)
-    // Erscheint erst, wenn wir weiter als HEUTE sind
+    // 1. Tag-Button (1 Tag zurück / #prev-day)
+    // Erscheint erst, wenn das Picker-Datum größer als HEUTE ist
     const prevDayBtn = document.getElementById('prev-day');
     if (prevDayBtn) {
-        prevDayBtn.style.visibility = (pickerDate > heute) ? 'visible' : 'hidden';
+        prevDayBtn.style.display = (pickerDate > heute) ? 'flex' : 'none';
     }
 
-    // 2. Wochen-Buttons (1 Woche zurück)
+    // 2. Wochen-Button (1 Woche zurück / #prev-week)
     // Erscheint erst, wenn das Picker-Datum mindestens 7 Tage in der Zukunft liegt
     const siebenTageInMs = 7 * 24 * 60 * 60 * 1000;
     const istMindestensEineWocheVor = (pickerDate.getTime() - heute.getTime()) >= siebenTageInMs;
 
-    document.querySelectorAll('.nav-group:first-child .nav-btn').forEach(btn => {
-        const onclickAttr = btn.getAttribute('onclick') || "";
-        if (onclickAttr.includes('-7')) {
-            // Zeige nur, wenn wir mindestens 7 Tage in der Zukunft sind
-            btn.style.visibility = istMindestensEineWocheVor ? 'visible' : 'hidden';
-        }
-    });
+    const prevWeekBtn = document.getElementById('prev-week');
+    if (prevWeekBtn) {
+        prevWeekBtn.style.display = istMindestensEineWocheVor ? 'flex' : 'none';
+    }
 }
 
 /* ============================================================
-   KALENDER MODAL LOGIK
-   ============================================================ */
+    KALENDER MODAL LOGIK
+    ============================================================ */
 
 window.openCalendar = function(offset = 0) {
     const modal = document.getElementById('calendar-modal');
@@ -6380,6 +6685,7 @@ window.openCalendar = function(offset = 0) {
         } else {
             dayBtn.onclick = () => {
                 dp.value = dateStr;
+                // Sofort den Text im Header inklusive Wochentag aktualisieren!
                 if (typeof updateDateText === 'function') updateDateText(dateStr);
                 if (typeof updateNavButtons === 'function') updateNavButtons();
                 if (typeof changeDayAndLoad === 'function') changeDayAndLoad(dateStr, 'day');
@@ -6388,7 +6694,7 @@ window.openCalendar = function(offset = 0) {
         }
         grid.appendChild(dayBtn);
     }
-};       
+};
       
 window.closeCalendar = function() {
     const modal = document.getElementById('calendar-modal');
@@ -6396,16 +6702,22 @@ window.closeCalendar = function() {
 };
 
 /**
- * Aktualisiert den Text im Datum-Button-Container
+ * Aktualisiert den Text im Datum-Button-Container inklusive Wochentag
  */
 window.updateDateText = (dateValue) => {
     const display = document.getElementById('date-display');
     if (display && dateValue) {
-        const [y, m, d] = dateValue.split('-');
-        display.innerText = `${d}.${m}.${y}`;
+        const parts = dateValue.split('-');
+        if (parts.length !== 3) return;
+        
+        // Datumsobjekt erzeugen (Jahr, Monat-1, Tag)
+        const dateObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+        
+        // Formatierung mit langem Wochentag (z.B. "Montag, 09.11.2026")
+        const options = { weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit' };
+        display.innerText = dateObj.toLocaleDateString('de-DE', options);
     }
 };
-
     
 
 /* ============================================================
@@ -6477,10 +6789,9 @@ window.loadPlan = async function(isExplicitUserAction = false) {
 
     try {
         const [y, m, d] = dateVal.split('-');
-        const dbFormatDate = `${d}.${m}.${y}`; // Für die Header-Anzeige und die Map
+        const dbFormatDate = `${d}.${m}.${y}`; // Für die Map
 
         // --- SPERRZEITEN-PRÜFUNG AUS DEM LOKALEN CACHE ---
-        // Prüft nun korrekt mit dem DD.MM.YYYY-Format der sperrzeitenMap
         const sperrzeitGrund = window.sperrzeitenMap && window.sperrzeitenMap[dbFormatDate] ? window.sperrzeitenMap[dbFormatDate] : "";
 
         if (sperrzeitGrund) {
@@ -6643,14 +6954,17 @@ window.loadPlan = async function(isExplicitUserAction = false) {
         
         const zeiten = ["07:15 - 08:00", "08:05 - 08:50", "08:55 - 09:40", "10:00 - 10:45", "10:50 - 11:35", "11:40 - 12:25", "12:50 - 13:35", "13:40 - 14:25", "14:30 - 15:15", "15:35 - 16:20", "16:25 - 17:10", "17:15 - 18:00"];
 
-        let html = `<div class="box header-row" style="grid-column: span 6;"><span>${aktuellerWochentag}, ${dbFormatDate}</span></div>`;
+        const eigenerRaumFarbe = (typeof CUSTOM_RAUM_FARBE !== 'undefined') ? CUSTOM_RAUM_FARBE : '#6b1d29';
+        const eigenerRaumTextFarbe = (typeof CUSTOM_RAUM_TEXT_FARBE !== 'undefined') ? CUSTOM_RAUM_TEXT_FARBE : '#f7e6e8';
+
+        let html = "";
 
         zeiten.forEach((zeitStr, rowIndex) => {
             if (rowIndex + 1 === 4 || rowIndex + 1 === 10) html += `<div class="divider-thin" style="grid-column: span 6;"></div>`;
             if (rowIndex + 1 === 7) html += `<div class="divider-thick" style="grid-column: span 6;"></div>`;
             html += `<div class="box zeit-box">${zeitStr}</div>`;
             
-            for(let i = 1; i <= 5; i++) {
+            for (let i = 1; i <= 5; i++) {
                 const absoluteSlot = (rowIndex * 5) + i; 
                 const slotData = plan[absoluteSlot] || {};
                 
@@ -6705,15 +7019,36 @@ window.loadPlan = async function(isExplicitUserAction = false) {
                 const isMyBooking = (safeUserKuerzel !== "" && (istMeinVerfasser || istMeinLehrer || istMeinStvVerfasser || bracketUser === safeUserKuerzel));
                 const canEdit = isMyClass || isMyBooking;
                 
-                const hallenObj = (window.hallenConfig && window.hallenConfig[halle]) ? window.hallenConfig[halle] : null;
-                const bgFarbe = (hallenObj && !isAusfall) ? (hallenObj.color || hallenObj.farbe || '') : '';
+                const cleanHalle = halle.trim();
+                let bgFarbe = '';
+                let txtFarbe = '';
+
+                if (!isAusfall && cleanHalle) {
+                    const hallenObj = (window.hallenConfig && window.hallenConfig[cleanHalle])
+                        ? window.hallenConfig[cleanHalle]
+                        : (window.hallenConfig
+                            ? window.hallenConfig[Object.keys(window.hallenConfig).find(k => k.toLowerCase() === cleanHalle.toLowerCase())]
+                            : null);
+
+                    if (hallenObj) {
+                        bgFarbe = hallenObj.color || hallenObj.farbe || '';
+                    } else if (typeof window.getRaumFarbe === 'function') {
+                        bgFarbe = window.getRaumFarbe(cleanHalle) || eigenerRaumFarbe;
+                        if (bgFarbe === eigenerRaumFarbe) {
+                            txtFarbe = eigenerRaumTextFarbe;
+                        }
+                    } else {
+                        bgFarbe = eigenerRaumFarbe;
+                        txtFarbe = eigenerRaumTextFarbe;
+                    }
+                }
                 
                 const borderClass = isStvBox ? "is-stv" : (canEdit ? "is-mine" : "not-mine");
                 const classList = ["box", isKlasseLeer ? "empty" : "", borderClass, isAusfall ? "ausfall-mode" : ""].filter(Boolean).join(" ");
                 
                 html += `
                 <div class="${classList}" data-slot="${absoluteSlot}" data-time="${zeitStr}" 
-                       style="background-color: ${bgFarbe}; cursor: ${canEdit ? 'pointer' : 'default'}; position: relative;">
+                       style="${bgFarbe ? `background-color: ${bgFarbe};` : ''} ${txtFarbe ? `color: ${txtFarbe};` : ''} cursor: ${canEdit ? 'pointer' : 'default'}; position: relative;">
                        <div class="klasse-label">${klasse}</div>
                        <div class="lehrer-info">${lehrer}</div>
                        <div class="halle-label">${halle}</div>
@@ -6725,6 +7060,11 @@ window.loadPlan = async function(isExplicitUserAction = false) {
         });
         
         container.innerHTML = html;
+
+        // Aktualisiert den Text im neuen Datums-Button inklusive Wochentag
+        if (typeof updateDateText === 'function') {
+            updateDateText(dateVal);
+        }
 
         container.querySelectorAll('.box:not(.zeit-box):not(.header-row)').forEach(box => {
             const slot = box.getAttribute('data-slot');
@@ -6944,6 +7284,9 @@ window.syncPlan = async function() {
         }
         const safeUserKuerzel = String(rawUserKuerzel).trim().toLowerCase();
 
+        const eigenerRaumFarbe = (typeof CUSTOM_RAUM_FARBE !== 'undefined') ? CUSTOM_RAUM_FARBE : '#6b1d29';
+        const eigenerRaumTextFarbe = (typeof CUSTOM_RAUM_TEXT_FARBE !== 'undefined') ? CUSTOM_RAUM_TEXT_FARBE : '#f7e6e8';
+
         Object.keys(newPlan).forEach(slot => {
             const slotData = newPlan[slot] || {};
             const box = container.querySelector(`[data-slot="${slot}"]`);
@@ -6986,12 +7329,34 @@ window.syncPlan = async function() {
             const isMyClass = !isKlasseLeer && myClasses.some(c => String(c).trim().toLowerCase() === klasse.trim().toLowerCase());
             const canEdit = isMyClass || isMyBooking;
             
-            const hallenObj = (window.hallenConfig && window.hallenConfig[halle]) ? window.hallenConfig[halle] : null;
-            const bgFarbe = (hallenObj && !isAusfall) ? (hallenObj.color || hallenObj.farbe || '') : '';
+            const cleanHalle = halle.trim();
+            let bgFarbe = '';
+            let txtFarbe = '';
+
+            if (!isAusfall && cleanHalle) {
+                const hallenObj = (window.hallenConfig && window.hallenConfig[cleanHalle])
+                    ? window.hallenConfig[cleanHalle]
+                    : (window.hallenConfig
+                        ? window.hallenConfig[Object.keys(window.hallenConfig).find(k => k.toLowerCase() === cleanHalle.toLowerCase())]
+                        : null);
+
+                if (hallenObj) {
+                    bgFarbe = hallenObj.color || hallenObj.farbe || '';
+                } else if (typeof window.getRaumFarbe === 'function') {
+                    bgFarbe = window.getRaumFarbe(cleanHalle) || eigenerRaumFarbe;
+                    if (bgFarbe === eigenerRaumFarbe) {
+                        txtFarbe = eigenerRaumTextFarbe;
+                    }
+                } else {
+                    bgFarbe = eigenerRaumFarbe;
+                    txtFarbe = eigenerRaumTextFarbe;
+                }
+            }
 
             const borderClass = isStvBox ? "is-stv" : (canEdit ? "is-mine" : "not-mine");
             box.className = ["box", isKlasseLeer ? "empty" : "", borderClass, isAusfall ? "ausfall-mode" : ""].filter(Boolean).join(" ");
             box.style.backgroundColor = bgFarbe;
+            box.style.color = txtFarbe;
             box.style.cursor = canEdit ? 'pointer' : 'default';
 
             const klassenEl = box.querySelector('.klasse-label');
@@ -8346,9 +8711,30 @@ function executePayloads(payloadArray, onCompleteVisuals) {
     
 
 /* ============================================================
-   10.2. HALLE RESERVIEREN
+   10.2. HALLE RESERVIEREN (Inkl. eigener Räumlichkeit & Weinrot)
    ============================================================ */
 
+const CUSTOM_RAUM_FARBE = '#6b1d29';     // Weinrot für frei eingetragene Räume
+const CUSTOM_RAUM_TEXT_FARBE = '#f7e6e8'; // Helle, gut lesbare Schrift auf Weinrot
+
+window.getRaumFarbe = function(raumName) {
+    const cleanName = (raumName || "").trim();
+    if (!cleanName || cleanName === "Ausfall") return "";
+
+    if (window.hallenConfig) {
+        if (window.hallenConfig[cleanName]?.color) {
+            return window.hallenConfig[cleanName].color;
+        }
+        const matchedKey = Object.keys(window.hallenConfig).find(
+            k => k.toLowerCase() === cleanName.toLowerCase()
+        );
+        if (matchedKey && window.hallenConfig[matchedKey]?.color) {
+            return window.hallenConfig[matchedKey].color;
+        }
+    }
+
+    return CUSTOM_RAUM_FARBE;
+};
 
 window.initHallenConfig = async function() {
     try {
@@ -8379,7 +8765,6 @@ window.initHallenConfig = async function() {
         return {};
     }
 };
-    
 
 function handleReservationUI(time, slot, klasse) {
     const modalContainer = document.querySelector('.eigenesmenu-container');
@@ -8398,6 +8783,9 @@ function handleReservationUI(time, slot, klasse) {
     }
 
     const aktuelleHalleInBox = window.currentEditBox?.querySelector('.halle-label')?.innerText.trim() || "";
+    const istEigenerRaumAktiv = aktuelleHalleInBox !== "" &&
+        aktuelleHalleInBox !== "---" &&
+        (!window.hallenConfig || !Object.keys(window.hallenConfig).some(k => k.toLowerCase() === aktuelleHalleInBox.toLowerCase()));
     
     // Logik für besetzte Hallen
     const currentSlot = parseInt(slot);
@@ -8478,6 +8866,20 @@ function handleReservationUI(time, slot, klasse) {
         }
     });
 
+    // Eigene Räumlichkeit ganz unten im selben Button-Stil (Übernahme per Enter)
+    html += `
+        <div class="hallen-option-wrapper ${istEigenerRaumAktiv ? 'selected' : ''}">
+            <div class="opt-locker ${istEigenerRaumAktiv ? 'active' : ''}" onclick="document.getElementById('custom-raum-input')?.focus()">
+                <span class="material-symbols-outlined" style="margin-right: 12px;">edit_location_alt</span>
+                <input type="text"
+                       id="custom-raum-input"
+                       placeholder="Eigene Räumlichkeit eintragen..."
+                       value="${istEigenerRaumAktiv ? aktuelleHalleInBox.replace(/"/g, '&quot;') : ''}"
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();window.applyCustomHalleSelection('${time}','${slot}','${klasse}',this);}"
+                       style="flex: 1; min-width: 0; background: transparent; color: inherit; border: none; outline: none; font: inherit; padding: 0;" />
+            </div>
+        </div>`;
+
     html += `</div></div>`;
 
     if (typeof renderFooter === 'function') {
@@ -8492,6 +8894,20 @@ function handleReservationUI(time, slot, klasse) {
     if (header) modalContainer.appendChild(header);
     modalContainer.insertAdjacentHTML('beforeend', html);
 }
+
+window.applyCustomHalleSelection = function(time, slot, klasse, triggerEl) {
+    const inputEl = document.getElementById('custom-raum-input');
+    const wrapperEl = triggerEl ? (triggerEl.closest('.hallen-option-wrapper') || triggerEl) : null;
+    if (!inputEl || !wrapperEl) return;
+
+    const eigenerRaum = inputEl.value.trim();
+    if (!eigenerRaum) {
+        inputEl.focus();
+        return;
+    }
+
+    window.applyHalleSelection(eigenerRaum, time, slot, klasse, wrapperEl, '');
+};
     
 // --- GLOBALE VARIABLEN UND FUNKTIONEN ---
 window.currentSaveController = null;
@@ -8521,7 +8937,7 @@ window.applyHalleSelection = async function(neueHalle, time, slot, klasse, btn, 
                 .lte('slot', endSlot);
 
             if (!error && aktuelleBuchungen) {
-                const gewählteHalleLower = neueHalle.trim().toLowerCase();
+                const gewaehlteHalleLower = neueHalle.trim().toLowerCase();
                 let istBereitsVergeben = false;
                 let belegtDurch = "";
 
@@ -8533,9 +8949,9 @@ window.applyHalleSelection = async function(neueHalle, time, slot, klasse, btn, 
                     if (hBestehend === "" || hBestehend === "ausfall" || hBestehend === "beendet") return;
 
                     const teileBestehend = hBestehend.split('+').map(p => p.trim());
-                    const teileGewählt = gewählteHalleLower.split('+').map(p => p.trim());
+                    const teileGewaehlt = gewaehlteHalleLower.split('+').map(p => p.trim());
 
-                    const kollidiert = teileGewählt.some(gw => teileBestehend.includes(gw));
+                    const kollidiert = teileGewaehlt.some(gw => teileBestehend.includes(gw));
                     if (kollidiert) {
                         istBereitsVergeben = true;
                         belegtDurch = eintrag.verfasser || "Anderer";
@@ -8543,15 +8959,7 @@ window.applyHalleSelection = async function(neueHalle, time, slot, klasse, btn, 
                 });
 
                 if (istBereitsVergeben) {
-                    alert(`🛑 Kollision! Diese Halle (oder ein Teil davon) wurde soeben von ${belegtDurch} reserviert.`);
-                    
-                    // Menü sofort schließen und echten Stand neu laden
-                    if (typeof closeEditor === 'function') closeEditor();
-                    const dp = document.getElementById('datePicker');
-                    if (typeof changeDayAndLoad === 'function' && dp) {
-                        await changeDayAndLoad(dp.value);
-                    }
-                    return; // ABBRUCH! Kein Speichern, keine Doppelbelegung.
+                    alert(`Achtung! Du wirst diese Räumlichkeit mit ${belegtDurch} teilen!`);
                 }
             }
         } catch (err) {
@@ -8615,11 +9023,14 @@ window.applyHalleSelection = async function(neueHalle, time, slot, klasse, btn, 
             if (zugewieseneHalle === "Ausfall") {
                 box.classList.add('ausfall-mode');
                 box.style.backgroundColor = "";
+                box.style.color = "";
+            } else if (!zugewieseneHalle) {
+                box.style.backgroundColor = "";
+                box.style.color = "";
             } else {
-                const farbe = (zugewieseneHalle !== "" && window.hallenConfig && window.hallenConfig[zugewieseneHalle]) 
-                            ? window.hallenConfig[zugewieseneHalle].color 
-                            : "";
+                const farbe = window.getRaumFarbe(zugewieseneHalle);
                 box.style.backgroundColor = farbe;
+                box.style.color = (farbe === CUSTOM_RAUM_FARBE) ? CUSTOM_RAUM_TEXT_FARBE : "";
             }
 
             // Icon-Logik (fix/lock)
@@ -8665,7 +9076,6 @@ window.applyHalleSelection = async function(neueHalle, time, slot, klasse, btn, 
         }
     }
 };
-
     
 /* ============================================================
    10.3. MATERIAL BUCHEN
@@ -14036,6 +14446,221 @@ window.cancelAddMode = function() {
 };
     
 
+/* ============================================================
+   LEKTION ENTFERNEN (Interaktionsmodus + Rückfrage + DB-Reset)
+   ============================================================ */
+
+window.removeLektionFuerTag = async function(time = "", slot = "", klasse = "", box = null) {
+    const dp = document.getElementById('datePicker');
+    const targetDate = dp?.value || new Date().toISOString().split('T')[0];
+
+    const targetBox = box || window.currentEditBox || (slot ? document.querySelector(`[data-slot="${slot}"]`) : null);
+    const slotNum = parseInt(slot || targetBox?.getAttribute('data-slot') || "0", 10);
+
+    if (!slotNum || slotNum < 1 || slotNum > 60) {
+        console.warn("Kein gültiger Slot zum Entfernen gefunden.");
+        return;
+    }
+
+    let rawUserKuerzel = "";
+    if (typeof userKuerzel === 'string' && userKuerzel.trim() !== "") {
+        rawUserKuerzel = userKuerzel;
+    } else if (typeof window.userKuerzel === 'string' && window.userKuerzel.trim() !== "") {
+        rawUserKuerzel = window.userKuerzel;
+    } else {
+        const el = document.getElementById('userKuerzel');
+        rawUserKuerzel = el ? (el.value || "") : "";
+    }
+    const safeUserKuerzel = String(rawUserKuerzel).trim();
+
+    if (typeof supabaseClient !== 'undefined') {
+        const { data: existing, error: fetchErr } = await supabaseClient
+            .from('buchungen_db')
+            .select('id')
+            .eq('datum', targetDate)
+            .eq('slot', slotNum);
+
+        if (fetchErr) {
+            console.error("Fehler beim Prüfen von buchungen_db:", fetchErr);
+            return;
+        }
+
+        const dbPayload = {
+            datum: targetDate,
+            slot: slotNum,
+            klasse: "verschoben",
+            halle: "",
+            typ: "",
+            verfasser: safeUserKuerzel,
+            kommentar: "",
+            material: "",
+            details: "",
+            weitergabe: null
+        };
+
+        const { error: saveErr } = (existing && existing.length > 0)
+            ? await supabaseClient.from('buchungen_db').update(dbPayload).eq('datum', targetDate).eq('slot', slotNum)
+            : await supabaseClient.from('buchungen_db').insert([dbPayload]);
+
+        if (saveErr) {
+            console.error("Fehler beim Speichern von 'verschoben':", saveErr);
+            return;
+        }
+    }
+
+    if (window.lastPlanData && window.lastPlanData[slotNum]) {
+        window.lastPlanData[slotNum] = {
+            klasse: "",
+            lehrer: "",
+            halle: "",
+            typ: "",
+            verfasser: "",
+            kommentar: "",
+            material: "",
+            details: "",
+            weitergabe: null
+        };
+    }
+
+    const boxToClear = targetBox || document.querySelector(`[data-slot="${slotNum}"]`);
+    if (boxToClear) {
+        boxToClear.className = "box empty not-mine";
+        boxToClear.style.backgroundColor = "";
+        boxToClear.style.color = "";
+        boxToClear.style.outline = "";
+        boxToClear.style.outlineOffset = "";
+        boxToClear.style.cursor = "default";
+        boxToClear.dataset.lastManualUpdate = Date.now().toString();
+
+        const klassenEl = boxToClear.querySelector('.klasse-label');
+        const lehrerEl = boxToClear.querySelector('.lehrer-info');
+        const halleEl = boxToClear.querySelector('.halle-label');
+        const lockEl = boxToClear.querySelector('.lock-icon-container');
+        const notizEl = boxToClear.querySelector('.box-notiz-icon');
+        const matEl = boxToClear.querySelector('.material-indicator');
+
+        if (klassenEl) klassenEl.innerText = "";
+        if (lehrerEl) lehrerEl.innerText = "";
+        if (halleEl) halleEl.innerText = "";
+        if (lockEl) lockEl.innerHTML = "";
+        if (notizEl) notizEl.remove();
+        if (matEl) matEl.remove();
+    }
+};
+
+window.startRemoveMode = function() {
+    if (typeof window.cancelInteractionMode === 'function') {
+        window.cancelInteractionMode();
+    }
+
+    window.currentInteractionMode = 'remove_lektion';
+    document.body.classList.add('remove-lektion-mode');
+
+    const planContainer = document.getElementById('plan-container');
+    if (planContainer) {
+        planContainer.querySelectorAll('.box:not(.zeit-box):not(.empty)').forEach(box => {
+            box.classList.add('removable-highlight');
+            box.style.outline = '2px dashed #e57373';
+            box.style.outlineOffset = '-2px';
+            box.style.cursor = 'pointer';
+        });
+    }
+
+    let banner = document.getElementById('interaction-mode-banner');
+    if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'interaction-mode-banner';
+        Object.assign(banner.style, {
+            position: 'fixed',
+            top: '70px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            background: '#2b1616',
+            color: '#ffb4b4',
+            border: '1px solid #8c2d2d',
+            padding: '10px 18px',
+            borderRadius: '10px',
+            zIndex: '9999',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            boxShadow: '0 6px 20px rgba(0,0,0,0.45)',
+            fontSize: '0.95rem'
+        });
+        document.body.appendChild(banner);
+    }
+
+    banner.innerHTML = `
+        <span class="material-symbols-outlined" style="color:#ff7b7b;">remove_circle</span>
+        <span>Klicke auf eine <b>gefüllte Box</b>, um die Lektion für diesen Tag zu entfernen.</span>
+        <button type="button" onclick="window.stopRemoveMode()" 
+                style="background:#4a2020; color:#fff; border:1px solid #8c2d2d; border-radius:6px; padding:4px 10px; cursor:pointer; font:inherit;">
+            Abbrechen
+        </button>
+    `;
+
+    if (planContainer) {
+        planContainer.removeEventListener('click', window._handleRemoveBoxClick, true);
+        planContainer.addEventListener('click', window._handleRemoveBoxClick, true);
+    }
+    document.removeEventListener('keydown', window._handleRemoveModeEsc);
+    document.addEventListener('keydown', window._handleRemoveModeEsc);
+};
+
+window._handleRemoveModeEsc = function(e) {
+    if (e.key === 'Escape' && window.currentInteractionMode === 'remove_lektion') {
+        window.stopRemoveMode();
+    }
+};
+
+window.stopRemoveMode = function() {
+    if (window.currentInteractionMode === 'remove_lektion') {
+        window.currentInteractionMode = null;
+    }
+    document.body.classList.remove('remove-lektion-mode');
+
+    const planContainer = document.getElementById('plan-container');
+    if (planContainer) {
+        planContainer.removeEventListener('click', window._handleRemoveBoxClick, true);
+        planContainer.querySelectorAll('.removable-highlight').forEach(box => {
+            box.classList.remove('removable-highlight');
+            box.style.outline = '';
+            box.style.outlineOffset = '';
+        });
+    }
+
+    document.removeEventListener('keydown', window._handleRemoveModeEsc);
+
+    const banner = document.getElementById('interaction-mode-banner');
+    if (banner) banner.remove();
+};
+
+window._handleRemoveBoxClick = async function(e) {
+    if (window.currentInteractionMode !== 'remove_lektion') return;
+
+    const box = e.target.closest('.box:not(.zeit-box)');
+    if (!box) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const slot = box.getAttribute('data-slot');
+    const time = box.getAttribute('data-time') || "";
+    const klasse = box.querySelector('.klasse-label')?.innerText.trim() || "";
+
+    if (box.classList.contains('empty') || !klasse) {
+        return;
+    }
+
+    const bestaetigt = confirm(`Bist du sicher, dass du die Lektion "${klasse}" (${time}) für diesen Tag entfernen möchtest?`);
+    if (!bestaetigt) {
+        return;
+    }
+
+    window.currentEditBox = box;
+    await window.removeLektionFuerTag(time, slot, klasse, box);
+    window.stopRemoveMode();
+};
 
 
 
@@ -17037,14 +17662,160 @@ document.addEventListener('click', (e) => {
 
 
 
+
+    
+
+
     
     
 /* ============================================================
     ALTE DATEN LÖSCHEN... aus news usw.   muss direkt in supabase rein...
     ============================================================ */
+
+
+
     
 
+/* ============================================================
+    KOPFZEILE & DROPDOWN-STEUERUNG
+    ============================================================ */
 
+// Aktiven Tab in der Kopfzeile umschalten (für feste Ansichten wie Unterricht, Team etc.)
+function updateHeaderActiveState(activeButtonElement) {
+    document.querySelectorAll('.header-nav-link').forEach(btn => btn.classList.remove('active'));
+    if (activeButtonElement) {
+        activeButtonElement.classList.add('active');
+    }
+}
+
+// Alle Overlays und Dropdowns schließen und zum Stundenplan zurückkehren
+function closeAllOverlays() {
+    document.querySelectorAll('.app-overlay-modal').forEach(modal => {
+        modal.classList.remove('active');
+    });
+    
+    // Auch eventuell offene Kopfzeilen-Dropdowns und Backdrop schließen
+    closeAllHeaderDropdowns();
+
+    // "Stundenpläne" als aktiv markieren
+    const stundenplanBtn = document.querySelector('#stundenplan-menu-btn') || document.querySelector('.header-nav-link'); 
+    updateHeaderActiveState(stundenplanBtn);
+}
+
+// Öffnet/Schließt das spezifische Kopfzeilen-Dropdown und steuert die aktive Farbe nur während es offen ist
+function toggleHeaderDropdown(dropdownId, event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById(dropdownId);
+    const backdrop = document.getElementById('app-backdrop');
+    
+    if (!dropdown) return;
+
+    const isOpen = dropdown.style.display === 'flex';
+
+    // Erst alle anderen Dropdowns schließen & aktive Zustände zurücksetzen
+    closeAllHeaderDropdowns();
+
+    if (!isOpen) {
+        dropdown.style.display = 'flex';
+        if (backdrop) backdrop.style.display = 'block';
+        
+        // Button NUR JETZT (solange das Menü offen ist) als aktiv markieren
+        const navContainer = event.currentTarget.closest('.header-nav-container');
+        if (navContainer) {
+            const btn = navContainer.querySelector('.header-nav-link');
+            if (btn) btn.classList.add('active');
+        }
+    }
+}
+
+// Schließt alle Kopfzeilen-Dropdowns, das Backdrop und entfernt den aktiven Zustand von den Buttons
+function closeAllHeaderDropdowns() {
+    document.querySelectorAll('.header-dropdown-menu').forEach(menu => {
+        menu.style.display = 'none';
+    });
+    
+    // Aktiven Zustand von allen Dropdown-Buttons in der Kopfzeile entfernen
+    document.querySelectorAll('.header-nav-container .header-nav-link').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    const backdrop = document.getElementById('app-backdrop');
+    if (backdrop) backdrop.style.display = 'none';
+}
+
+// Globaler Klick-Listener, der Menüs schließt, wenn man außerhalb klickt
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.header-nav-container') && !e.target.closest('.header-dropdown-menu')) {
+        closeAllHeaderDropdowns();
+    }
+});
+
+// Beispiel für das Öffnen eines Overlays (z.B. Raumplanung)
+function openRoomPlanningOverlay() {
+    closeAllHeaderDropdowns(); // Dropdowns direkt schließen beim Tab-Wechsel
+    let modal = document.getElementById('room-planning-overlay');
+    if (!modal) {
+        // Dynamisch erstellen, falls noch nicht im HTML
+        modal = document.createElement('div');
+        modal.id = 'room-planning-overlay';
+        modal.className = 'app-overlay-modal';
+        modal.innerHTML = `
+            <div class="app-overlay-content">
+                <button class="app-overlay-close" onclick="closeAllOverlays()"><span class="material-symbols-outlined">close</span></button>
+                <h2 style="color: #e67e22; margin-top:0;">Raumplanung</h2>
+                <p style="color: #aaa;">Hier entsteht die Raumplanungs-Ansicht als Overlay.</p>
+            </div>
+        `;
+        document.body.appendChild(modal);
+    }
+    modal.classList.add('active');
+    updateHeaderActiveState(event.currentTarget);
+}
+
+// 1. Datumsauswahl-Text aktualisieren (inklusive Wochentag)
+function updateDateText(dateString) {
+    const displayEl = document.getElementById('date-display');
+    if (!displayEl) return;
+
+    const parts = dateString.split('-');
+    if (parts.length !== 3) return;
+    
+    const dateObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+    
+    // Formatiert das Datum mit ausgeschriebenem Wochentag
+    const options = { weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit' };
+    displayEl.innerText = dateObj.toLocaleDateString('de-DE', options);
+}
+
+// 2. Benutzer-Tooltip für das run_circle-Icon aktualisieren (Kleinbuchstaben, keine Klammern)
+function updateHeaderUserTooltip() {
+    let rawUserKuerzel = "";
+    if (typeof userKuerzel === 'string' && userKuerzel.trim() !== "") {
+        rawUserKuerzel = userKuerzel;
+    } else if (typeof window.userKuerzel === 'string' && window.userKuerzel.trim() !== "") {
+        rawUserKuerzel = window.userKuerzel;
+    } else {
+        const el = document.getElementById('userKuerzel');
+        rawUserKuerzel = el ? (el.value || "gast") : "gast";
+    }
+    
+    const cleanKuerzel = String(rawUserKuerzel).trim().toLowerCase();
+    
+    const avatarBtn = document.getElementById('header-user-avatar-container');
+    if (avatarBtn) {
+        avatarBtn.title = `angemeldet als ${cleanKuerzel}`;
+    }
+}
+
+// Beim Laden der Seite initialisieren
+window.addEventListener('DOMContentLoaded', () => {
+    updateHeaderUserTooltip();
+    // Falls ein initiales Datum im DatePicker steht, dieses auch direkt formatieren lassen
+    const dp = document.getElementById('datePicker');
+    if (dp && dp.value) {
+        updateDateText(dp.value);
+    }
+});
 
     
     
