@@ -38,8 +38,9 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.25;
+      font-size: 12.5px;
+      line-height: 1.2;
+      width: 100%;
       height: 100%;
       overflow: hidden;
     }
@@ -50,37 +51,37 @@
 
     /* Top Bar */
     .bar {
-      height: 36px;
-      padding: 0 10px;
+      height: 32px;
+      padding: 0 8px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .bar-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
     }
 
     .brand {
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       white-space: nowrap;
     }
 
     .tag {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 4px;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -90,9 +91,9 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 11.5px;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -119,14 +120,14 @@
       background: var(--to-bg);
     }
 
-    /* Start View: Sport -> Modus -> Start */
+    /* Start View: Kompakt im Landscape ohne Scrollen */
     .start-screen {
-      height: calc(100vh - 36px);
-      padding: 8px 10px;
+      height: calc(100dvh - 32px);
+      padding: 5px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 7px;
+      justify-content: center;
+      gap: 5px;
       max-width: 960px;
       margin: 0 auto;
     }
@@ -134,15 +135,15 @@
     .step-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 9px;
+      border-radius: 6px;
+      padding: 5px 7px;
     }
 
     .step-label {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -150,17 +151,17 @@
     .sport-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      gap: 4px;
     }
 
     .pick-btn {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      min-height: 40px;
-      padding: 6px 8px;
-      font-size: 12.5px;
+      border-radius: 5px;
+      height: 34px;
+      padding: 2px 5px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -170,7 +171,7 @@
     }
 
     .pick-btn.active {
-      background: rgba(59, 130, 246, 0.2);
+      background: rgba(59, 130, 246, 0.24);
       border-color: var(--accent);
       color: #fff;
     }
@@ -178,17 +179,18 @@
     .mode-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
     }
 
     .start-cta {
       width: 100%;
-      min-height: 44px;
+      height: 38px;
+      flex-shrink: 0;
       background: var(--accent);
       color: #fff;
       border: none;
-      border-radius: 8px;
-      font-size: 13.5px;
+      border-radius: 6px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.03em;
       cursor: pointer;
@@ -200,61 +202,61 @@
 
     /* Analysis View (Landscape) */
     .analysis-screen {
-      height: calc(100vh - 36px);
-      padding: 6px 10px 8px;
+      height: calc(100dvh - 32px);
+      padding: 5px 8px 6px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .switch-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .team-switch-btn {
-      min-height: 42px;
-      border-radius: 7px;
-      border: 2px solid var(--border);
+      height: 34px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
+      padding: 0 10px;
       font-variant-numeric: tabular-nums;
     }
 
     .team-switch-btn.active-a {
-      background: rgba(59, 130, 246, 0.2);
+      background: rgba(59, 130, 246, 0.22);
       border-color: var(--team-a);
       color: #fff;
     }
 
     .team-switch-btn.active-b {
-      background: rgba(168, 85, 247, 0.2);
+      background: rgba(168, 85, 247, 0.22);
       border-color: var(--team-b);
       color: #fff;
     }
 
     .type-switch-btn {
-      min-height: 38px;
-      border-radius: 7px;
+      height: 32px;
+      border-radius: 6px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -275,8 +277,8 @@
       min-height: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
+      border-radius: 6px;
+      padding: 5px;
       display: flex;
       flex-direction: column;
     }
@@ -285,15 +287,15 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
       height: 100%;
     }
 
     .shot-line {
       flex: 1;
       display: grid;
-      grid-template-columns: 128px 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 116px 1fr 1fr;
+      gap: 6px;
       align-items: stretch;
       min-height: 0;
     }
@@ -302,30 +304,30 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding-left: 4px;
+      padding-left: 3px;
     }
 
     .shot-zone-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text);
     }
 
     .shot-zone-sub {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
     }
 
     .big-tap {
-      border-radius: 7px;
+      border-radius: 6px;
       border: 1.5px solid var(--border);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 0 12px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -350,7 +352,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
       height: 100%;
     }
 
@@ -361,17 +363,17 @@
     }
 
     .bottom-strip {
-      height: 34px;
+      height: 30px;
       flex-shrink: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0 10px;
+      border-radius: 6px;
+      padding: 0 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
+      gap: 6px;
+      font-size: 11px;
       color: var(--muted);
     }
 
@@ -381,8 +383,8 @@
 
     /* Stats View */
     .stats-screen {
-      height: calc(100vh - 36px);
-      padding: 8px 10px;
+      height: calc(100dvh - 32px);
+      padding: 6px 8px;
       overflow-y: auto;
       max-width: 980px;
       margin: 0 auto;
@@ -391,16 +393,16 @@
     .summary-bar {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-      font-size: 12px;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      font-size: 11.5px;
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
     }
 
     .stats-grid.one-col {
@@ -410,26 +412,26 @@
     .stat-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 9px 10px;
+      border-radius: 6px;
+      padding: 7px 8px;
     }
 
     .stat-head {
       display: flex;
       justify-content: space-between;
       font-weight: 700;
-      font-size: 12.5px;
-      margin-bottom: 6px;
+      font-size: 12px;
+      margin-bottom: 4px;
     }
 
     .ratio-track {
-      height: 8px;
+      height: 7px;
       border-radius: 4px;
       background: var(--bg);
       border: 1px solid var(--border);
       overflow: hidden;
       display: flex;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .ratio-s {
@@ -445,9 +447,9 @@
     .kv {
       display: flex;
       justify-content: space-between;
-      padding: 3px 0;
+      padding: 2px 0;
       border-bottom: 1px solid rgba(37, 49, 71, 0.55);
-      font-size: 11.5px;
+      font-size: 11px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -460,7 +462,7 @@
     }
 
     .stats-actions {
-      margin-top: 8px;
+      margin-top: 6px;
       display: flex;
       justify-content: flex-end;
       gap: 6px;
@@ -487,12 +489,12 @@
       <div class="step-box">
         <div class="step-label">2. Modus wählen</div>
         <div class="mode-grid">
-          <button class="pick-btn" id="btnMode1">1 Team</button>
-          <button class="pick-btn" id="btnMode2">2 Teams</button>
+          <button type="button" class="pick-btn" id="btnMode1">1 Team</button>
+          <button type="button" class="pick-btn" id="btnMode2">2 Teams</button>
         </div>
       </div>
 
-      <button class="start-cta" id="btnStartAnalysis">3. Analyse starten</button>
+      <button type="button" class="start-cta" id="btnStartAnalysis">OK — Analyse starten</button>
     </div>
   </div>
 
@@ -500,44 +502,41 @@
   <div id="gameView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button class="btn" id="btnHome">Start</button>
+        <button type="button" class="btn" id="btnHome">Start</button>
         <span class="brand" id="topSportName">Basketball</span>
         <span class="tag" id="topModeTag">2 Teams</span>
         <span class="tag" id="topTotalTag">0 Angriffe</span>
       </div>
       <div class="bar-group">
-        <button class="btn btn-active" id="tabRecord">Analyse</button>
-        <button class="btn" id="tabStats">Auswertung</button>
+        <button type="button" class="btn btn-active" id="tabRecord">Analyse</button>
+        <button type="button" class="btn" id="tabStats">Auswertung</button>
       </div>
     </div>
 
     <!-- ANALYSE -->
     <div id="recordView" class="analysis-screen">
-      <!-- 2 Team-Buttons (nur bei 2 Teams sichtbar) -->
       <div class="switch-row-2" id="teamSwitchRow">
-        <button class="team-switch-btn active-a" id="switchTeamA">
-          <span id="labelTeamA">Team A aktiv</span>
+        <button type="button" class="team-switch-btn active-a" id="switchTeamA">
+          <span id="labelTeamA">Team A (aktiv)</span>
           <span id="countTeamA">0 Abschl. · 0 TO</span>
         </button>
-        <button class="team-switch-btn" id="switchTeamB">
+        <button type="button" class="team-switch-btn" id="switchTeamB">
           <span id="labelTeamB">Team B</span>
           <span id="countTeamB">0 Abschl. · 0 TO</span>
         </button>
       </div>
 
-      <!-- 2 Buttons: Abschlussversuche ODER Ballverluste -->
       <div class="switch-row-2">
-        <button class="type-switch-btn active-shot" id="switchTypeShot">
+        <button type="button" class="type-switch-btn active-shot" id="switchTypeShot">
           <span>Abschlussversuche</span>
           <span id="badgeShotCount">0</span>
         </button>
-        <button class="type-switch-btn" id="switchTypeTo">
+        <button type="button" class="type-switch-btn" id="switchTypeTo">
           <span>Ballverluste</span>
           <span id="badgeToCount">0</span>
         </button>
       </div>
 
-      <!-- Immer nur das eine oder das andere -->
       <div class="action-stage">
         <div class="shots-list" id="shotsPane"></div>
         <div class="to-pane hidden" id="toPane"></div>
@@ -545,7 +544,7 @@
 
       <div class="bottom-strip">
         <span id="lastEventInfo">Bereit.</span>
-        <button class="btn" id="btnUndo" disabled>Undo</button>
+        <button type="button" class="btn" id="btnUndo" disabled>Undo</button>
       </div>
     </div>
 
@@ -554,8 +553,8 @@
       <div class="summary-bar" id="summaryBar">Noch keine Daten erfasst.</div>
       <div class="stats-grid" id="statsGrid"></div>
       <div class="stats-actions">
-        <button class="btn" id="btnCopy">Text kopieren</button>
-        <button class="btn btn-danger" id="btnReset">Reset</button>
+        <button type="button" class="btn" id="btnCopy">Text kopieren</button>
+        <button type="button" class="btn btn-danger" id="btnReset">Reset</button>
       </div>
     </div>
   </div>
@@ -647,7 +646,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_game_analysis_v3";
+    const STORAGE_KEY = "sportdesk_game_analysis_v4";
 
     const state = {
       selectedSport: "basketball",
@@ -655,7 +654,7 @@
       sportId: null,
       mode: 2,
       activeTeam: "A",
-      activeActionType: "shot", // "shot" | "to"
+      activeActionType: "shot",
       events: {
         basketball: [],
         frisbee: [],
@@ -703,6 +702,7 @@
 
       Object.values(SPORTS).forEach((sp) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "pick-btn" + (state.selectedSport === sp.id ? " active" : "");
         btn.textContent = sp.name;
         btn.addEventListener("click", () => {
@@ -718,8 +718,8 @@
     }
 
     function startAnalysis() {
-      state.sportId = state.selectedSport;
-      state.mode = state.selectedMode;
+      state.sportId = state.selectedSport || "basketball";
+      state.mode = state.selectedMode || 2;
       state.activeTeam = "A";
       state.activeActionType = "shot";
       save();
@@ -842,8 +842,8 @@
               <span class="shot-zone-title">${z.label}</span>
               <span class="shot-zone-sub">${z.sub}</span>
             </div>
-            <button class="big-tap tap-hit"><span>${sp.hit}</span><span>${hits}</span></button>
-            <button class="big-tap tap-miss"><span>${sp.miss}</span><span>${misses}</span></button>
+            <button type="button" class="big-tap tap-hit"><span>${sp.hit}</span><span>${hits}</span></button>
+            <button type="button" class="big-tap tap-miss"><span>${sp.miss}</span><span>${misses}</span></button>
           `;
           const btns = line.querySelectorAll("button");
           btns[0].addEventListener("click", () => recordShot(z.id, true));
@@ -855,6 +855,7 @@
         sp.turnovers.forEach((t) => {
           const cnt = teamEv.filter((e) => e.type === "to" && e.toId === t.id).length;
           const btn = document.createElement("button");
+          btn.type = "button";
           btn.className = "big-tap tap-to";
           btn.innerHTML = `<span>${t.label}</span><span>${cnt}</span>`;
           btn.addEventListener("click", () => recordTurnover(t.id));
@@ -948,7 +949,7 @@
         <div class="kv"><span>Ballverluste</span><span>${m.tosCount} (${m.toPct}%)</span></div>
         <div class="kv"><span>Erfolgsquote</span><span>${m.hitsCount}/${m.shotsCount} (${m.hitPct}%)</span></div>
         <div class="kv"><span>Häufigster Ballverlust</span><span>${m.topTo}</span></div>
-        <div style="margin-top:6px;">${zRows}</div>
+        <div style="margin-top:4px;">${zRows}</div>
       `;
       return div;
     }
