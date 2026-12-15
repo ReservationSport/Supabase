@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Game Analysis — SportDesk</title>
+  <title>Game Analysis — Sport-Desk BBZO</title>
   <style>
     :root {
       --bg: #090d14;
@@ -51,37 +51,37 @@
 
     /* Top Bar */
     .bar {
-      height: 32px;
-      padding: 0 8px;
+      height: 40px;
+      padding: 0 10px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .bar-group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
     }
 
     .brand {
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 12.5px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       white-space: nowrap;
     }
 
     .tag {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--muted);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
@@ -92,7 +92,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 5px;
-      padding: 3px 8px;
+      padding: 4px 8px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
@@ -120,13 +120,13 @@
       background: var(--miss-bg);
     }
 
-    /* Start View */
+    /* Start View: Bündig oben anschliessend, kein vertikales Zentrieren */
     .start-screen {
-      height: calc(100dvh - 32px);
+      height: calc(100dvh - 40px);
       padding: 5px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 5px;
       max-width: 960px;
       margin: 0 auto;
@@ -202,7 +202,7 @@
 
     /* Analysis View (Landscape) */
     .analysis-screen {
-      height: calc(100dvh - 32px);
+      height: calc(100dvh - 40px);
       padding: 5px 8px 6px;
       display: flex;
       flex-direction: column;
@@ -387,7 +387,7 @@
 
     /* Stats View */
     .stats-screen {
-      height: calc(100dvh - 32px);
+      height: calc(100dvh - 40px);
       padding: 6px 8px;
       overflow-y: auto;
       max-width: 980px;
@@ -479,9 +479,8 @@
     <div class="bar">
       <div class="bar-group">
         <span class="brand">Game Analysis</span>
-        <span class="tag">SportDesk</span>
+        <span class="tag">Sport-Desk BBZO</span>
       </div>
-      <span class="tag">Landscape</span>
     </div>
 
     <div class="start-screen">
@@ -664,7 +663,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_game_analysis_v8";
+    const STORAGE_KEY = "sportdesk_bbzo_game_analysis_v1";
 
     const state = {
       selectedSport: "basketball",
