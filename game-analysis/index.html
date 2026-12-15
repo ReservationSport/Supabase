@@ -350,10 +350,14 @@
     .to-pane {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       height: 100%;
+    }
+
+    .to-pane.cols-2 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
     }
 
     .tap-to {
@@ -568,16 +572,16 @@
         shotMetricLabel: "Würfe",
         hit: "Treffer",
         miss: "Fehlwurf",
+        toCols: 3,
         zones: [
           { id: "near", label: "Nahe", sub: "Korbleger / unter dem Korb" },
           { id: "mid", label: "Mittel", sub: "Mitteldistanz" },
           { id: "far", label: "Weit", sub: "3 Punkte-Würfe" }
         ],
         turnovers: [
-          { id: "pass", label: "Fehlpass" },
+          { id: "pass", label: "Pass" },
           { id: "dribble", label: "Dribbling" },
-          { id: "violation", label: "Regelverstoss" },
-          { id: "off_foul", label: "Stürmerfoul" }
+          { id: "violation", label: "Regel" }
         ]
       },
       frisbee: {
@@ -587,6 +591,7 @@
         shotMetricLabel: "Abschlussversuche",
         hit: "Punkt",
         miss: "Kein Punkt",
+        toCols: 2,
         zones: [
           { id: "short_ez", label: "Endzone kurz", sub: "Bis ca. 10 m" },
           { id: "long_ez", label: "Endzone lang", sub: "Weit / Huddle" }
@@ -605,6 +610,7 @@
         shotMetricLabel: "Abschlussversuche",
         hit: "Punkt",
         miss: "Abgewehrt",
+        toCols: 2,
         zones: [
           { id: "close_frame", label: "Nahwurf", sub: "Zonenrand" },
           { id: "far_frame", label: "Distanzwurf", sub: "Rückraum" }
@@ -623,6 +629,7 @@
         shotMetricLabel: "Abschlussversuche",
         hit: "Tor",
         miss: "Kein Tor",
+        toCols: 2,
         zones: [
           { id: "slot", label: "Slot", sub: "Torraum / Nah" },
           { id: "distance", label: "Distanz", sub: "Von aussen" },
@@ -642,6 +649,7 @@
         shotMetricLabel: "Abschlussversuche",
         hit: "Punkt",
         miss: "Im Spiel",
+        toCols: 2,
         zones: [
           { id: "spike", label: "Schmetterschlag", sub: "Angriff" },
           { id: "tip", label: "Lob / Finte", sub: "Gelegt" },
@@ -656,7 +664,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_game_analysis_v5";
+    const STORAGE_KEY = "sportdesk_game_analysis_v7";
 
     const state = {
       selectedSport: "basketball",
@@ -862,6 +870,7 @@
           shotsPane.appendChild(line);
         });
       } else {
+        toPane.classList.toggle("cols-2", sp.toCols === 2);
         toPane.innerHTML = "";
         sp.turnovers.forEach((t) => {
           const cnt = teamEv.filter((e) => e.type === "to" && e.toId === t.id).length;
