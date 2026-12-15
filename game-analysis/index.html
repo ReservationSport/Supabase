@@ -49,7 +49,7 @@
 
     /* Top Bar */
     .bar {
-      height: 40px;
+      height: 38px;
       padding: 0 10px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -68,7 +68,7 @@
 
     .brand {
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       white-space: nowrap;
@@ -119,116 +119,107 @@
 
     /* Start View (Landscape friendly) */
     .start-wrap {
-      max-width: 920px;
+      height: calc(100vh - 38px);
+      max-width: 960px;
       margin: 0 auto;
-      padding: 10px 12px;
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px;
+      padding: 9px 10px;
     }
 
     .panel-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .field {
-      margin-bottom: 8px;
-    }
-
-    .field:last-child {
-      margin-bottom: 0;
-    }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .field input {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 6px 8px;
       font-size: 12px;
-      user-select: text;
-    }
-
-    .sport-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .sport-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 9px;
-      text-align: left;
-      cursor: pointer;
+      font-weight: 700;
       color: var(--text);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 62px;
-    }
-
-    .sport-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .sport-btn-top {
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 4px;
-      margin-bottom: 3px;
     }
 
-    .sport-btn-name {
+    .sport-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .sport-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .sport-pick {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
       font-weight: 700;
       font-size: 12.5px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .sport-btn-cnt {
-      font-size: 10.5px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
+    .sport-pick.selected {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.16);
+      color: #fff;
     }
 
-    .sport-btn-sub {
-      font-size: 11px;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .mode-btn.selected {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.16);
     }
 
     /* Landscape Record Layout */
     .landscape-grid {
-      height: calc(100vh - 40px);
+      height: calc(100vh - 38px);
       padding: 8px 10px;
       display: grid;
       grid-template-columns: 1.35fr 1fr;
       gap: 8px;
+    }
+
+    .landscape-grid.single-mode {
+      grid-template-columns: 1.25fr 1fr;
     }
 
     .col-stack {
@@ -395,6 +386,10 @@
       gap: 8px;
     }
 
+    .stats-cols.single-col {
+      grid-template-columns: 1fr;
+    }
+
     .meter {
       height: 8px;
       border-radius: 4px;
@@ -453,20 +448,22 @@
 
     <div class="start-wrap">
       <div class="panel">
-        <div class="panel-title">Teams</div>
-        <div class="field">
-          <label for="inputTeamA">Team A</label>
-          <input id="inputTeamA" type="text" value="Team A" maxlength="20" />
-        </div>
-        <div class="field">
-          <label for="inputTeamB">Team B</label>
-          <input id="inputTeamB" type="text" value="Team B" maxlength="20" />
-        </div>
+        <div class="panel-title">Welche Sportart soll analysiert werden?</div>
+        <div class="sport-row" id="sportRow"></div>
       </div>
 
       <div class="panel">
-        <div class="panel-title">Sportart</div>
-        <div class="sport-list" id="sportList"></div>
+        <div class="panel-title">Welchen Modus möchtest du?</div>
+        <div class="mode-row">
+          <button class="mode-btn" id="mode1Team">
+            <span>1 Team</span>
+            <span class="tag">Einzel-Analyse</span>
+          </button>
+          <button class="mode-btn" id="mode2Teams">
+            <span>2 Teams</span>
+            <span class="tag">Direktvergleich</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -477,6 +474,7 @@
       <div class="bar-group">
         <button class="btn" id="btnBack">Start</button>
         <span class="brand" id="gameTitle">Game Analysis</span>
+        <span class="tag" id="modeTag">2 Teams</span>
         <span class="tag" id="totalTag">0 Angriffe</span>
       </div>
       <div class="bar-group">
@@ -496,15 +494,15 @@
       </div>
 
       <div class="col-stack">
-        <div class="panel">
+        <div class="panel" id="teamSwitchPanel">
           <div class="panel-title">Aktives Team</div>
           <div class="team-bar">
             <button class="team-pick sel-a" id="pickTeamA">
-              <span class="team-pick-name" id="nameTeamA">Team A</span>
+              <span class="team-pick-name">Team A</span>
               <span class="team-pick-sub" id="subTeamA">0 / 0</span>
             </button>
             <button class="team-pick" id="pickTeamB">
-              <span class="team-pick-name" id="nameTeamB">Team B</span>
+              <span class="team-pick-name">Team B</span>
               <span class="team-pick-sub" id="subTeamB">0 / 0</span>
             </button>
           </div>
@@ -512,7 +510,7 @@
 
         <div class="panel col-stack" style="flex:1;">
           <div class="panel-title">
-            <span>Ballverlust (kein Abschluss)</span>
+            <span id="toPanelTitle">Ballverlust (kein Abschluss)</span>
             <span>1 Tap</span>
           </div>
           <div class="to-grid" id="toBox"></div>
@@ -541,7 +539,6 @@
       basketball: {
         id: "basketball",
         name: "Basketball",
-        sub: "Innen · Mitte · Aussen / TO",
         hit: "Treffer",
         miss: "Fehlwurf",
         zones: [
@@ -559,7 +556,6 @@
       frisbee: {
         id: "frisbee",
         name: "Ultimate Frisbee",
-        sub: "Endzone kurz/lang / TO",
         hit: "Punkt",
         miss: "Kein Punkt",
         zones: [
@@ -576,7 +572,6 @@
       tchoukball: {
         id: "tchoukball",
         name: "Tchoukball",
-        sub: "Frame nah/fern / TO",
         hit: "Punkt",
         miss: "Abgewehrt",
         zones: [
@@ -593,7 +588,6 @@
       unihockey: {
         id: "unihockey",
         name: "Unihockey",
-        sub: "Slot · Distanz · Konter / TO",
         hit: "Tor",
         miss: "Kein Tor",
         zones: [
@@ -611,7 +605,6 @@
       volleyball: {
         id: "volleyball",
         name: "Volleyball",
-        sub: "Smash · Lob · Service / Fehler",
         hit: "Punkt",
         miss: "Im Spiel",
         zones: [
@@ -628,10 +621,11 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_game_analysis_v1";
+    const STORAGE_KEY = "sportdesk_game_analysis_v2";
 
     const state = {
-      teams: { A: "Team A", B: "Team B" },
+      selectedSport: "basketball",
+      mode: 2, // 1 | 2
       sportId: null,
       activeTeam: "A",
       events: {
@@ -648,7 +642,8 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const data = JSON.parse(raw);
-        if (data.teams) state.teams = data.teams;
+        if (data.selectedSport && SPORTS[data.selectedSport]) state.selectedSport = data.selectedSport;
+        if (data.mode === 1 || data.mode === 2) state.mode = data.mode;
         if (data.events) {
           Object.keys(SPORTS).forEach((k) => {
             if (Array.isArray(data.events[k])) state.events[k] = data.events[k];
@@ -661,7 +656,11 @@
       try {
         localStorage.setItem(
           STORAGE_KEY,
-          JSON.stringify({ teams: state.teams, events: state.events })
+          JSON.stringify({
+            selectedSport: state.selectedSport,
+            mode: state.mode,
+            events: state.events
+          })
         );
       } catch (_) {}
     }
@@ -670,33 +669,33 @@
       return state.events[state.sportId] || [];
     }
 
-    function renderStart() {
-      document.getElementById("inputTeamA").value = state.teams.A;
-      document.getElementById("inputTeamB").value = state.teams.B;
-
-      const list = document.getElementById("sportList");
-      list.innerHTML = "";
-
-      Object.values(SPORTS).forEach((sp) => {
-        const cnt = (state.events[sp.id] || []).length;
-        const btn = document.createElement("button");
-        btn.className = "sport-btn";
-        btn.innerHTML = `
-          <div class="sport-btn-top">
-            <span class="sport-btn-name">${sp.name}</span>
-            <span class="sport-btn-cnt">${cnt > 0 ? cnt + " Eintr." : "—"}</span>
-          </div>
-          <div class="sport-btn-sub">${sp.sub}</div>
-        `;
-        btn.addEventListener("click", () => startGame(sp.id));
-        list.appendChild(btn);
-      });
+    function teamLabel(teamKey) {
+      return state.mode === 1 ? "Team" : (teamKey === "A" ? "Team A" : "Team B");
     }
 
-    function startGame(sportId) {
-      state.teams.A = document.getElementById("inputTeamA").value.trim() || "Team A";
-      state.teams.B = document.getElementById("inputTeamB").value.trim() || "Team B";
-      state.sportId = sportId;
+    function renderStart() {
+      const row = document.getElementById("sportRow");
+      row.innerHTML = "";
+
+      Object.values(SPORTS).forEach((sp) => {
+        const btn = document.createElement("button");
+        btn.className = "sport-pick" + (state.selectedSport === sp.id ? " selected" : "");
+        btn.textContent = sp.name;
+        btn.addEventListener("click", () => {
+          state.selectedSport = sp.id;
+          save();
+          renderStart();
+        });
+        row.appendChild(btn);
+      });
+
+      document.getElementById("mode1Team").classList.toggle("selected", state.mode === 1);
+      document.getElementById("mode2Teams").classList.toggle("selected", state.mode === 2);
+    }
+
+    function launchWithMode(mode) {
+      state.mode = mode;
+      state.sportId = state.selectedSport || "basketball";
       state.activeTeam = "A";
       save();
 
@@ -718,9 +717,10 @@
     function addShot(zoneId, made) {
       const sp = SPORTS[state.sportId];
       const z = sp.zones.find((x) => x.id === zoneId);
+      const team = state.mode === 1 ? "A" : state.activeTeam;
       curEvents().push({
         id: Date.now() + Math.random(),
-        team: state.activeTeam,
+        team,
         type: "shot",
         zoneId,
         made,
@@ -733,9 +733,10 @@
     function addTurnover(toId) {
       const sp = SPORTS[state.sportId];
       const t = sp.turnovers.find((x) => x.id === toId);
+      const team = state.mode === 1 ? "A" : state.activeTeam;
       curEvents().push({
         id: Date.now() + Math.random(),
-        team: state.activeTeam,
+        team,
         type: "to",
         toId,
         text: `TO: ${t ? t.label : toId}`
@@ -755,37 +756,46 @@
     function renderGame() {
       const sp = SPORTS[state.sportId];
       const ev = curEvents();
+      const isSingle = state.mode === 1;
 
       document.getElementById("gameTitle").textContent = `${sp.name} — Game Analysis`;
+      document.getElementById("modeTag").textContent = isSingle ? "1 Team" : "2 Teams";
       document.getElementById("totalTag").textContent = `${ev.length} Angriffe`;
 
-      document.getElementById("nameTeamA").textContent = state.teams.A;
-      document.getElementById("nameTeamB").textContent = state.teams.B;
+      document.getElementById("recordView").classList.toggle("single-mode", isSingle);
+      document.getElementById("teamSwitchPanel").classList.toggle("hidden", isSingle);
 
-      document.getElementById("pickTeamA").className =
-        "team-pick" + (state.activeTeam === "A" ? " sel-a" : "");
-      document.getElementById("pickTeamB").className =
-        "team-pick" + (state.activeTeam === "B" ? " sel-b" : "");
+      if (!isSingle) {
+        document.getElementById("pickTeamA").className =
+          "team-pick" + (state.activeTeam === "A" ? " sel-a" : "");
+        document.getElementById("pickTeamB").className =
+          "team-pick" + (state.activeTeam === "B" ? " sel-b" : "");
 
-      ["A", "B"].forEach((k) => {
-        const te = ev.filter((e) => e.team === k);
-        const sh = te.filter((e) => e.type === "shot").length;
-        const to = te.filter((e) => e.type === "to").length;
-        document.getElementById(`subTeam${k}`).textContent = `${sh} Abschl. · ${to} TO`;
-      });
+        ["A", "B"].forEach((k) => {
+          const te = ev.filter((e) => e.team === k);
+          const sh = te.filter((e) => e.type === "shot").length;
+          const to = te.filter((e) => e.type === "to").length;
+          document.getElementById(`subTeam${k}`).textContent = `${sh} Abschl. · ${to} TO`;
+        });
+      }
 
       const last = ev[ev.length - 1];
       document.getElementById("lastLine").innerHTML = last
-        ? `Letzter Eintrag: <strong>${state.teams[last.team]}</strong> — ${last.text}`
+        ? `Letzter Eintrag: <strong>${isSingle ? "" : teamLabel(last.team) + " — "}${last.text}</strong>`
         : "Noch kein Eintrag.";
       document.getElementById("btnUndo").disabled = ev.length === 0;
 
-      document.getElementById("shotPanelTitle").textContent =
-        `Abschlussversuch (${state.teams[state.activeTeam]})`;
+      const targetTeam = isSingle ? "A" : state.activeTeam;
+      document.getElementById("shotPanelTitle").textContent = isSingle
+        ? "Abschlussversuch"
+        : `Abschlussversuch (${teamLabel(targetTeam)})`;
+      document.getElementById("toPanelTitle").textContent = isSingle
+        ? "Ballverlust (kein Abschluss)"
+        : `Ballverlust (${teamLabel(targetTeam)})`;
 
       const zonesBox = document.getElementById("zonesBox");
       zonesBox.innerHTML = "";
-      const activeTeamEvents = ev.filter((e) => e.team === state.activeTeam);
+      const activeTeamEvents = ev.filter((e) => e.team === targetTeam);
 
       sp.zones.forEach((z) => {
         const hits = activeTeamEvents.filter((e) => e.type === "shot" && e.zoneId === z.id && e.made).length;
@@ -823,7 +833,7 @@
       }
     }
 
-    function teamMetrics(teamKey) {
+    function teamMetrics(teamKey, customName) {
       const sp = SPORTS[state.sportId];
       const list = curEvents().filter((e) => e.team === teamKey);
       const shots = list.filter((e) => e.type === "shot");
@@ -852,7 +862,7 @@
       });
 
       return {
-        name: state.teams[teamKey],
+        name: customName,
         total,
         shotsCount: shots.length,
         hitsCount: hits.length,
@@ -867,10 +877,24 @@
 
     function renderStats() {
       const sp = SPORTS[state.sportId];
-      const a = teamMetrics("A");
-      const b = teamMetrics("B");
-
+      const isSingle = state.mode === 1;
       const sumBox = document.getElementById("summaryBox");
+      const cols = document.getElementById("statsCols");
+      cols.classList.toggle("single-col", isSingle);
+      cols.innerHTML = "";
+
+      if (isSingle) {
+        const m = teamMetrics("A", "Team");
+        sumBox.textContent = !m.total
+          ? "Noch keine Daten erfasst."
+          : `${sp.name} (1 Team) | ${m.shotPct}% Abschluss (${m.shotsCount}/${m.total}), ${m.tosCount} TO (${m.toPct}%)`;
+        cols.appendChild(buildStatCard(m));
+        return;
+      }
+
+      const a = teamMetrics("A", "Team A");
+      const b = teamMetrics("B", "Team B");
+
       if (!a.total && !b.total) {
         sumBox.textContent = "Noch keine Daten erfasst.";
       } else {
@@ -879,44 +903,49 @@
           `${b.name}: ${b.shotPct}% Abschluss (${b.shotsCount}/${b.total}), ${b.tosCount} TO (${b.toPct}%)`;
       }
 
-      const cols = document.getElementById("statsCols");
-      cols.innerHTML = "";
+      cols.appendChild(buildStatCard(a));
+      cols.appendChild(buildStatCard(b));
+    }
 
-      [a, b].forEach((m) => {
-        const zHtml = m.zones
-          .map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`)
-          .join("");
+    function buildStatCard(m) {
+      const zHtml = m.zones
+        .map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`)
+        .join("");
 
-        const card = document.createElement("div");
-        card.className = "panel";
-        card.innerHTML = `
-          <div class="panel-title"><span>${m.name}</span><span>${m.total} Angriffe</span></div>
-          <div class="meter">
-            <div class="meter-shot" style="width:${m.shotPct}%"></div>
-            <div class="meter-to" style="width:${m.toPct}%"></div>
-          </div>
-          <div class="kv"><span>Abschlussversuche</span><span>${m.shotsCount} (${m.shotPct}%)</span></div>
-          <div class="kv"><span>Ballverluste</span><span>${m.tosCount} (${m.toPct}%)</span></div>
-          <div class="kv"><span>Trefferquote</span><span>${m.hitsCount}/${m.shotsCount} (${m.hitPct}%)</span></div>
-          <div class="kv"><span>Haupt-Ballverlust</span><span>${m.topTo}</span></div>
-          <div style="margin-top:6px;">${zHtml}</div>
-        `;
-        cols.appendChild(card);
-      });
+      const card = document.createElement("div");
+      card.className = "panel";
+      card.innerHTML = `
+        <div class="panel-title"><span>${m.name}</span><span>${m.total} Angriffe</span></div>
+        <div class="meter">
+          <div class="meter-shot" style="width:${m.shotPct}%"></div>
+          <div class="meter-to" style="width:${m.toPct}%"></div>
+        </div>
+        <div class="kv"><span>Abschlussversuche</span><span>${m.shotsCount} (${m.shotPct}%)</span></div>
+        <div class="kv"><span>Ballverluste</span><span>${m.tosCount} (${m.toPct}%)</span></div>
+        <div class="kv"><span>Trefferquote</span><span>${m.hitsCount}/${m.shotsCount} (${m.hitPct}%)</span></div>
+        <div class="kv"><span>Haupt-Ballverlust</span><span>${m.topTo}</span></div>
+        <div style="margin-top:6px;">${zHtml}</div>
+      `;
+      return card;
     }
 
     function copyText() {
       const sp = SPORTS[state.sportId];
-      const a = teamMetrics("A");
-      const b = teamMetrics("B");
       const fmt = (m) => [
         `${m.name} (${m.total} Angriffe): Abschluss ${m.shotsCount} (${m.shotPct}%), TO ${m.tosCount} (${m.toPct}%), Quote ${m.hitsCount}/${m.shotsCount} (${m.hitPct}%), Top-TO: ${m.topTo}`,
         ...m.zones.map((z) => `  - ${z.label}: ${z.made}/${z.att} (${z.pct}%)`)
       ].join("\n");
 
-      const out = `GAME ANALYSIS — ${sp.name}\n\n${fmt(a)}\n\n${fmt(b)}`;
+      const body = state.mode === 1
+        ? fmt(teamMetrics("A", "Team"))
+        : `${fmt(teamMetrics("A", "Team A"))}\n\n${fmt(teamMetrics("B", "Team B"))}`;
+
+      const out = `GAME ANALYSIS — ${sp.name} (${state.mode === 1 ? "1 Team" : "2 Teams"})\n\n${body}`;
       navigator.clipboard?.writeText(out).catch(() => {});
     }
+
+    document.getElementById("mode1Team").addEventListener("click", () => launchWithMode(1));
+    document.getElementById("mode2Teams").addEventListener("click", () => launchWithMode(2));
 
     document.getElementById("btnBack").addEventListener("click", () => {
       document.getElementById("gameView").classList.add("hidden");
