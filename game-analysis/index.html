@@ -72,7 +72,7 @@
       width: 26px;
       height: 26px;
       border-radius: 5px;
-      object-fit: cover;
+      object-fit: contain;
       flex-shrink: 0;
       border: 1px solid var(--border);
     }
@@ -168,8 +168,8 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 5px;
-      height: 34px;
-      padding: 2px 6px;
+      min-height: 36px;
+      padding: 3px 6px;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
@@ -179,46 +179,25 @@
       gap: 5px;
       text-align: center;
       white-space: nowrap;
-    }
-
-    .pick-btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
+      overflow: visible;
     }
 
     .sport-img-icon {
       width: 17px;
       height: 13px;
-      border-radius: 3px;
-      object-fit: cover;
+      border-radius: 2px;
+      object-fit: contain;
       flex-shrink: 0;
+      display: block;
     }
 
     .top-sport-icon {
-      width: 18px;
+      width: 22px;
       height: 18px;
-      border-radius: 4px;
-      object-fit: cover;
+      border-radius: 3px;
+      object-fit: contain;
       flex-shrink: 0;
-    }
-
-    .top-sport-svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .top-sport-svg svg {
-      width: 16px;
-      height: 16px;
+      display: block;
     }
 
     .pick-btn.active {
@@ -620,16 +599,16 @@
       basketball: `<img src="basket.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
       frisbee: `<img src="frisbee.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
       tchoukball: `<img src="tchoukball.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
-      unihockey: `<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3 8.5 15.5"/><path d="M5.5 15.5 10 18.5l2.2-3.3-4.5-3z"/><circle cx="18" cy="18" r="2.2"/></svg>`,
-      volleyball: `<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c3.8 2.6 5.5 6.5 4.2 11.5"/><path d="M4.2 16.5c1.6-4.5 5.4-6.8 10.8-6.2"/><path d="M17.5 18.2c-4.7.2-8.5-2.1-10.2-7.1"/></svg>`
+      unihockey: `<img src="unihockey.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
+      volleyball: `<img src="volleyball.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`
     };
 
     const TOP_ICONS = {
       basketball: `<img src="basket.jpeg" alt="Basketball" class="top-sport-icon" />`,
       frisbee: `<img src="frisbee.jpeg" alt="Ultimate Frisbee" class="top-sport-icon" />`,
       tchoukball: `<img src="tchoukball.jpeg" alt="Tchoukball" class="top-sport-icon" />`,
-      unihockey: `<span class="top-sport-svg" aria-hidden="true">${ICONS.unihockey}</span>`,
-      volleyball: `<span class="top-sport-svg" aria-hidden="true">${ICONS.volleyball}</span>`
+      unihockey: `<img src="unihockey.jpeg" alt="Unihockey" class="top-sport-icon" />`,
+      volleyball: `<img src="volleyball.jpeg" alt="Volleyball" class="top-sport-icon" />`
     };
 
     const SPORTS = {
