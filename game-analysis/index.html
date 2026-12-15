@@ -3,31 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sport-Observer – Angriffs- & Ballverlust-Tracker</title>
+  <title>Game Analysis — SportDesk</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --border: #dde3ec;
-      --text: #18202c;
-      --muted: #606f85;
-      --primary: #1d4ed8;
-      --primary-light: #eff6ff;
-      --team-a: #1d4ed8;
-      --team-a-bg: #dbeafe;
-      --team-b: #b45309;
-      --team-b-bg: #fef3c7;
-      --hit: #15803d;
-      --hit-bg: #dcfce7;
-      --hit-border: #86efac;
-      --miss: #c2410c;
-      --miss-bg: #ffedd5;
-      --miss-border: #fdba74;
-      --to: #b91c1c;
-      --to-bg: #fee2e2;
-      --to-border: #fca5a5;
-      --radius: 14px;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-2: #1a2234;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #3b82f6;
+      --hit: #10b981;
+      --hit-bg: rgba(16, 185, 129, 0.12);
+      --hit-border: rgba(16, 185, 129, 0.35);
+      --miss: #f59e0b;
+      --miss-bg: rgba(245, 158, 11, 0.12);
+      --miss-border: rgba(245, 158, 11, 0.35);
+      --to: #ef4444;
+      --to-bg: rgba(239, 68, 68, 0.12);
+      --to-border: rgba(239, 68, 68, 0.35);
+      --team-a: #3b82f6;
+      --team-b: #a855f7;
     }
 
     * {
@@ -36,590 +32,506 @@
       user-select: none;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.4;
-    }
-
-    .app {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 12px 14px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.3;
+      min-height: 100vh;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Header */
-    .topbar {
+    /* Top Bar */
+    .bar {
+      height: 40px;
+      padding: 0 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
-    .topbar-left {
+    .bar-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
     }
 
-    .title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.78rem;
+    .brand {
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-    }
-
-    .btn-ghost {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-ghost:active {
-      transform: scale(0.98);
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .tag {
+      font-size: 11px;
       color: var(--muted);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Start Screen */
-    .hero-sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin: 4px 0 14px;
-    }
-
-    .sport-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .sport-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .sport-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.08s;
-      box-shadow: var(--shadow);
-    }
-
-    .sport-tile:hover {
-      border-color: var(--primary);
-    }
-
-    .sport-tile:active {
-      transform: scale(0.985);
-    }
-
-    .sport-tile-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .sport-icon {
-      font-size: 1.65rem;
-      line-height: 1;
-    }
-
-    .sport-status {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: var(--muted);
-    }
-
-    .sport-status.active-data {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .sport-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 2px;
-    }
-
-    .sport-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .team-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      font-size: 0.95rem;
-      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      background: var(--surface-2);
       color: var(--text);
-      user-select: text;
-    }
-
-    /* Navigation Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      padding: 11px;
-      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--text);
-      color: #ffffff;
-      border-color: var(--text);
-    }
-
-    /* Team Switcher */
-    .team-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .team-btn {
-      padding: 12px;
-      border-radius: var(--radius);
-      border: 2px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.12s;
-    }
-
-    .team-btn .t-name {
-      font-size: 1rem;
-      font-weight: 800;
-      display: block;
-    }
-
-    .team-btn .t-meta {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
-      display: block;
-    }
-
-    .team-btn.active-a {
-      border-color: var(--team-a);
-      background: var(--team-a-bg);
-      color: var(--team-a);
-    }
-
-    .team-btn.active-b {
-      border-color: var(--team-b);
-      background: var(--team-b-bg);
-      color: var(--team-b);
-    }
-
-    /* Action Buttons */
-    .zone-row {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .zone-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .zone-title {
-      font-weight: 800;
-      font-size: 0.92rem;
-      padding-right: 4px;
-    }
-
-    .zone-sub {
-      display: block;
-      font-size: 0.74rem;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--muted);
-    }
-
-    .tap-btn {
-      min-height: 54px;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 8px 6px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      transition: transform 0.06s;
-    }
-
-    .tap-btn:active {
-      transform: scale(0.96);
-    }
-
-    .tap-count {
-      font-size: 0.75rem;
-      font-weight: 700;
-      opacity: 0.85;
-    }
-
-    .btn-hit {
-      background: var(--hit-bg);
-      color: var(--hit);
-      border-color: var(--hit-border);
-    }
-
-    .btn-miss {
-      background: var(--miss-bg);
-      color: var(--miss);
-      border-color: var(--miss-border);
-    }
-
-    .to-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .btn-to {
-      background: var(--to-bg);
-      color: var(--to);
-      border-color: var(--to-border);
-      min-height: 56px;
-    }
-
-    /* Status & Undo */
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .last-event {
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .last-event strong {
-      color: var(--text);
-    }
-
-    .btn-undo {
-      background: #1e293b;
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .btn-undo:disabled {
+    .btn:active {
+      opacity: 0.8;
+    }
+
+    .btn:disabled {
       opacity: 0.35;
       cursor: not-allowed;
     }
 
-    /* Analytics / Timeout */
-    .coaching-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-      color: #1e3a8a;
+    .btn-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
-    .coaching-box strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .btn-danger {
+      color: #fca5a5;
+      border-color: var(--to-border);
+      background: var(--to-bg);
     }
 
-    .stat-grid {
+    /* Start View (Landscape friendly) */
+    .start-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 12px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 240px 1fr;
       gap: 10px;
     }
 
-    @media (max-width: 520px) {
-      .stat-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .team-stat-card {
+    .panel {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fafbfd;
+      border-radius: 8px;
+      padding: 10px;
     }
 
-    .team-stat-header {
-      font-weight: 800;
-      font-size: 1rem;
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
     }
 
-    .ratio-bar {
-      height: 14px;
-      border-radius: 999px;
-      background: #e2e8f0;
+    .field {
+      margin-bottom: 8px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .field input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 12px;
+      user-select: text;
+    }
+
+    .sport-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .sport-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 9px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 62px;
+    }
+
+    .sport-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sport-btn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+
+    .sport-btn-name {
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .sport-btn-cnt {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sport-btn-sub {
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Landscape Record Layout */
+    .landscape-grid {
+      height: calc(100vh - 40px);
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .zone-table {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .zone-line {
+      display: grid;
+      grid-template-columns: 118px 1fr 1fr;
+      gap: 6px;
+      align-items: stretch;
+      flex: 1;
+      max-height: 68px;
+    }
+
+    .zone-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 4px;
+    }
+
+    .zone-name {
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .zone-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .act-btn {
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .act-btn:active {
+      transform: scale(0.985);
+    }
+
+    .act-hit {
+      background: var(--hit-bg);
+      color: #6ee7b7;
+      border-color: var(--hit-border);
+    }
+
+    .act-miss {
+      background: var(--miss-bg);
+      color: #fcd34d;
+      border-color: var(--miss-border);
+    }
+
+    .act-to {
+      background: var(--to-bg);
+      color: #fca5a5;
+      border-color: var(--to-border);
+      min-height: 44px;
+    }
+
+    .to-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .team-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .team-pick {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .team-pick.sel-a {
+      border-color: var(--team-a);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .team-pick.sel-b {
+      border-color: var(--team-b);
+      background: rgba(168, 85, 247, 0.14);
+    }
+
+    .team-pick-name {
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .team-pick-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-strip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .log-strip strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats View */
+    .stats-wrap {
+      padding: 8px 10px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .summary-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .stats-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .meter {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bg);
       overflow: hidden;
       display: flex;
       margin: 6px 0 8px;
+      border: 1px solid var(--border);
     }
 
-    .ratio-shot {
-      background: #16a34a;
+    .meter-shot {
+      background: var(--hit);
       height: 100%;
     }
 
-    .ratio-to {
-      background: #dc2626;
+    .meter-to {
+      background: var(--to);
       height: 100%;
     }
 
-    .stat-line {
+    .kv {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
-      padding: 4px 0;
-      border-bottom: 1px dashed #e2e8f0;
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(38, 49, 71, 0.55);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .stat-line:last-child {
+    .kv:last-child {
       border-bottom: none;
     }
 
-    .footer-actions {
+    .kv span:first-child {
+      color: var(--muted);
+    }
+
+    .stats-foot {
+      margin-top: 8px;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .btn-primary {
-      flex: 1;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .btn-danger {
-      background: #fff;
-      color: var(--to);
-      border: 1px solid var(--to-border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
+      justify-content: flex-end;
+      gap: 6px;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- STARTSEITE -->
-    <div id="startView">
-      <div class="topbar">
-        <div class="title">Sport-Observer</div>
-        <span class="badge">Live-Statistik</span>
+  <!-- START -->
+  <div id="startView">
+    <div class="bar">
+      <div class="bar-group">
+        <span class="brand">Game Analysis</span>
+        <span class="tag">SportDesk</span>
       </div>
-      <p class="hero-sub">
-        Wähle die Sportart für das Spiel. Jeder Angriff wird entweder als <strong>Abschlussversuch</strong> oder als <strong>Ballverlust</strong> erfasst.
-      </p>
-
-      <div class="card">
-        <div class="section-label">Teamnamen (optional anpassen)</div>
-        <div class="team-inputs">
-          <div class="input-group">
-            <label for="inputTeamA">Team A</label>
-            <input id="inputTeamA" type="text" value="Team A" maxlength="20" />
-          </div>
-          <div class="input-group">
-            <label for="inputTeamB">Team B</label>
-            <input id="inputTeamB" type="text" value="Team B" maxlength="20" />
-          </div>
-        </div>
-      </div>
-
-      <div class="section-label">Sportart wählen</div>
-      <div class="sport-grid" id="sportGrid"></div>
+      <span class="tag">Landscape</span>
     </div>
 
-    <!-- TRACKER & AUSWERTUNG -->
-    <div id="gameView" class="hidden">
-      <div class="topbar">
-        <div class="topbar-left">
-          <button class="btn-ghost" id="btnBackHome">← Sportart</button>
-          <span class="title" id="activeSportTitle">Basketball</span>
+    <div class="start-wrap">
+      <div class="panel">
+        <div class="panel-title">Teams</div>
+        <div class="field">
+          <label for="inputTeamA">Team A</label>
+          <input id="inputTeamA" type="text" value="Team A" maxlength="20" />
         </div>
-        <span class="badge" id="totalChancesBadge">0 Angriffe</span>
+        <div class="field">
+          <label for="inputTeamB">Team B</label>
+          <input id="inputTeamB" type="text" value="Team B" maxlength="20" />
+        </div>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" id="tabRecord">1. Erfassen</button>
-        <button class="tab-btn" id="tabStats">2. Time-out Auswertung</button>
+      <div class="panel">
+        <div class="panel-title">Sportart</div>
+        <div class="sport-list" id="sportList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="gameView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button class="btn" id="btnBack">Start</button>
+        <span class="brand" id="gameTitle">Game Analysis</span>
+        <span class="tag" id="totalTag">0 Angriffe</span>
+      </div>
+      <div class="bar-group">
+        <button class="btn btn-active" id="tabRecord">Erfassen</button>
+        <button class="btn" id="tabStats">Auswertung</button>
+      </div>
+    </div>
+
+    <!-- RECORD (LANDSCAPE) -->
+    <div id="recordView" class="landscape-grid">
+      <div class="panel col-stack">
+        <div class="panel-title">
+          <span id="shotPanelTitle">Abschlussversuch</span>
+          <span>Erfolg / Kein Erfolg</span>
+        </div>
+        <div class="zone-table" id="zonesBox"></div>
       </div>
 
-      <!-- TAB: ERFASSEN -->
-      <div id="recordSection">
-        <div class="team-switch">
-          <button class="team-btn active-a" id="selectTeamA">
-            <span class="t-name" id="labelTeamA">Team A</span>
-            <span class="t-meta" id="metaTeamA">0 Abschlüsse · 0 Ballverluste</span>
-          </button>
-          <button class="team-btn" id="selectTeamB">
-            <span class="t-name" id="labelTeamB">Team B</span>
-            <span class="t-meta" id="metaTeamB">0 Abschlüsse · 0 Ballverluste</span>
-          </button>
-        </div>
-
-        <div class="status-bar">
-          <div class="last-event" id="lastEventText">Bereit – ersten Angriff antippen.</div>
-          <button class="btn-undo" id="btnUndo" disabled>↶ Rückgängig</button>
-        </div>
-
-        <div class="card">
-          <div class="section-label">
-            <span id="shotSectionTitle">Abschlussversuch</span>
-            <span>Erfolg / Kein Erfolg</span>
+      <div class="col-stack">
+        <div class="panel">
+          <div class="panel-title">Aktives Team</div>
+          <div class="team-bar">
+            <button class="team-pick sel-a" id="pickTeamA">
+              <span class="team-pick-name" id="nameTeamA">Team A</span>
+              <span class="team-pick-sub" id="subTeamA">0 / 0</span>
+            </button>
+            <button class="team-pick" id="pickTeamB">
+              <span class="team-pick-name" id="nameTeamB">Team B</span>
+              <span class="team-pick-sub" id="subTeamB">0 / 0</span>
+            </button>
           </div>
-          <div id="zonesContainer"></div>
         </div>
 
-        <div class="card">
-          <div class="section-label">
+        <div class="panel col-stack" style="flex:1;">
+          <div class="panel-title">
             <span>Ballverlust (kein Abschluss)</span>
             <span>1 Tap</span>
           </div>
-          <div class="to-grid" id="turnoversContainer"></div>
+          <div class="to-grid" id="toBox"></div>
+        </div>
+
+        <div class="log-strip">
+          <span id="lastLine">Bereit.</span>
+          <button class="btn" id="btnUndo" disabled>Undo</button>
         </div>
       </div>
+    </div>
 
-      <!-- TAB: AUSWERTUNG -->
-      <div id="statsSection" class="hidden">
-        <div class="coaching-box" id="coachingSummary">
-          <strong>Time-out Kurz-Fazit</strong>
-          Noch keine Ereignisse erfasst.
-        </div>
-
-        <div class="card">
-          <div class="section-label">Gegenüberstellung: Abschluss vs. Ballverlust</div>
-          <div class="stat-grid" id="statsGrid"></div>
-        </div>
-
-        <div class="footer-actions">
-          <button class="btn-primary" id="btnCopyExport">Auswertung als Text kopieren</button>
-          <button class="btn-danger" id="btnResetSport">Spiel zurücksetzen</button>
-        </div>
+    <!-- STATS -->
+    <div id="statsView" class="stats-wrap hidden">
+      <div class="summary-row" id="summaryBox">Noch keine Daten erfasst.</div>
+      <div class="stats-cols" id="statsCols"></div>
+      <div class="stats-foot">
+        <button class="btn" id="btnCopy">Text kopieren</button>
+        <button class="btn btn-danger" id="btnReset">Reset</button>
       </div>
     </div>
   </div>
@@ -629,19 +541,17 @@
       basketball: {
         id: "basketball",
         name: "Basketball",
-        icon: "🏀",
-        desc: "Innen, Mitteldistanz, Aussen vs. Turnovers",
-        shotHeader: "Korbwurf-Versuch",
-        hitLabel: "Treffer",
-        missLabel: "Fehlwurf",
+        sub: "Innen · Mitte · Aussen / TO",
+        hit: "Treffer",
+        miss: "Fehlwurf",
         zones: [
-          { id: "inside", label: "Innen", sub: "Korbleger / Korbnah" },
-          { id: "mid", label: "Mitteldistanz", sub: "Zwischen Zone & 3er" },
-          { id: "outside", label: "Aussen", sub: "Dreier / Distanz" }
+          { id: "inside", label: "Innen", hint: "Korbleger / Nah" },
+          { id: "mid", label: "Mitteldistanz", hint: "Halbfeld" },
+          { id: "outside", label: "Aussen", hint: "3er / Distanz" }
         ],
         turnovers: [
           { id: "pass", label: "Fehlpass" },
-          { id: "dribble", label: "Dribbling-Verlust" },
+          { id: "dribble", label: "Dribbling" },
           { id: "violation", label: "Regelverstoss" },
           { id: "off_foul", label: "Stürmerfoul" }
         ]
@@ -649,90 +559,82 @@
       frisbee: {
         id: "frisbee",
         name: "Ultimate Frisbee",
-        icon: "🥏",
-        desc: "Endzonen-Pässe (nah/weit) vs. Scheibenverluste",
-        shotHeader: "Endzonen-Pass (Punktversuch)",
-        hitLabel: "Punkt (Gefangen)",
-        missLabel: "Nicht gefangen",
+        sub: "Endzone kurz/lang / TO",
+        hit: "Punkt",
+        miss: "Kein Punkt",
         zones: [
-          { id: "short_ez", label: "Kurzer Endzonen-Pass", sub: "Bis ca. 10 Meter" },
-          { id: "long_ez", label: "Langer Endzonen-Pass", sub: "Weitwurf / Huddle" }
+          { id: "short_ez", label: "Endzone kurz", hint: "Bis ca. 10 m" },
+          { id: "long_ez", label: "Endzone lang", hint: "Weit / Huddle" }
         ],
         turnovers: [
-          { id: "throwaway", label: "Fehlpass / Ins Aus" },
-          { id: "drop", label: "Fangfehler (Drop)" },
-          { id: "block", label: "Abgefangen / Block" },
-          { id: "stall", label: "Regel / Anzählzeit (Stall)" }
+          { id: "throwaway", label: "Fehlpass / Aus" },
+          { id: "drop", label: "Fangfehler" },
+          { id: "block", label: "Abgefangen" },
+          { id: "stall", label: "Regel / Stall" }
         ]
       },
       tchoukball: {
         id: "tchoukball",
         name: "Tchoukball",
-        icon: "🤾",
-        desc: "Wurf auf Frame (nah/weit) vs. Ballverluste",
-        shotHeader: "Wurf auf das Frame",
-        hitLabel: "Punkt",
-        missLabel: "Verteidigt / Daneben",
+        sub: "Frame nah/fern / TO",
+        hit: "Punkt",
+        miss: "Abgewehrt",
         zones: [
-          { id: "close_frame", label: "Nahwurf (Zonenrand)", sub: "Sprungwurf nah" },
-          { id: "far_frame", label: "Distanzwurf", sub: "Aus dem Rückraum" }
+          { id: "close_frame", label: "Nahwurf", hint: "Zonenrand" },
+          { id: "far_frame", label: "Distanzwurf", hint: "Rückraum" }
         ],
         turnovers: [
-          { id: "pass_err", label: "Fehlpass / Fallenlassen" },
-          { id: "steps", label: "Schritt- / Passfehler (>3)" },
+          { id: "pass_err", label: "Fehlpass" },
+          { id: "steps", label: "Schritt / >3 Pässe" },
           { id: "zone_err", label: "Zonenfehler" },
-          { id: "frame_err", label: "Eigener Frame / Aus" }
+          { id: "frame_err", label: "Frame / Aus" }
         ]
       },
       unihockey: {
         id: "unihockey",
         name: "Unihockey",
-        icon: "🏑",
-        desc: "Slot, Distanz, Konter vs. Ballverluste",
-        shotHeader: "Torabschluss-Versuch",
-        hitLabel: "Tor",
-        missLabel: "Gehalten / Daneben",
+        sub: "Slot · Distanz · Konter / TO",
+        hit: "Tor",
+        miss: "Kein Tor",
         zones: [
-          { id: "slot", label: "Slot / Nahbereich", sub: "Direkt vor dem Tor" },
-          { id: "distance", label: "Distanzschuss", sub: "Von aussen / hinten" },
-          { id: "counter", label: "Konter / Breakaway", sub: "Schneller Gegenstoss" }
+          { id: "slot", label: "Slot", hint: "Torraum / Nah" },
+          { id: "distance", label: "Distanz", hint: "Von aussen" },
+          { id: "counter", label: "Konter", hint: "Gegenstoss" }
         ],
         turnovers: [
           { id: "bad_pass", label: "Fehlpass" },
-          { id: "stick_loss", label: "Ballverlust im Dribbling" },
-          { id: "foul_play", label: "Regelverstoss / Hoher Stock" },
-          { id: "rink_out", label: "Ball über Bande" }
+          { id: "stick_loss", label: "Dribbling-Verlust" },
+          { id: "foul_play", label: "Regelverstoss" },
+          { id: "rink_out", label: "Über Bande" }
         ]
       },
       volleyball: {
         id: "volleyball",
         name: "Volleyball",
-        icon: "🏐",
-        desc: "Schmetterschlag, Lob/Finte, Service vs. Eigenfehler",
-        shotHeader: "Offensiver Abschluss",
-        hitLabel: "Direkter Punkt",
-        missLabel: "Abgewehrt / Im Spiel",
+        sub: "Smash · Lob · Service / Fehler",
+        hit: "Punkt",
+        miss: "Im Spiel",
         zones: [
-          { id: "spike", label: "Schmetterschlag", sub: "Harter Angriff" },
-          { id: "tip", label: "Lob / Finte", sub: "Gelegter Ball" },
-          { id: "serve", label: "Service-Ass / Druck", sub: "Aufschlag-Punkt" }
+          { id: "spike", label: "Schmetterschlag", hint: "Angriff" },
+          { id: "tip", label: "Lob / Finte", hint: "Gelegt" },
+          { id: "serve", label: "Service", hint: "Aufschlag-Punkt" }
         ],
         turnovers: [
-          { id: "net_out", label: "Angriff ins Netz / Aus" },
-          { id: "receive_err", label: "Annahme- / Zuspiel-Fehler" },
+          { id: "net_out", label: "Netz / Aus" },
+          { id: "receive_err", label: "Annahme / Zuspiel" },
           { id: "serve_err", label: "Service-Fehler" },
-          { id: "tech_foul", label: "Netzberührung / 4x Berührt" }
+          { id: "tech_foul", label: "Regel / 4x" }
         ]
       }
     };
 
-    const STORAGE_KEY = "sport_observer_v1";
+    const STORAGE_KEY = "sportdesk_game_analysis_v1";
 
-    let appState = {
-      teamNames: { A: "Team A", B: "Team B" },
-      activeSportId: null,
+    const state = {
+      teams: { A: "Team A", B: "Team B" },
+      sportId: null,
       activeTeam: "A",
-      eventsBySport: {
+      events: {
         basketball: [],
         frisbee: [],
         tchoukball: [],
@@ -741,406 +643,302 @@
       }
     };
 
-    function loadState() {
+    function load() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.teamNames) appState.teamNames = parsed.teamNames;
-        if (parsed.eventsBySport) {
+        const data = JSON.parse(raw);
+        if (data.teams) state.teams = data.teams;
+        if (data.events) {
           Object.keys(SPORTS).forEach((k) => {
-            if (Array.isArray(parsed.eventsBySport[k])) {
-              appState.eventsBySport[k] = parsed.eventsBySport[k];
-            }
+            if (Array.isArray(data.events[k])) state.events[k] = data.events[k];
           });
         }
-      } catch (e) {
-        console.warn("Konnte Speicherstand nicht laden:", e);
-      }
+      } catch (_) {}
     }
 
-    function saveState() {
+    function save() {
       try {
         localStorage.setItem(
           STORAGE_KEY,
-          JSON.stringify({
-            teamNames: appState.teamNames,
-            eventsBySport: appState.eventsBySport
-          })
+          JSON.stringify({ teams: state.teams, events: state.events })
         );
-      } catch (e) {
-        console.warn("Konnte Speicherstand nicht sichern:", e);
-      }
+      } catch (_) {}
     }
 
-    function getEvents() {
-      return appState.eventsBySport[appState.activeSportId] || [];
+    function curEvents() {
+      return state.events[state.sportId] || [];
     }
 
-    function renderStartScreen() {
-      document.getElementById("inputTeamA").value = appState.teamNames.A;
-      document.getElementById("inputTeamB").value = appState.teamNames.B;
+    function renderStart() {
+      document.getElementById("inputTeamA").value = state.teams.A;
+      document.getElementById("inputTeamB").value = state.teams.B;
 
-      const grid = document.getElementById("sportGrid");
-      grid.innerHTML = "";
+      const list = document.getElementById("sportList");
+      list.innerHTML = "";
 
-      Object.values(SPORTS).forEach((sport) => {
-        const count = (appState.eventsBySport[sport.id] || []).length;
-        const tile = document.createElement("button");
-        tile.className = "sport-tile";
-        tile.innerHTML = `
-          <div class="sport-tile-top">
-            <span class="sport-icon">${sport.icon}</span>
-            <span class="sport-status ${count > 0 ? "active-data" : ""}">
-              ${count > 0 ? count + " erfasst" : "Neu"}
-            </span>
+      Object.values(SPORTS).forEach((sp) => {
+        const cnt = (state.events[sp.id] || []).length;
+        const btn = document.createElement("button");
+        btn.className = "sport-btn";
+        btn.innerHTML = `
+          <div class="sport-btn-top">
+            <span class="sport-btn-name">${sp.name}</span>
+            <span class="sport-btn-cnt">${cnt > 0 ? cnt + " Eintr." : "—"}</span>
           </div>
-          <div class="sport-name">${sport.name}</div>
-          <div class="sport-desc">${sport.desc}</div>
+          <div class="sport-btn-sub">${sp.sub}</div>
         `;
-        tile.addEventListener("click", () => openSport(sport.id));
-        grid.appendChild(tile);
+        btn.addEventListener("click", () => startGame(sp.id));
+        list.appendChild(btn);
       });
     }
 
-    function openSport(sportId) {
-      const nameA = document.getElementById("inputTeamA").value.trim() || "Team A";
-      const nameB = document.getElementById("inputTeamB").value.trim() || "Team B";
-      appState.teamNames = { A: nameA, B: nameB };
-      appState.activeSportId = sportId;
-      appState.activeTeam = "A";
-      saveState();
+    function startGame(sportId) {
+      state.teams.A = document.getElementById("inputTeamA").value.trim() || "Team A";
+      state.teams.B = document.getElementById("inputTeamB").value.trim() || "Team B";
+      state.sportId = sportId;
+      state.activeTeam = "A";
+      save();
 
       document.getElementById("startView").classList.add("hidden");
       document.getElementById("gameView").classList.remove("hidden");
-      switchTab("record");
-      renderGameScreen();
+      setTab("record");
+      renderGame();
     }
 
-    function switchTab(tab) {
-      const isRecord = tab === "record";
-      document.getElementById("tabRecord").classList.toggle("active", isRecord);
-      document.getElementById("tabStats").classList.toggle("active", !isRecord);
-      document.getElementById("recordSection").classList.toggle("hidden", !isRecord);
-      document.getElementById("statsSection").classList.toggle("hidden", isRecord);
-      if (!isRecord) renderStats();
+    function setTab(mode) {
+      const rec = mode === "record";
+      document.getElementById("tabRecord").classList.toggle("btn-active", rec);
+      document.getElementById("tabStats").classList.toggle("btn-active", !rec);
+      document.getElementById("recordView").classList.toggle("hidden", !rec);
+      document.getElementById("statsView").classList.toggle("hidden", rec);
+      if (!rec) renderStats();
     }
 
-    function recordShot(zoneId, made) {
-      const sport = SPORTS[appState.activeSportId];
-      const zone = sport.zones.find((z) => z.id === zoneId);
-      const event = {
+    function addShot(zoneId, made) {
+      const sp = SPORTS[state.sportId];
+      const z = sp.zones.find((x) => x.id === zoneId);
+      curEvents().push({
         id: Date.now() + Math.random(),
-        team: appState.activeTeam,
-        outcome: "shot",
+        team: state.activeTeam,
+        type: "shot",
         zoneId,
-        zoneLabel: zone ? zone.label : zoneId,
         made,
-        label: `${zone ? zone.label : zoneId}: ${made ? sport.hitLabel : sport.missLabel}`
-      };
-      getEvents().push(event);
-      saveState();
-      renderGameScreen();
+        text: `${z ? z.label : zoneId}: ${made ? sp.hit : sp.miss}`
+      });
+      save();
+      renderGame();
     }
 
-    function recordTurnover(toId) {
-      const sport = SPORTS[appState.activeSportId];
-      const toObj = sport.turnovers.find((t) => t.id === toId);
-      const event = {
+    function addTurnover(toId) {
+      const sp = SPORTS[state.sportId];
+      const t = sp.turnovers.find((x) => x.id === toId);
+      curEvents().push({
         id: Date.now() + Math.random(),
-        team: appState.activeTeam,
-        outcome: "turnover",
+        team: state.activeTeam,
+        type: "to",
         toId,
-        label: `Ballverlust (${toObj ? toObj.label : toId})`
-      };
-      getEvents().push(event);
-      saveState();
-      renderGameScreen();
+        text: `TO: ${t ? t.label : toId}`
+      });
+      save();
+      renderGame();
     }
 
-    function undoLast() {
-      const events = getEvents();
-      if (!events.length) return;
-      events.pop();
-      saveState();
-      renderGameScreen();
+    function undo() {
+      const ev = curEvents();
+      if (!ev.length) return;
+      ev.pop();
+      save();
+      renderGame();
     }
 
-    function renderGameScreen() {
-      const sport = SPORTS[appState.activeSportId];
-      const events = getEvents();
+    function renderGame() {
+      const sp = SPORTS[state.sportId];
+      const ev = curEvents();
 
-      document.getElementById("activeSportTitle").textContent = `${sport.icon} ${sport.name}`;
-      document.getElementById("totalChancesBadge").textContent = `${events.length} Angriffe`;
+      document.getElementById("gameTitle").textContent = `${sp.name} — Game Analysis`;
+      document.getElementById("totalTag").textContent = `${ev.length} Angriffe`;
 
-      document.getElementById("labelTeamA").textContent = appState.teamNames.A;
-      document.getElementById("labelTeamB").textContent = appState.teamNames.B;
+      document.getElementById("nameTeamA").textContent = state.teams.A;
+      document.getElementById("nameTeamB").textContent = state.teams.B;
 
-      const btnA = document.getElementById("selectTeamA");
-      const btnB = document.getElementById("selectTeamB");
-      btnA.className = "team-btn" + (appState.activeTeam === "A" ? " active-a" : "");
-      btnB.className = "team-btn" + (appState.activeTeam === "B" ? " active-b" : "");
+      document.getElementById("pickTeamA").className =
+        "team-pick" + (state.activeTeam === "A" ? " sel-a" : "");
+      document.getElementById("pickTeamB").className =
+        "team-pick" + (state.activeTeam === "B" ? " sel-b" : "");
 
-      ["A", "B"].forEach((t) => {
-        const tEvents = events.filter((e) => e.team === t);
-        const shots = tEvents.filter((e) => e.outcome === "shot").length;
-        const tos = tEvents.filter((e) => e.outcome === "turnover").length;
-        document.getElementById(`metaTeam${t}`).textContent = `${shots} Abschlüsse · ${tos} Ballverluste`;
+      ["A", "B"].forEach((k) => {
+        const te = ev.filter((e) => e.team === k);
+        const sh = te.filter((e) => e.type === "shot").length;
+        const to = te.filter((e) => e.type === "to").length;
+        document.getElementById(`subTeam${k}`).textContent = `${sh} Abschl. · ${to} TO`;
       });
 
-      const last = events[events.length - 1];
-      const lastEl = document.getElementById("lastEventText");
-      if (last) {
-        const tName = appState.teamNames[last.team];
-        lastEl.innerHTML = `Zuletzt: <strong>${tName}</strong> – ${last.label}`;
-      } else {
-        lastEl.textContent = "Bereit – ersten Angriff antippen.";
-      }
-      document.getElementById("btnUndo").disabled = events.length === 0;
+      const last = ev[ev.length - 1];
+      document.getElementById("lastLine").innerHTML = last
+        ? `Letzter Eintrag: <strong>${state.teams[last.team]}</strong> — ${last.text}`
+        : "Noch kein Eintrag.";
+      document.getElementById("btnUndo").disabled = ev.length === 0;
 
-      // Render Zones for Active Team
-      document.getElementById("shotSectionTitle").textContent = `${sport.shotHeader} (${appState.teamNames[appState.activeTeam]})`;
-      const zonesContainer = document.getElementById("zonesContainer");
-      zonesContainer.innerHTML = "";
+      document.getElementById("shotPanelTitle").textContent =
+        `Abschlussversuch (${state.teams[state.activeTeam]})`;
 
-      const teamEvents = events.filter((e) => e.team === appState.activeTeam);
+      const zonesBox = document.getElementById("zonesBox");
+      zonesBox.innerHTML = "";
+      const activeTeamEvents = ev.filter((e) => e.team === state.activeTeam);
 
-      sport.zones.forEach((z) => {
-        const hits = teamEvents.filter((e) => e.outcome === "shot" && e.zoneId === z.id && e.made).length;
-        const misses = teamEvents.filter((e) => e.outcome === "shot" && e.zoneId === z.id && !e.made).length;
+      sp.zones.forEach((z) => {
+        const hits = activeTeamEvents.filter((e) => e.type === "shot" && e.zoneId === z.id && e.made).length;
+        const misses = activeTeamEvents.filter((e) => e.type === "shot" && e.zoneId === z.id && !e.made).length;
 
         const row = document.createElement("div");
-        row.className = "zone-row";
+        row.className = "zone-line";
         row.innerHTML = `
-          <div class="zone-title">
-            ${z.label}
-            <span class="zone-sub">${z.sub}</span>
+          <div class="zone-info">
+            <span class="zone-name">${z.label}</span>
+            <span class="zone-hint">${z.hint}</span>
           </div>
-          <button class="tap-btn btn-hit">
-            <span>+ ${sport.hitLabel}</span>
-            <span class="tap-count">${hits}x</span>
-          </button>
-          <button class="tap-btn btn-miss">
-            <span>+ ${sport.missLabel}</span>
-            <span class="tap-count">${misses}x</span>
-          </button>
+          <button class="act-btn act-hit"><span>${sp.hit}</span><span>${hits}</span></button>
+          <button class="act-btn act-miss"><span>${sp.miss}</span><span>${misses}</span></button>
         `;
-        const buttons = row.querySelectorAll("button");
-        buttons[0].addEventListener("click", () => recordShot(z.id, true));
-        buttons[1].addEventListener("click", () => recordShot(z.id, false));
-        zonesContainer.appendChild(row);
+        const btns = row.querySelectorAll("button");
+        btns[0].addEventListener("click", () => addShot(z.id, true));
+        btns[1].addEventListener("click", () => addShot(z.id, false));
+        zonesBox.appendChild(row);
       });
 
-      // Render Turnovers for Active Team
-      const toContainer = document.getElementById("turnoversContainer");
-      toContainer.innerHTML = "";
-
-      sport.turnovers.forEach((to) => {
-        const count = teamEvents.filter((e) => e.outcome === "turnover" && e.toId === to.id).length;
+      const toBox = document.getElementById("toBox");
+      toBox.innerHTML = "";
+      sp.turnovers.forEach((t) => {
+        const cnt = activeTeamEvents.filter((e) => e.type === "to" && e.toId === t.id).length;
         const btn = document.createElement("button");
-        btn.className = "tap-btn btn-to";
-        btn.innerHTML = `
-          <span>+ ${to.label}</span>
-          <span class="tap-count">${count}x</span>
-        `;
-        btn.addEventListener("click", () => recordTurnover(to.id));
-        toContainer.appendChild(btn);
+        btn.className = "act-btn act-to";
+        btn.innerHTML = `<span>${t.label}</span><span>${cnt}</span>`;
+        btn.addEventListener("click", () => addTurnover(t.id));
+        toBox.appendChild(btn);
       });
 
-      if (!document.getElementById("statsSection").classList.contains("hidden")) {
+      if (!document.getElementById("statsView").classList.contains("hidden")) {
         renderStats();
       }
     }
 
-    function calcTeamStats(teamKey) {
-      const sport = SPORTS[appState.activeSportId];
-      const list = getEvents().filter((e) => e.team === teamKey);
-      const shots = list.filter((e) => e.outcome === "shot");
+    function teamMetrics(teamKey) {
+      const sp = SPORTS[state.sportId];
+      const list = curEvents().filter((e) => e.team === teamKey);
+      const shots = list.filter((e) => e.type === "shot");
       const hits = shots.filter((e) => e.made);
-      const tos = list.filter((e) => e.outcome === "turnover");
+      const tos = list.filter((e) => e.type === "to");
       const total = list.length;
 
-      const shotRate = total > 0 ? Math.round((shots.length / total) * 100) : 0;
-      const toRate = total > 0 ? 100 - shotRate : 0;
-      const hitRate = shots.length > 0 ? Math.round((hits.length / shots.length) * 100) : 0;
+      const shotPct = total ? Math.round((shots.length / total) * 100) : 0;
+      const toPct = total ? 100 - shotPct : 0;
+      const hitPct = shots.length ? Math.round((hits.length / shots.length) * 100) : 0;
 
-      // Top Turnover Reason
-      let topTo = "–";
-      if (tos.length > 0) {
-        const counts = {};
-        tos.forEach((e) => {
-          counts[e.toId] = (counts[e.toId] || 0) + 1;
-        });
-        const bestId = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
-        const found = sport.turnovers.find((t) => t.id === bestId);
-        topTo = `${found ? found.label : bestId} (${counts[bestId]}x)`;
+      let topTo = "—";
+      if (tos.length) {
+        const map = {};
+        tos.forEach((e) => { map[e.toId] = (map[e.toId] || 0) + 1; });
+        const topId = Object.keys(map).sort((a, b) => map[b] - map[a])[0];
+        const found = sp.turnovers.find((t) => t.id === topId);
+        topTo = `${found ? found.label : topId} (${map[topId]})`;
       }
 
-      const zoneBreakdown = sport.zones.map((z) => {
-        const zShots = shots.filter((e) => e.zoneId === z.id);
-        const zHits = zShots.filter((e) => e.made);
-        const pct = zShots.length > 0 ? Math.round((zHits.length / zShots.length) * 100) : 0;
-        return {
-          label: z.label,
-          made: zHits.length,
-          attempts: zShots.length,
-          pct
-        };
+      const zones = sp.zones.map((z) => {
+        const zs = shots.filter((e) => e.zoneId === z.id);
+        const zh = zs.filter((e) => e.made);
+        const pct = zs.length ? Math.round((zh.length / zs.length) * 100) : 0;
+        return { label: z.label, made: zh.length, att: zs.length, pct };
       });
 
       return {
-        name: appState.teamNames[teamKey],
+        name: state.teams[teamKey],
         total,
         shotsCount: shots.length,
         hitsCount: hits.length,
         tosCount: tos.length,
-        shotRate,
-        toRate,
-        hitRate,
+        shotPct,
+        toPct,
+        hitPct,
         topTo,
-        zoneBreakdown
+        zones
       };
     }
 
     function renderStats() {
-      const sport = SPORTS[appState.activeSportId];
-      const sA = calcTeamStats("A");
-      const sB = calcTeamStats("B");
+      const sp = SPORTS[state.sportId];
+      const a = teamMetrics("A");
+      const b = teamMetrics("B");
 
-      // Coaching Summary
-      const box = document.getElementById("coachingSummary");
-      if (sA.total === 0 && sB.total === 0) {
-        box.innerHTML = `<strong>Time-out Kurz-Fazit</strong>Noch keine Angriffe erfasst.`;
+      const sumBox = document.getElementById("summaryBox");
+      if (!a.total && !b.total) {
+        sumBox.textContent = "Noch keine Daten erfasst.";
       } else {
-        const sentence1 = `${sA.name} schliesst ${sA.shotRate}% der Angriffe mit einem Versuch ab (${sA.tosCount} Ballverluste), ${sB.name} kommt auf ${sB.shotRate}% (${sB.tosCount} Ballverluste).`;
-        let focusTeam = sA.tosCount >= sB.tosCount ? sA : sB;
-        const sentence2 =
-          focusTeam.tosCount > 0
-            ? `Grösster Hebel bei ${focusTeam.name}: Ballverluste reduzieren – Hauptursache ist „${focusTeam.topTo}“.`
-            : `Beide Teams spielen bisher extrem sicher ohne Ballverluste.`;
-        box.innerHTML = `<strong>Time-out Kurz-Fazit (${sport.name})</strong>${sentence1}<br>${sentence2}`;
+        sumBox.textContent =
+          `${sp.name} | ${a.name}: ${a.shotPct}% Abschluss (${a.shotsCount}/${a.total}), ${a.tosCount} TO (${a.toPct}%) · ` +
+          `${b.name}: ${b.shotPct}% Abschluss (${b.shotsCount}/${b.total}), ${b.tosCount} TO (${b.toPct}%)`;
       }
 
-      const grid = document.getElementById("statsGrid");
-      grid.innerHTML = "";
+      const cols = document.getElementById("statsCols");
+      cols.innerHTML = "";
 
-      [sA, sB].forEach((s) => {
-        const zoneHtml = s.zoneBreakdown
-          .map(
-            (z) => `
-            <div class="stat-line">
-              <span>${z.label}</span>
-              <strong>${z.made}/${z.attempts} (${z.pct}%)</strong>
-            </div>`
-          )
+      [a, b].forEach((m) => {
+        const zHtml = m.zones
+          .map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`)
           .join("");
 
         const card = document.createElement("div");
-        card.className = "team-stat-card";
+        card.className = "panel";
         card.innerHTML = `
-          <div class="team-stat-header">
-            <span>${s.name}</span>
-            <span>${s.total} Angriffe</span>
+          <div class="panel-title"><span>${m.name}</span><span>${m.total} Angriffe</span></div>
+          <div class="meter">
+            <div class="meter-shot" style="width:${m.shotPct}%"></div>
+            <div class="meter-to" style="width:${m.toPct}%"></div>
           </div>
-          <div class="ratio-bar">
-            <div class="ratio-shot" style="width: ${s.shotRate}%"></div>
-            <div class="ratio-to" style="width: ${s.toRate}%"></div>
-          </div>
-          <div class="stat-line">
-            <span>Abschlussversuche</span>
-            <strong>${s.shotsCount} (${s.shotRate}%)</strong>
-          </div>
-          <div class="stat-line">
-            <span>Ballverluste</span>
-            <strong>${s.tosCount} (${s.toRate}%)</strong>
-          </div>
-          <div class="stat-line">
-            <span>Erfolgsquote Abschlüsse</span>
-            <strong>${s.hitsCount}/${s.shotsCount} (${s.hitRate}%)</strong>
-          </div>
-          <div class="stat-line">
-            <span>Häufigster Ballverlust</span>
-            <strong>${s.topTo}</strong>
-          </div>
-          <div style="margin-top:8px; font-size:0.75rem; font-weight:800; color:var(--muted);">NACH ZONE / ART</div>
-          ${zoneHtml}
+          <div class="kv"><span>Abschlussversuche</span><span>${m.shotsCount} (${m.shotPct}%)</span></div>
+          <div class="kv"><span>Ballverluste</span><span>${m.tosCount} (${m.toPct}%)</span></div>
+          <div class="kv"><span>Trefferquote</span><span>${m.hitsCount}/${m.shotsCount} (${m.hitPct}%)</span></div>
+          <div class="kv"><span>Haupt-Ballverlust</span><span>${m.topTo}</span></div>
+          <div style="margin-top:6px;">${zHtml}</div>
         `;
-        grid.appendChild(card);
+        cols.appendChild(card);
       });
     }
 
-    function copyExportText() {
-      const sport = SPORTS[appState.activeSportId];
-      const sA = calcTeamStats("A");
-      const sB = calcTeamStats("B");
-
-      const formatTeam = (s) => {
-        const zones = s.zoneBreakdown.map((z) => `  - ${z.label}: ${z.made}/${z.attempts} (${z.pct}%)`).join("\n");
-        return [
-          `${s.name} (${s.total} Angriffe):`,
-          `  Abschlussversuche: ${s.shotsCount} (${s.shotRate}%) | Erfolgreich: ${s.hitsCount}/${s.shotsCount} (${s.hitRate}%)`,
-          `  Ballverluste: ${s.tosCount} (${s.toRate}%) | Hauptgrund: ${s.topTo}`,
-          zones
-        ].join("\n");
-      };
-
-      const report = [
-        `SPORT-OBSERVER AUSWERTUNG – ${sport.name.toUpperCase()}`,
-        `Datum: ${new Date().toLocaleDateString("de-CH")}`,
-        `----------------------------------------`,
-        formatTeam(sA),
-        ``,
-        formatTeam(sB)
+    function copyText() {
+      const sp = SPORTS[state.sportId];
+      const a = teamMetrics("A");
+      const b = teamMetrics("B");
+      const fmt = (m) => [
+        `${m.name} (${m.total} Angriffe): Abschluss ${m.shotsCount} (${m.shotPct}%), TO ${m.tosCount} (${m.toPct}%), Quote ${m.hitsCount}/${m.shotsCount} (${m.hitPct}%), Top-TO: ${m.topTo}`,
+        ...m.zones.map((z) => `  - ${z.label}: ${z.made}/${z.att} (${z.pct}%)`)
       ].join("\n");
 
-      navigator.clipboard
-        .writeText(report)
-        .then(() => {
-          const btn = document.getElementById("btnCopyExport");
-          const orig = btn.textContent;
-          btn.textContent = "Kopiert!";
-          setTimeout(() => (btn.textContent = orig), 1800);
-        })
-        .catch(() => {
-          alert(report);
-        });
+      const out = `GAME ANALYSIS — ${sp.name}\n\n${fmt(a)}\n\n${fmt(b)}`;
+      navigator.clipboard?.writeText(out).catch(() => {});
     }
 
-    // Event Listeners
-    document.getElementById("btnBackHome").addEventListener("click", () => {
+    document.getElementById("btnBack").addEventListener("click", () => {
       document.getElementById("gameView").classList.add("hidden");
       document.getElementById("startView").classList.remove("hidden");
-      renderStartScreen();
+      renderStart();
     });
 
-    document.getElementById("tabRecord").addEventListener("click", () => switchTab("record"));
-    document.getElementById("tabStats").addEventListener("click", () => switchTab("stats"));
-
-    document.getElementById("selectTeamA").addEventListener("click", () => {
-      appState.activeTeam = "A";
-      renderGameScreen();
-    });
-
-    document.getElementById("selectTeamB").addEventListener("click", () => {
-      appState.activeTeam = "B";
-      renderGameScreen();
-    });
-
-    document.getElementById("btnUndo").addEventListener("click", undoLast);
-    document.getElementById("btnCopyExport").addEventListener("click", copyExportText);
-
-    document.getElementById("btnResetSport").addEventListener("click", () => {
-      const sport = SPORTS[appState.activeSportId];
-      if (!confirm(`Alle erfassten Daten für ${sport.name} wirklich löschen?`)) return;
-      appState.eventsBySport[appState.activeSportId] = [];
-      saveState();
-      renderGameScreen();
+    document.getElementById("tabRecord").addEventListener("click", () => setTab("record"));
+    document.getElementById("tabStats").addEventListener("click", () => setTab("stats"));
+    document.getElementById("pickTeamA").addEventListener("click", () => { state.activeTeam = "A"; renderGame(); });
+    document.getElementById("pickTeamB").addEventListener("click", () => { state.activeTeam = "B"; renderGame(); });
+    document.getElementById("btnUndo").addEventListener("click", undo);
+    document.getElementById("btnCopy").addEventListener("click", copyText);
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state.events[state.sportId] = [];
+      save();
+      renderGame();
       renderStats();
     });
 
-    // Init
-    loadState();
-    renderStartScreen();
+    load();
+    renderStart();
   </script>
 </body>
 </html>
