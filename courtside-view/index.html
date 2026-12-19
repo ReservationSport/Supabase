@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Courtside-View — Sport-Desk BBZO</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --surface: #111722;
+      --surface-2: #182132;
+      --border: #253147;
+      --text: #e6edf7;
+      --muted: #8a9bb5;
+      --accent: #3b82f6;
+      --hit: #10b981;
+      --hit-bg: rgba(16, 185, 129, 0.14);
+      --hit-border: rgba(16, 185, 129, 0.42);
+      --miss: #ef4444;
+      --miss-bg: rgba(239, 68, 68, 0.14);
+      --miss-border: rgba(239, 68, 68, 0.42);
+      --to: #f59e0b;
+      --to-bg: rgba(245, 158, 11, 0.14);
+      --to-border: rgba(245, 158, 11, 0.42);
+      --scout: #a855f7;
+      --scout-bg: rgba(168, 85, 247, 0.16);
+      --scout-border: rgba(168, 85, 247, 0.5);
+      --team-a: #3b82f6;
+      --team-b: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.2;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Bar */
+    .bar {
+      height: 40px;
+      padding: 0 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      opacity: 0.8;
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-danger {
+      color: #fca5a5;
+      border-color: var(--miss-border);
+      background: var(--miss-bg);
+    }
+
+    /* Main Landing View (4 Pillars only) */
+    .landing-screen {
+      height: calc(100dvh - 40px);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .pillars-grid-4 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pillar-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .pillar-btn:active {
+      transform: scale(0.985);
+    }
+
+    .pillar-btn.p-analyse {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.16), var(--surface));
+    }
+
+    .pillar-btn.p-coach {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), var(--surface));
+    }
+
+    .pillar-btn.p-reporter {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), var(--surface));
+    }
+
+    .pillar-btn.p-scout {
+      border-color: var(--scout-border);
+      background: linear-gradient(180deg, var(--scout-bg), var(--surface));
+    }
+
+    .pillar-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .pillar-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.3;
+      max-width: 280px;
+    }
+
+    /* Setup View (Step 2: Sportart & Teams) */
+    .start-screen {
+      height: calc(100dvh - 40px);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 8px;
+    }
+
+    .step-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sport-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .pick-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      min-height: 42px;
+      padding: 3px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    .sport-img-icon {
+      width: 17px;
+      height: 13px;
+      border-radius: 2px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .top-sport-icon {
+      width: 22px;
+      height: 18px;
+      border-radius: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .pick-btn.active {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .start-cta {
+      width: 100%;
+      height: 42px;
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .start-cta:active {
+      opacity: 0.88;
+    }
+
+    /* Analysis View (Landscape) */
+    .analysis-screen {
+      height: calc(100dvh - 40px);
+      padding: 5px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .switch-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .team-switch-btn {
+      height: 34px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .team-switch-btn.active-a {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: var(--team-a);
+      color: #fff;
+    }
+
+    .team-switch-btn.active-b {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: var(--team-b);
+      color: #fff;
+    }
+
+    .type-switch-btn {
+      height: 32px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .type-switch-btn.active-shot {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--hit);
+      color: #6ee7b7;
+    }
+
+    .type-switch-btn.active-to {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--to);
+      color: #fcd34d;
+    }
+
+    .action-stage {
+      flex: 1;
+      min-height: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shots-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      height: 100%;
+    }
+
+    .shot-line {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 164px 1fr 1fr;
+      gap: 6px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .shot-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 3px;
+    }
+
+    .shot-zone-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .shot-zone-sub {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .big-tap {
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-tap:active {
+      transform: scale(0.985);
+    }
+
+    .tap-hit {
+      background: var(--hit-bg);
+      border-color: var(--hit-border);
+      color: #6ee7b7;
+    }
+
+    .tap-miss {
+      background: var(--miss-bg);
+      border-color: var(--miss-border);
+      color: #fca5a5;
+    }
+
+    .to-pane {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      height: 100%;
+    }
+
+    .to-pane.cols-2 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .tap-to {
+      background: var(--to-bg);
+      border-color: var(--to-border);
+      color: #fcd34d;
+    }
+
+    .bottom-strip {
+      height: 30px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .bottom-strip strong {
+      color: var(--text);
+    }
+
+    /* Stats View */
+    .stats-screen {
+      height: calc(100dvh - 40px);
+      padding: 6px 8px;
+      overflow-y: auto;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .summary-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .stats-grid.one-col {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 8px;
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .ratio-track {
+      height: 7px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 6px;
+    }
+
+    .ratio-s {
+      background: var(--hit);
+      height: 100%;
+    }
+
+    .ratio-t {
+      background: var(--to);
+      height: 100%;
+    }
+
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(37, 49, 71, 0.55);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kv:last-child {
+      border-bottom: none;
+    }
+
+    .kv span:first-child {
+      color: var(--muted);
+    }
+
+    .stats-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    /* Coach View */
+    .coach-screen {
+      height: calc(100dvh - 40px);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .coach-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      overflow-y: auto;
+    }
+
+    .focus-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .focus-card.selected {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--hit);
+      color: #fff;
+    }
+
+    .focus-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .focus-card.selected .focus-badge {
+      background: var(--hit);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    .coach-plenum-box {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .active-focus-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--hit-border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .active-focus-banner h4 {
+      margin: 0 0 4px 0;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      letter-spacing: 0.04em;
+    }
+
+    .active-focus-item {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+
+    .ampel-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .ampel-btn {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .ampel-btn.active-g {
+      background: var(--hit-bg);
+      border-color: var(--hit);
+      color: #6ee7b7;
+    }
+
+    .ampel-btn.active-y {
+      background: var(--to-bg);
+      border-color: var(--to);
+      color: #fcd34d;
+    }
+
+    .ampel-btn.active-r {
+      background: var(--miss-bg);
+      border-color: var(--miss);
+      color: #fca5a5;
+    }
+
+    .coach-note-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      padding: 7px 9px;
+      font-size: 12px;
+      font-family: inherit;
+      user-select: text;
+    }
+
+    /* Reporter View */
+    .reporter-screen {
+      height: calc(100dvh - 40px);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .award-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .award-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .award-card.filled {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), var(--surface));
+    }
+
+    .award-card.mvp {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 1px #fbbf24 inset;
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.24), var(--surface));
+    }
+
+    .award-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .award-cat {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #fcd34d;
+    }
+
+    .award-team-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .award-team-pill.t-a {
+      border-color: var(--team-a);
+      color: #93c5fd;
+    }
+
+    .award-team-pill.t-b {
+      border-color: var(--team-b);
+      color: #d8b4fe;
+    }
+
+    .award-body {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 3px 0;
+    }
+
+    .award-body.empty {
+      color: var(--muted);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .award-foot {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rep-plenum {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .mvp-spotlight {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.08));
+      border: 1.5px solid #fbbf24;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .mvp-spotlight-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 3px;
+    }
+
+    .mvp-spotlight-text {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .rep-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .rep-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .rep-item.is-mvp {
+      border-color: #fbbf24;
+    }
+
+    /* Scout View (4th Pillar: 1-zu-1 / Peer-Feedback) */
+    .scout-screen {
+      height: calc(100dvh - 40px);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .scout-top-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .scout-name-input {
+      width: 100%;
+      height: 36px;
+      background: var(--surface);
+      border: 1.5px solid var(--scout-border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      user-select: text;
+    }
+
+    .scout-focus-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .scout-focus-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 6px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scout-focus-pill.active {
+      background: var(--scout-bg);
+      border-color: var(--scout);
+      color: #f3e8ff;
+    }
+
+    .scout-tap-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .scout-big-btn {
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scout-big-btn:active {
+      transform: scale(0.985);
+    }
+
+    .scout-big-btn.s-pos {
+      background: var(--hit-bg);
+      border-color: var(--hit-border);
+      color: #6ee7b7;
+    }
+
+    .scout-big-btn.s-neg {
+      background: var(--miss-bg);
+      border-color: var(--miss-border);
+      color: #fca5a5;
+    }
+
+    .scout-big-btn.s-star {
+      background: var(--scout-bg);
+      border-color: var(--scout-border);
+      color: #e9d5ff;
+    }
+
+    .scout-count {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .scout-btn-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .scout-btn-sub {
+      font-size: 10.5px;
+      opacity: 0.85;
+    }
+
+    .scout-feedback-card {
+      flex: 1;
+      background: var(--surface);
+      border: 1.5px solid var(--scout-border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .scout-fb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .scout-fb-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .scout-fb-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #d8b4fe;
+      margin-bottom: 3px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fcd34d;
+    }
+
+    .modal-old {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 7px;
+    }
+
+    .modal-teams {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      padding: 8px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      user-select: text;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. VORGELAGERTE HAUPTSEITE: NUR MODUS WÄHLEN -->
+  <div id="landingView">
+    <div class="bar">
+      <div class="bar-group">
+        <img src="logo.jpeg" alt="Courtside-View Logo" class="brand-logo" />
+        <span class="brand">Courtside-View</span>
+        <span class="tag">Sport-Desk BBZO</span>
+      </div>
+      <span class="tag">Modus wählen</span>
+    </div>
+
+    <div class="landing-screen">
+      <div class="pillars-grid-4">
+        <button type="button" class="pillar-btn p-analyse" data-pillar="analyse">
+          <span class="pillar-title">Analyse</span>
+          <span class="pillar-sub">Würfe, Zonen & Ballverluste des Teams live erfassen</span>
+        </button>
+
+        <button type="button" class="pillar-btn p-coach" data-pillar="coach">
+          <span class="pillar-title">Coach</span>
+          <span class="pillar-sub">1–2 Team-Foki setzen, Pause & Plenum begleiten</span>
+        </button>
+
+        <button type="button" class="pillar-btn p-reporter" data-pillar="reporter">
+          <span class="pillar-title">Reporter</span>
+          <span class="pillar-sub">Top-6 Momente sammeln & Aktion des Spiels wählen</span>
+        </button>
+
+        <button type="button" class="pillar-btn p-scout" data-pillar="scout">
+          <span class="pillar-title">Scout</span>
+          <span class="pillar-sub">1 Person beobachten & 30-Sekunden-Peer-Feedback geben</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SETUP-SEITE: SPORTART & TEAMS WÄHLEN -->
+  <div id="setupView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button type="button" class="btn btnLanding">Modus</button>
+        <img src="logo.jpeg" alt="Courtside-View Logo" class="brand-logo" />
+        <span class="brand" id="setupPillarTitle">Analyse</span>
+        <span class="tag">Sportart wählen</span>
+      </div>
+    </div>
+
+    <div class="start-screen">
+      <div class="step-box">
+        <div class="step-label">1. Sportart wählen</div>
+        <div class="sport-grid" id="sportGrid"></div>
+      </div>
+
+      <div class="step-box" id="teamModeBox">
+        <div class="step-label">2. Teams wählen</div>
+        <div class="mode-grid">
+          <button type="button" class="pick-btn" id="btnMode1">1 Team</button>
+          <button type="button" class="pick-btn" id="btnMode2">2 Teams</button>
+        </div>
+      </div>
+
+      <button type="button" class="start-cta" id="btnLaunchChosen">Starten</button>
+    </div>
+  </div>
+
+  <!-- MODUS 1: ANALYSE -->
+  <div id="gameView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button type="button" class="btn btnLanding">Modus</button>
+        <span class="topSportIconSlot"></span>
+        <span class="brand topSportName">Basketball</span>
+        <span class="tag topModeTag">2 Teams</span>
+        <span class="tag" id="topTotalTag">0 Angriffe</span>
+      </div>
+      <div class="bar-group">
+        <button type="button" class="btn btn-active" id="tabRecord">Analyse</button>
+        <button type="button" class="btn" id="tabStats">Auswertung</button>
+      </div>
+    </div>
+
+    <div id="recordView" class="analysis-screen">
+      <div class="switch-row-2" id="teamSwitchRow">
+        <button type="button" class="team-switch-btn active-a" id="switchTeamA">
+          <span id="labelTeamA">Team A (aktiv)</span>
+          <span id="countTeamA">0 Würfe · 0 TO</span>
+        </button>
+        <button type="button" class="team-switch-btn" id="switchTeamB">
+          <span id="labelTeamB">Team B</span>
+          <span id="countTeamB">0 Würfe · 0 TO</span>
+        </button>
+      </div>
+
+      <div class="switch-row-2">
+        <button type="button" class="type-switch-btn active-shot" id="switchTypeShot">
+          <span id="labelActionShot">Würfe</span>
+          <span id="badgeShotCount">0</span>
+        </button>
+        <button type="button" class="type-switch-btn" id="switchTypeTo">
+          <span>Ballverluste</span>
+          <span id="badgeToCount">0</span>
+        </button>
+      </div>
+
+      <div class="action-stage">
+        <div class="shots-list" id="shotsPane"></div>
+        <div class="to-pane hidden" id="toPane"></div>
+      </div>
+
+      <div class="bottom-strip">
+        <span id="lastEventInfo">Bereit.</span>
+        <button type="button" class="btn" id="btnUndo" disabled>Undo</button>
+      </div>
+    </div>
+
+    <div id="statsView" class="stats-screen hidden">
+      <div class="summary-bar" id="summaryBar">Noch keine Daten erfasst.</div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="stats-actions">
+        <button type="button" class="btn" id="btnCopy">Text kopieren</button>
+        <button type="button" class="btn btn-danger" id="btnReset">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODUS 2: COACH -->
+  <div id="coachView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button type="button" class="btn btnLanding">Modus</button>
+        <span class="topSportIconSlot"></span>
+        <span class="brand topSportName">Basketball</span>
+        <span class="tag">Coach</span>
+      </div>
+      <div class="bar-group">
+        <button type="button" class="btn btn-active" id="tabCoachFocus">1. Team-Fokus</button>
+        <button type="button" class="btn" id="tabCoachPlenum">2. Pause & Plenum</button>
+      </div>
+    </div>
+
+    <div class="coach-screen">
+      <div id="coachFocusPane" style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
+        <div class="step-box" style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="step-label" style="margin:0;">Wähle 1 bis 2 einfache Team-Foki für das ganze Team</span>
+          <span class="tag" id="coachFocusCountTag">0 / 2 gewählt</span>
+        </div>
+        <div class="coach-grid" id="coachFocusGrid"></div>
+      </div>
+
+      <div id="coachPlenumPane" class="coach-plenum-box hidden">
+        <div class="active-focus-banner">
+          <h4>Unser aktiver Team-Fokus</h4>
+          <div id="coachActiveFociList">Noch kein Team-Fokus gewählt.</div>
+        </div>
+
+        <div>
+          <div class="step-label">Wie setzt das Team den Fokus gerade um?</div>
+          <div class="ampel-row">
+            <button type="button" class="ampel-btn" id="ampelGreen">Läuft stark</button>
+            <button type="button" class="ampel-btn" id="ampelYellow">Schwankt noch</button>
+            <button type="button" class="ampel-btn" id="ampelRed">Geht unter (Time-out!)</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="step-label">Kurze Notiz für Pause oder Schlussplenum</div>
+          <input type="text" class="coach-note-input" id="coachNoteInput" placeholder="z. B. Nach Pause deutlich ruhiger aufgebaut..." />
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span style="font-size:11px; color:var(--muted);">Plenum: 1. Fokus nennen · 2. Sagen, was gut klappte · 3. Nächsten Schritt festhalten.</span>
+          <button type="button" class="btn btn-danger" id="btnCoachReset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODUS 3: REPORTER -->
+  <div id="reporterView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button type="button" class="btn btnLanding">Modus</button>
+        <span class="topSportIconSlot"></span>
+        <span class="brand topSportName">Basketball</span>
+        <span class="tag">Reporter</span>
+      </div>
+      <div class="bar-group">
+        <button type="button" class="btn btn-active" id="tabRepCollect">1. Top-6 sammeln</button>
+        <button type="button" class="btn" id="tabRepPlenum">2. Plenum & Aktion des Spiels</button>
+      </div>
+    </div>
+
+    <div class="reporter-screen">
+      <div id="repCollectPane" style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
+        <div class="award-grid" id="awardGrid"></div>
+        <div class="bottom-strip">
+          <span>Kategorie antippen für Notiz · Spätere bessere Aktionen überschreiben den Eintrag.</span>
+          <button type="button" class="btn btn-danger" id="btnRepReset">Reset</button>
+        </div>
+      </div>
+
+      <div id="repPlenumPane" class="rep-plenum hidden">
+        <div class="mvp-spotlight">
+          <div class="mvp-spotlight-label">★ Aktion des Spiels</div>
+          <div class="mvp-spotlight-text" id="mvpSpotlightText">Wähle unten unter deinen gesammelten Highlights die Aktion des Spiels aus.</div>
+        </div>
+        <div class="rep-list" id="repPlenumList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODUS 4: SCOUT (1-ZU-1 / PEER-FEEDBACK) -->
+  <div id="scoutView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button type="button" class="btn btnLanding">Modus</button>
+        <span class="topSportIconSlot"></span>
+        <span class="brand topSportName">Basketball</span>
+        <span class="tag">Scout (1-zu-1)</span>
+      </div>
+      <div class="bar-group">
+        <button type="button" class="btn btn-active" id="tabScoutLive">1. Beobachten</button>
+        <button type="button" class="btn" id="tabScoutFeedback">2. Wechsel-Feedback</button>
+      </div>
+    </div>
+
+    <div class="scout-screen">
+      <div id="scoutLivePane" style="flex:1; display:flex; flex-direction:column; gap:6px; min-height:0;">
+        <div class="scout-top-row">
+          <input type="text" class="scout-name-input" id="scoutPlayerInput" placeholder="Name / Trikot (z. B. Noah)" />
+          <div class="scout-focus-strip" id="scoutFocusStrip"></div>
+        </div>
+
+        <div class="scout-tap-grid">
+          <button type="button" class="scout-big-btn s-pos" id="btnScoutPos">
+            <span class="scout-count" id="scoutPosCount">0</span>
+            <span class="scout-btn-title">Stark umgesetzt (+)</span>
+            <span class="scout-btn-sub">Fokus sauber gezeigt</span>
+          </button>
+
+          <button type="button" class="scout-big-btn s-neg" id="btnScoutNeg">
+            <span class="scout-count" id="scoutNegCount">0</span>
+            <span class="scout-btn-title">Chance verpasst (–)</span>
+            <span class="scout-btn-sub">Passiv / zu hektisch</span>
+          </button>
+
+          <button type="button" class="scout-big-btn s-star" id="btnScoutStar">
+            <span class="scout-count">★</span>
+            <span class="scout-btn-title">Starke Einzelaktion</span>
+            <span class="scout-btn-sub" id="scoutStarSub">Antippen für 1-Satz-Notiz</span>
+          </button>
+        </div>
+
+        <div class="bottom-strip">
+          <span id="scoutLastInfo">Person eingeben, Fokus antippen und beobachten.</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn" id="btnScoutUndo" disabled>Undo</button>
+            <button type="button" class="btn btn-danger" id="btnScoutReset">Neuer Spieler</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="scoutFeedbackPane" class="scout-feedback-card hidden">
+        <div class="scout-fb-header">
+          <div>
+            <div style="font-size:15px; font-weight:800;" id="scoutFbPlayer">Beobachtete Person</div>
+            <div style="font-size:11px; color:var(--muted);" id="scoutFbFocus">Fokus: —</div>
+          </div>
+          <span class="tag" id="scoutFbRatio">0× stark · 0× verpasst</span>
+        </div>
+
+        <div class="scout-fb-box">
+          <div class="scout-fb-label">1. Das lief stark</div>
+          <div style="font-size:12.5px; font-weight:600;" id="scoutFbHighlight">Noch keine Einzelaktion notiert.</div>
+        </div>
+
+        <div class="scout-fb-box">
+          <div class="scout-fb-label">2. Tipp für den nächsten Einsatz</div>
+          <div style="font-size:12.5px; font-weight:600;" id="scoutFbTip">Wähle einen Beobachtungs-Fokus aus.</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11px; color:var(--muted);">30 Sekunden beim Wechsel direkt besprechen.</span>
+          <button type="button" class="btn btn-danger" id="btnScoutReset2">Nächste Person beobachten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR REPORTER NOTE -->
+  <div id="repModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title" id="repModalTitle">Kategorie</div>
+      <div class="modal-old hidden" id="repModalOld"></div>
+      <div class="modal-teams" id="repModalTeams">
+        <button type="button" class="pick-btn active" data-team="Neutral">Allgemein</button>
+        <button type="button" class="pick-btn" data-team="A">Team A</button>
+        <button type="button" class="pick-btn" data-team="B">Team B</button>
+      </div>
+      <input type="text" class="modal-input" id="repModalInput" placeholder="Kurze Beschreibung (Wer hat was gemacht?)" />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="btnRepDeleteEntry">Löschen</button>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn" id="btnRepCancel">Abbrechen</button>
+          <button type="button" class="btn btn-active" id="btnRepSave">Speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR SCOUT STAR ACTION -->
+  <div id="scoutModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title" style="color:#d8b4fe;">Starke Einzelaktion festhalten</div>
+      <input type="text" class="modal-input" id="scoutStarInput" placeholder="z. B. Super freigelaufen und sicher gepasst" />
+      <div class="modal-actions">
+        <span></span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn" id="btnScoutStarCancel">Abbrechen</button>
+          <button type="button" class="btn btn-active" id="btnScoutStarSave">Speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      basketball: `<img src="basket.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
+      frisbee: `<img src="frisbee.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
+      tchoukball: `<img src="tchoukball.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
+      unihockey: `<img src="unihockey.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
+      volleyball: `<img src="volleyball.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`
+    };
+
+    const TOP_ICONS = {
+      basketball: `<img src="basket.jpeg" alt="Basketball" class="top-sport-icon" />`,
+      frisbee: `<img src="frisbee.jpeg" alt="Ultimate Frisbee" class="top-sport-icon" />`,
+      tchoukball: `<img src="tchoukball.jpeg" alt="Tchoukball" class="top-sport-icon" />`,
+      unihockey: `<img src="unihockey.jpeg" alt="Unihockey" class="top-sport-icon" />`,
+      volleyball: `<img src="volleyball.jpeg" alt="Volleyball" class="top-sport-icon" />`
+    };
+
+    const PILLAR_NAMES = {
+      analyse: "Analyse",
+      coach: "Coach",
+      reporter: "Reporter",
+      scout: "Scout"
+    };
+
+    const SPORTS = {
+      basketball: {
+        id: "basketball",
+        name: "Basketball",
+        actionTabLabel: "Würfe",
+        shotMetricLabel: "Würfe",
+        hit: "Treffer",
+        miss: "Fehlwurf",
+        toCols: 3,
+        zones: [
+          { id: "near", label: "Nahe", sub: "Korbleger / unter dem Korb" },
+          { id: "mid", label: "Mittel", sub: "Mitteldistanz" },
+          { id: "far", label: "Weit", sub: "3 Punkte-Würfe" }
+        ],
+        turnovers: [
+          { id: "control", label: "Ballkontrolle" },
+          { id: "pass_quality", label: "Passqualität" },
+          { id: "violation", label: "Regelverstoss" }
+        ],
+        coachFoci: [
+          "Keine riskanten Pässe spielen!",
+          "Erst schauen, dann passen!",
+          "Näher zum Korb gehen statt Notwürfe!",
+          "Nach jedem Wurf gehen alle zum Rebound!",
+          "Alle bleiben in Bewegung und bieten sich an!",
+          "Nach Ballverlust rennen alle sofort zurück!",
+          "Auf den Füssen bleiben, nicht hochspringen!",
+          "Tempo rausnehmen, wenn es hektisch wird!"
+        ],
+        reporterAwards: [
+          { id: "play", title: "Bester Spielzug", hint: "z. B. 3 direkte Pässe zum Korbleger" },
+          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Rebound gegen zwei erkämpft" },
+          { id: "shot", title: "Bester Wurf / Treffer", hint: "z. B. Wichtiger Distanzwurf" },
+          { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Sauberer Block oder Ballgewinn" },
+          { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Ausball ehrlich zugegeben" },
+          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball tanzt auf dem Ring und fällt rein" }
+        ],
+        scoutFoci: [
+          { label: "Aktiv freilaufen", tip: "Weiter so freilaufen – heb kurz die Hand, damit dich deine Mitspielenden noch schneller sehen." },
+          { label: "Sichere Pässe", tip: "Kurz stoppen, den freien Mitspieler anschauen und erst dann den Pass spielen." },
+          { label: "Gute Wurfauswahl", tip: "Wenn der Gegner eng dran ist, lieber nochmal passen oder näher zum Korb ziehen." },
+          { label: "Sofort zurückrennen", tip: "Nach Wurf oder Ballverlust sofort umschalten und deinen Gegenspieler wieder aufnehmen." }
+        ]
+      },
+      frisbee: {
+        id: "frisbee",
+        name: "Ultimate Frisbee",
+        actionTabLabel: "Abschlussversuche",
+        shotMetricLabel: "Abschlussversuche",
+        hit: "Punkt",
+        miss: "Kein Punkt",
+        toCols: 2,
+        zones: [
+          { id: "short_ez", label: "Endzone kurz", sub: "Bis ca. 10 m" },
+          { id: "long_ez", label: "Endzone lang", sub: "Weit / Huddle" }
+        ],
+        turnovers: [
+          { id: "throwaway", label: "Fehlpass / Aus" },
+          { id: "drop", label: "Fangfehler" },
+          { id: "block", label: "Abgefangen" },
+          { id: "stall", label: "Regel / Stall" }
+        ],
+        coachFoci: [
+          "Keine wilden Weitwürfe ins Gedränge!",
+          "Kurze, sichere Pässe spielen!",
+          "Mit zwei Händen sicher fangen!",
+          "Aktiv freilaufen – nicht stehen bleiben!",
+          "Dem Werfer sofort eine nahe Anspielstation geben!",
+          "Nach Scheibenverlust sofort verteidigen!",
+          "Ruhig bleiben beim Anzählen (Stall-Count)!",
+          "Laut rufen und klar miteinander reden!"
+        ],
+        reporterAwards: [
+          { id: "play", title: "Bester Spielzug", hint: "z. B. Schnelle Pass-Stafette bis in die Endzone" },
+          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Scheibe im Hechtsprung gerettet" },
+          { id: "shot", title: "Bester Punkt / Pass", hint: "z. B. Punktgenauer Pass in die Endzone" },
+          { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Scheibe sauber abgefangen" },
+          { id: "fairplay", title: "Spirit / Fairplay-Moment", hint: "z. B. Faire Einigung ohne Diskussion" },
+          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Scheibe im letzten Moment noch gefangen" }
+        ],
+        scoutFoci: [
+          { label: "Aktiv freilaufen", tip: "Mit einem kurzen Antritt in die Lücke starten und klar anzeigen, wohin der Pass soll." },
+          { label: "Sicher fangen", tip: "Immer entgegenlaufen und die Scheibe konsequent mit beiden Händen sichern." },
+          { label: "Kurze Pässe", tip: "Lieber den sicheren kurzen Pass zum freien Mitspieler wählen statt den Risiko-Pass." },
+          { label: "Eng verteidigen", tip: "Nach Scheibenverlust sofort nah an deinem Gegenspieler dranbleiben." }
+        ]
+      },
+      tchoukball: {
+        id: "tchoukball",
+        name: "Tchoukball",
+        actionTabLabel: "Abschlussversuche",
+        shotMetricLabel: "Abschlussversuche",
+        hit: "Punkt",
+        miss: "Abgewehrt",
+        toCols: 2,
+        zones: [
+          { id: "close_frame", label: "Nahwurf", sub: "Zonenrand" },
+          { id: "far_frame", label: "Distanzwurf", sub: "Rückraum" }
+        ],
+        turnovers: [
+          { id: "pass_err", label: "Fehlpass" },
+          { id: "steps", label: "Schritt / >3 Pässe" },
+          { id: "zone_err", label: "Zonenfehler" },
+          { id: "frame_err", label: "Frame / Aus" }
+        ],
+        coachFoci: [
+          "Pässe mitzählen (maximal 3 Pässe)!",
+          "Keine riskanten Pässe quer durch die Mitte!",
+          "Sauber auf das Frame werfen (kein Rahmen)!",
+          "Nach dem Wurf sofort bereit für den Abpraller!",
+          "Alle bewegen sich in die Abwehr-Position!",
+          "Nicht in die verbotene Zone treten!",
+          "Freie Lücke am Frame suchen!",
+          "Laut rufen, wer den Abpraller nimmt!"
+        ],
+        reporterAwards: [
+          { id: "play", title: "Bester Spielzug", hint: "z. B. Schneller Seitenwechsel und freier Wurf" },
+          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Ball knapp über dem Boden gerettet" },
+          { id: "shot", title: "Bester Wurf / Abschluss", hint: "z. B. Scharfer Wurf unhaltbar ins Feld" },
+          { id: "defense", title: "Stärkste Abwehr", hint: "z. B. Harten Wurf sauber gefangen" },
+          { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Zonenfehler selbst angezeigt" },
+          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Verrückter Winkel am Frame" }
+        ],
+        scoutFoci: [
+          { label: "Frei anbieten", tip: "Rechtzeitig an den Zonenrand bewegen, damit der Passgeber eine freie Anspielstation hat." },
+          { label: "Sauberer Abschluss", tip: "Vor dem Wurf kurz schauen, wo die Abwehr offen steht, und gezielt aufs Netz werfen." },
+          { label: "Abwehrbereit stehen", tip: "Sobald der Gegner wirft, tief in die Knie gehen und den Raum abdecken." },
+          { label: "Laut kommunizieren", tip: "Frühzeitig «Ich!» rufen, wenn der Abpraller in deine Zone kommt." }
+        ]
+      },
+      unihockey: {
+        id: "unihockey",
+        name: "Unihockey",
+        actionTabLabel: "Abschlussversuche",
+        shotMetricLabel: "Abschlussversuche",
+        hit: "Tor",
+        miss: "Kein Tor",
+        toCols: 2,
+        zones: [
+          { id: "slot", label: "Slot", sub: "Torraum / Nah" },
+          { id: "distance", label: "Distanz", sub: "Von aussen" },
+          { id: "counter", label: "Konter", sub: "Gegenstoss" }
+        ],
+        turnovers: [
+          { id: "bad_pass", label: "Fehlpass" },
+          { id: "stick_loss", label: "Dribbling-Verlust" },
+          { id: "foul_play", label: "Regelverstoss" },
+          { id: "rink_out", label: "Über Bande" }
+        ],
+        coachFoci: [
+          "Flache, genaue Pässe spielen!",
+          "Nicht allein festdribbeln – früh abspielen!",
+          "Vor das Tor ziehen statt blind von aussen schiessen!",
+          "Nach Ballverlust sofort zurück hinter den Ball!",
+          "Schläger unten lassen – keine hohen Schläge!",
+          "Freilaufen und dem Ballführer helfen!",
+          "Abpraller vor dem Tor verwerten!",
+          "Kurz rufen, wenn jemand frei steht!"
+        ],
+        reporterAwards: [
+          { id: "play", title: "Bester Spielzug", hint: "z. B. Direktpass vor das Tor und Abschluss" },
+          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Zurückgesprintet und Tor verhindert" },
+          { id: "shot", title: "Bestes Tor / Schuss", hint: "z. B. Präziser Abschluss ins Eck" },
+          { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Schuss geblockt oder Ball sauber erobert" },
+          { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Hohen Stock ehrlich zugegeben" },
+          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball springt über die Bande zurück" }
+        ],
+        scoutFoci: [
+          { label: "Früh abspielen", tip: "Kopf hoch beim Dribbeln – sobald der erste Gegenspieler kommt, den flachen Pass spielen." },
+          { label: "Vor dem Tor anbieten", tip: "Mutig in den freien Raum vor dem Tor laufen und die Schaufel bereit halten." },
+          { label: "Sofort zurückarbeiten", tip: "Nach Ballverlust sofort hinter den Ball sprinten und den Passweg zustellen." },
+          { label: "Saubere Ballannahme", tip: "Den Ball weich annehmen und sofort in Richtung freier Raum mitnehmen." }
+        ]
+      },
+      volleyball: {
+        id: "volleyball",
+        name: "Volleyball",
+        actionTabLabel: "Abschlussversuche",
+        shotMetricLabel: "Abschlussversuche",
+        hit: "Punkt",
+        miss: "Im Spiel",
+        toCols: 2,
+        zones: [
+          { id: "spike", label: "Schmetterschlag", sub: "Angriff" },
+          { id: "tip", label: "Lob / Finte", sub: "Gelegt" },
+          { id: "serve", label: "Service", sub: "Aufschlag-Punkt" }
+        ],
+        turnovers: [
+          { id: "net_out", label: "Netz / Aus" },
+          { id: "receive_err", label: "Annahme / Zuspiel" },
+          { id: "serve_err", label: "Service-Fehler" },
+          { id: "tech_foul", label: "Regel / 4x" }
+        ],
+        coachFoci: [
+          "Immer laut «Ich!» rufen bei der Annahme!",
+          "Sauber zu dritt aufbauen (Annahme – Pass – Angriff)!",
+          "Service sicher ins Feld bringen – keine Geschenke!",
+          "In der Verteidigung tief stehen und wach bleiben!",
+          "Ball hoch in die Mitte spielen, wenn es eng wird!",
+          "Nach jedem Punkt kurz abklatschen und weitermachen!",
+          "Nicht ins Netz greifen!",
+          "Leere Lücken im gegnerischen Feld anspielen!"
+        ],
+        reporterAwards: [
+          { id: "play", title: "Bester Spielzug", hint: "z. B. Sauberer 3er-Aufbau mit Punkt" },
+          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Ball kurz vor dem Boden noch gekratzt" },
+          { id: "shot", title: "Bester Punkt / Abschluss", hint: "z. B. Starker Angriff oder kluger Lob" },
+          { id: "defense", title: "Stärkste Abwehr", hint: "z. B. Harten Schmetterschlag sauber abgewehrt" },
+          { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Netzberührung ehrlich zugegeben" },
+          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Rettung mit dem Fuss oder über die Schulter" }
+        ],
+        scoutFoci: [
+          { label: "Laut «Ich!» rufen", tip: "Noch früher und deutlicher rufen, damit es keine Missverständnisse zwischen zwei Spielern gibt." },
+          { label: "Tief & wach stehen", tip: "Schon vor dem gegnerischen Schlag in die tiefe Grundstellung gehen und auf den Ball warten." },
+          { label: "Ball hoch zuspielen", tip: "Den zweiten Ball hoch und ruhig in die Mitte stellen, damit der Angreifer Zeit hat." },
+          { label: "Sicherer Service", tip: "Vor dem Aufschlag kurz durchatmen und den Ball sicher ins Feld bringen." }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v1";
+
+    const state = {
+      selectedPillar: "analyse",
+      selectedSport: "basketball",
+      selectedMode: 2,
+      sportId: null,
+      mode: 2,
+      activeTeam: "A",
+      activeActionType: "shot",
+      events: {
+        basketball: [],
+        frisbee: [],
+        tchoukball: [],
+        unihockey: [],
+        volleyball: []
+      },
+      coach: {
+        basketball: { foci: [], ampel: "", note: "" },
+        frisbee: { foci: [], ampel: "", note: "" },
+        tchoukball: { foci: [], ampel: "", note: "" },
+        unihockey: { foci: [], ampel: "", note: "" },
+        volleyball: { foci: [], ampel: "", note: "" }
+      },
+      reporter: {
+        basketball: { entries: {}, mvpId: null },
+        frisbee: { entries: {}, mvpId: null },
+        tchoukball: { entries: {}, mvpId: null },
+        unihockey: { entries: {}, mvpId: null },
+        volleyball: { entries: {}, mvpId: null }
+      },
+      scout: {
+        basketball: { player: "", focusIdx: 0, log: [], highlight: "" },
+        frisbee: { player: "", focusIdx: 0, log: [], highlight: "" },
+        tchoukball: { player: "", focusIdx: 0, log: [], highlight: "" },
+        unihockey: { player: "", focusIdx: 0, log: [], highlight: "" },
+        volleyball: { player: "", focusIdx: 0, log: [], highlight: "" }
+      }
+    };
+
+    let modalContext = { awardId: null, team: "Neutral" };
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.selectedPillar && PILLAR_NAMES[data.selectedPillar]) state.selectedPillar = data.selectedPillar;
+        if (data.selectedSport && SPORTS[data.selectedSport]) state.selectedSport = data.selectedSport;
+        if (data.selectedMode === 1 || data.selectedMode === 2) state.selectedMode = data.selectedMode;
+        if (data.events) {
+          Object.keys(SPORTS).forEach((k) => {
+            if (Array.isArray(data.events[k])) state.events[k] = data.events[k];
+          });
+        }
+        if (data.coach) {
+          Object.keys(SPORTS).forEach((k) => {
+            if (data.coach[k]) {
+              state.coach[k] = {
+                foci: Array.isArray(data.coach[k].foci) ? data.coach[k].foci : [],
+                ampel: data.coach[k].ampel || "",
+                note: data.coach[k].note || ""
+              };
+            }
+          });
+        }
+        if (data.reporter) {
+          Object.keys(SPORTS).forEach((k) => {
+            if (data.reporter[k]) {
+              state.reporter[k] = {
+                entries: data.reporter[k].entries || {},
+                mvpId: data.reporter[k].mvpId || null
+              };
+            }
+          });
+        }
+        if (data.scout) {
+          Object.keys(SPORTS).forEach((k) => {
+            if (data.scout[k]) {
+              state.scout[k] = {
+                player: data.scout[k].player || "",
+                focusIdx: typeof data.scout[k].focusIdx === "number" ? data.scout[k].focusIdx : 0,
+                log: Array.isArray(data.scout[k].log) ? data.scout[k].log : [],
+                highlight: data.scout[k].highlight || ""
+              };
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            selectedPillar: state.selectedPillar,
+            selectedSport: state.selectedSport,
+            selectedMode: state.selectedMode,
+            events: state.events,
+            coach: state.coach,
+            reporter: state.reporter,
+            scout: state.scout
+          })
+        );
+      } catch (_) {}
+    }
+
+    function curEvents() {
+      return state.events[state.sportId] || [];
+    }
+
+    function curCoach() {
+      return state.coach[state.sportId];
+    }
+
+    function curReporter() {
+      return state.reporter[state.sportId];
+    }
+
+    function curScout() {
+      return state.scout[state.sportId];
+    }
+
+    function syncTopHeaders() {
+      const sp = SPORTS[state.sportId];
+      document.querySelectorAll(".topSportIconSlot").forEach((el) => {
+        el.innerHTML = TOP_ICONS[sp.id] || "";
+      });
+      document.querySelectorAll(".topSportName").forEach((el) => {
+        el.textContent = sp.name;
+      });
+      document.querySelectorAll(".topModeTag").forEach((el) => {
+        el.textContent = state.mode === 1 ? "1 Team" : "2 Teams";
+      });
+    }
+
+    function hideAllViews() {
+      document.getElementById("landingView").classList.add("hidden");
+      document.getElementById("setupView").classList.add("hidden");
+      document.getElementById("gameView").classList.add("hidden");
+      document.getElementById("coachView").classList.add("hidden");
+      document.getElementById("reporterView").classList.add("hidden");
+      document.getElementById("scoutView").classList.add("hidden");
+    }
+
+    function openSetupForPillar(pillar) {
+      state.selectedPillar = pillar;
+      save();
+      hideAllViews();
+      document.getElementById("setupView").classList.remove("hidden");
+      document.getElementById("setupPillarTitle").textContent = PILLAR_NAMES[pillar] || "Analyse";
+
+      const showTeamMode = pillar === "analyse" || pillar === "reporter";
+      document.getElementById("teamModeBox").classList.toggle("hidden", !showTeamMode);
+      document.getElementById("btnLaunchChosen").textContent = `${PILLAR_NAMES[pillar]} starten`;
+
+      renderSetup();
+    }
+
+    function renderSetup() {
+      const grid = document.getElementById("sportGrid");
+      grid.innerHTML = "";
+
+      Object.values(SPORTS).forEach((sp) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pick-btn" + (state.selectedSport === sp.id ? " active" : "");
+        btn.innerHTML = `<span>${sp.name}</span>${ICONS[sp.id] || ""}`;
+        btn.addEventListener("click", () => {
+          state.selectedSport = sp.id;
+          save();
+          renderSetup();
+        });
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("btnMode1").classList.toggle("active", state.selectedMode === 1);
+      document.getElementById("btnMode2").classList.toggle("active", state.selectedMode === 2);
+    }
+
+    function launchSelectedPillar() {
+      const pillar = state.selectedPillar || "analyse";
+      state.sportId = state.selectedSport || "basketball";
+      state.mode = state.selectedMode || 2;
+      state.activeTeam = "A";
+      state.activeActionType = "shot";
+      save();
+      syncTopHeaders();
+      hideAllViews();
+
+      if (pillar === "analyse") {
+        document.getElementById("gameView").classList.remove("hidden");
+        setViewTab("record");
+        renderAnalysis();
+      } else if (pillar === "coach") {
+        document.getElementById("coachView").classList.remove("hidden");
+        setCoachTab("focus");
+        renderCoach();
+      } else if (pillar === "reporter") {
+        document.getElementById("reporterView").classList.remove("hidden");
+        setReporterTab("collect");
+        renderReporter();
+      } else if (pillar === "scout") {
+        document.getElementById("scoutView").classList.remove("hidden");
+        setScoutTab("live");
+        renderScout();
+      }
+    }
+
+    /* ================= ANALYSE ================= */
+    function setViewTab(tab) {
+      const isRecord = tab === "record";
+      document.getElementById("tabRecord").classList.toggle("btn-active", isRecord);
+      document.getElementById("tabStats").classList.toggle("btn-active", !isRecord);
+      document.getElementById("recordView").classList.toggle("hidden", !isRecord);
+      document.getElementById("statsView").classList.toggle("hidden", isRecord);
+      if (!isRecord) renderStats();
+    }
+
+    function setActionType(type) {
+      state.activeActionType = type;
+      renderAnalysis();
+    }
+
+    function recordShot(zoneId, made) {
+      const sp = SPORTS[state.sportId];
+      const z = sp.zones.find((x) => x.id === zoneId);
+      const team = state.mode === 1 ? "A" : state.activeTeam;
+      curEvents().push({
+        id: Date.now() + Math.random(),
+        team,
+        type: "shot",
+        zoneId,
+        made,
+        text: `${z ? z.label : zoneId}: ${made ? sp.hit : sp.miss}`
+      });
+      save();
+      renderAnalysis();
+    }
+
+    function recordTurnover(toId) {
+      const sp = SPORTS[state.sportId];
+      const t = sp.turnovers.find((x) => x.id === toId);
+      const team = state.mode === 1 ? "A" : state.activeTeam;
+      curEvents().push({
+        id: Date.now() + Math.random(),
+        team,
+        type: "to",
+        toId,
+        text: `TO: ${t ? t.label : toId}`
+      });
+      save();
+      renderAnalysis();
+    }
+
+    function undo() {
+      const ev = curEvents();
+      if (!ev.length) return;
+      ev.pop();
+      save();
+      renderAnalysis();
+    }
+
+    function renderAnalysis() {
+      const sp = SPORTS[state.sportId];
+      const ev = curEvents();
+      const isSingle = state.mode === 1;
+      const targetTeam = isSingle ? "A" : state.activeTeam;
+      const teamEv = ev.filter((e) => e.team === targetTeam);
+
+      document.getElementById("topTotalTag").textContent = `${ev.length} Angriffe`;
+      document.getElementById("labelActionShot").textContent = sp.actionTabLabel;
+
+      const teamRow = document.getElementById("teamSwitchRow");
+      teamRow.classList.toggle("hidden", isSingle);
+
+      if (!isSingle) {
+        const btnA = document.getElementById("switchTeamA");
+        const btnB = document.getElementById("switchTeamB");
+        btnA.className = "team-switch-btn" + (state.activeTeam === "A" ? " active-a" : "");
+        btnB.className = "team-switch-btn" + (state.activeTeam === "B" ? " active-b" : "");
+        document.getElementById("labelTeamA").textContent = state.activeTeam === "A" ? "Team A (aktiv)" : "Team A";
+        document.getElementById("labelTeamB").textContent = state.activeTeam === "B" ? "Team B (aktiv)" : "Team B";
+
+        ["A", "B"].forEach((k) => {
+          const te = ev.filter((e) => e.team === k);
+          const sh = te.filter((e) => e.type === "shot").length;
+          const to = te.filter((e) => e.type === "to").length;
+          document.getElementById(`countTeam${k}`).textContent = `${sh} ${sp.shotMetricLabel} · ${to} TO`;
+        });
+      }
+
+      const isShot = state.activeActionType === "shot";
+      document.getElementById("switchTypeShot").className =
+        "type-switch-btn" + (isShot ? " active-shot" : "");
+      document.getElementById("switchTypeTo").className =
+        "type-switch-btn" + (!isShot ? " active-to" : "");
+
+      const shotTotal = teamEv.filter((e) => e.type === "shot").length;
+      const toTotal = teamEv.filter((e) => e.type === "to").length;
+      document.getElementById("badgeShotCount").textContent = String(shotTotal);
+      document.getElementById("badgeToCount").textContent = String(toTotal);
+
+      const shotsPane = document.getElementById("shotsPane");
+      const toPane = document.getElementById("toPane");
+      shotsPane.classList.toggle("hidden", !isShot);
+      toPane.classList.toggle("hidden", isShot);
+
+      if (isShot) {
+        shotsPane.innerHTML = "";
+        sp.zones.forEach((z) => {
+          const hits = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && e.made).length;
+          const misses = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && !e.made).length;
+
+          const line = document.createElement("div");
+          line.className = "shot-line";
+          line.innerHTML = `
+            <div class="shot-label">
+              <span class="shot-zone-title">${z.label}</span>
+              <span class="shot-zone-sub">${z.sub}</span>
+            </div>
+            <button type="button" class="big-tap tap-hit"><span>${sp.hit}</span><span>${hits}</span></button>
+            <button type="button" class="big-tap tap-miss"><span>${sp.miss}</span><span>${misses}</span></button>
+          `;
+          const btns = line.querySelectorAll("button");
+          btns[0].addEventListener("click", () => recordShot(z.id, true));
+          btns[1].addEventListener("click", () => recordShot(z.id, false));
+          shotsPane.appendChild(line);
+        });
+      } else {
+        toPane.classList.toggle("cols-2", sp.toCols === 2);
+        toPane.innerHTML = "";
+        sp.turnovers.forEach((t) => {
+          const cnt = teamEv.filter((e) => e.type === "to" && e.toId === t.id).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "big-tap tap-to";
+          btn.innerHTML = `<span>${t.label}</span><span>${cnt}</span>`;
+          btn.addEventListener("click", () => recordTurnover(t.id));
+          toPane.appendChild(btn);
+        });
+      }
+
+      const last = ev[ev.length - 1];
+      document.getElementById("lastEventInfo").innerHTML = last
+        ? `Letzter Eintrag: <strong>${isSingle ? "" : "Team " + last.team + " · "}${last.text}</strong>`
+        : "Noch kein Eintrag.";
+      document.getElementById("btnUndo").disabled = ev.length === 0;
+
+      if (!document.getElementById("statsView").classList.contains("hidden")) {
+        renderStats();
+      }
+    }
+
+    function metricsFor(teamKey, title) {
+      const sp = SPORTS[state.sportId];
+      const list = curEvents().filter((e) => e.team === teamKey);
+      const shots = list.filter((e) => e.type === "shot");
+      const hits = shots.filter((e) => e.made);
+      const tos = list.filter((e) => e.type === "to");
+      const total = list.length;
+
+      const shotPct = total ? Math.round((shots.length / total) * 100) : 0;
+      const toPct = total ? 100 - shotPct : 0;
+      const hitPct = shots.length ? Math.round((hits.length / shots.length) * 100) : 0;
+
+      let topTo = "—";
+      if (tos.length) {
+        const map = {};
+        tos.forEach((e) => { map[e.toId] = (map[e.toId] || 0) + 1; });
+        const bestId = Object.keys(map).sort((a, b) => map[b] - map[a])[0];
+        const found = sp.turnovers.find((t) => t.id === bestId);
+        topTo = `${found ? found.label : bestId} (${map[bestId]})`;
+      }
+
+      const zones = sp.zones.map((z) => {
+        const zs = shots.filter((e) => e.zoneId === z.id);
+        const zh = zs.filter((e) => e.made);
+        const pct = zs.length ? Math.round((zh.length / zs.length) * 100) : 0;
+        return { label: z.label, made: zh.length, att: zs.length, pct };
+      });
+
+      return {
+        title,
+        shotMetricLabel: sp.shotMetricLabel,
+        total,
+        shotsCount: shots.length,
+        hitsCount: hits.length,
+        tosCount: tos.length,
+        shotPct,
+        toPct,
+        hitPct,
+        topTo,
+        zones
+      };
+    }
+
+    function renderStats() {
+      const sp = SPORTS[state.sportId];
+      const isSingle = state.mode === 1;
+      const grid = document.getElementById("statsGrid");
+      const sum = document.getElementById("summaryBar");
+      grid.classList.toggle("one-col", isSingle);
+      grid.innerHTML = "";
+
+      if (isSingle) {
+        const m = metricsFor("A", "Team");
+        sum.textContent = !m.total
+          ? "Noch keine Daten erfasst."
+          : `${sp.name} (1 Team) · ${m.shotPct}% ${m.shotMetricLabel} (${m.shotsCount}/${m.total}) · ${m.tosCount} TO (${m.toPct}%)`;
+        grid.appendChild(makeStatCard(m));
+        return;
+      }
+
+      const a = metricsFor("A", "Team A");
+      const b = metricsFor("B", "Team B");
+      sum.textContent = (!a.total && !b.total)
+        ? "Noch keine Daten erfasst."
+        : `${sp.name} · Team A: ${a.shotPct}% ${a.shotMetricLabel} (${a.tosCount} TO) · Team B: ${b.shotPct}% ${b.shotMetricLabel} (${b.tosCount} TO)`;
+
+      grid.appendChild(makeStatCard(a));
+      grid.appendChild(makeStatCard(b));
+    }
+
+    function makeStatCard(m) {
+      const zRows = m.zones
+        .map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`)
+        .join("");
+
+      const div = document.createElement("div");
+      div.className = "stat-panel";
+      div.innerHTML = `
+        <div class="stat-head"><span>${m.title}</span><span>${m.total} Angriffe</span></div>
+        <div class="ratio-track">
+          <div class="ratio-s" style="width:${m.shotPct}%"></div>
+          <div class="ratio-t" style="width:${m.toPct}%"></div>
+        </div>
+        <div class="kv"><span>${m.shotMetricLabel}</span><span>${m.shotsCount} (${m.shotPct}%)</span></div>
+        <div class="kv"><span>Ballverluste</span><span>${m.tosCount} (${m.toPct}%)</span></div>
+        <div class="kv"><span>Trefferquote</span><span>${m.hitsCount}/${m.shotsCount} (${m.hitPct}%)</span></div>
+        <div class="kv"><span>Häufigster Ballverlust</span><span>${m.topTo}</span></div>
+        <div style="margin-top:4px;">${zRows}</div>
+      `;
+      return div;
+    }
+
+    function copyReport() {
+      const sp = SPORTS[state.sportId];
+      const fmt = (m) => [
+        `${m.title} (${m.total} Angriffe): ${m.shotMetricLabel} ${m.shotsCount} (${m.shotPct}%), TO ${m.tosCount} (${m.toPct}%), Quote ${m.hitsCount}/${m.shotsCount} (${m.hitPct}%), Top-TO: ${m.topTo}`,
+        ...m.zones.map((z) => `  - ${z.label}: ${z.made}/${z.att} (${z.pct}%)`)
+      ].join("\n");
+
+      const body = state.mode === 1
+        ? fmt(metricsFor("A", "Team"))
+        : `${fmt(metricsFor("A", "Team A"))}\n\n${fmt(metricsFor("B", "Team B"))}`;
+
+      const text = `COURTSIDE-VIEW — ${sp.name.toUpperCase()} (${state.mode === 1 ? "1 Team" : "2 Teams"})\n\n${body}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+    }
+
+    /* ================= COACH ================= */
+    function setCoachTab(tab) {
+      const isFocus = tab === "focus";
+      document.getElementById("tabCoachFocus").classList.toggle("btn-active", isFocus);
+      document.getElementById("tabCoachPlenum").classList.toggle("btn-active", !isFocus);
+      document.getElementById("coachFocusPane").classList.toggle("hidden", !isFocus);
+      document.getElementById("coachPlenumPane").classList.toggle("hidden", isFocus);
+      renderCoach();
+    }
+
+    function toggleCoachFocus(text) {
+      const c = curCoach();
+      const idx = c.foci.indexOf(text);
+      if (idx >= 0) {
+        c.foci.splice(idx, 1);
+      } else {
+        if (c.foci.length >= 2) c.foci.shift();
+        c.foci.push(text);
+      }
+      save();
+      renderCoach();
+    }
+
+    function renderCoach() {
+      const sp = SPORTS[state.sportId];
+      const c = curCoach();
+
+      document.getElementById("coachFocusCountTag").textContent = `${c.foci.length} / 2 gewählt`;
+      const grid = document.getElementById("coachFocusGrid");
+      grid.innerHTML = "";
+
+      sp.coachFoci.forEach((f) => {
+        const selIdx = c.foci.indexOf(f);
+        const isSel = selIdx >= 0;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "focus-card" + (isSel ? " selected" : "");
+        btn.innerHTML = `<span>${f}</span><span class="focus-badge">${isSel ? "Fokus " + (selIdx + 1) : "+"}</span>`;
+        btn.addEventListener("click", () => toggleCoachFocus(f));
+        grid.appendChild(btn);
+      });
+
+      const listEl = document.getElementById("coachActiveFociList");
+      if (!c.foci.length) {
+        listEl.innerHTML = `<span style="color:var(--muted);">Noch kein Team-Fokus gewählt (unter «1. Team-Fokus» antippen).</span>`;
+      } else {
+        listEl.innerHTML = c.foci.map((f, i) => `<div class="active-focus-item">${i + 1}. ${f}</div>`).join("");
+      }
+
+      document.getElementById("ampelGreen").className = "ampel-btn" + (c.ampel === "green" ? " active-g" : "");
+      document.getElementById("ampelYellow").className = "ampel-btn" + (c.ampel === "yellow" ? " active-y" : "");
+      document.getElementById("ampelRed").className = "ampel-btn" + (c.ampel === "red" ? " active-r" : "");
+
+      const noteInput = document.getElementById("coachNoteInput");
+      if (document.activeElement !== noteInput) {
+        noteInput.value = c.note || "";
+      }
+    }
+
+    /* ================= REPORTER ================= */
+    function setReporterTab(tab) {
+      const isCollect = tab === "collect";
+      document.getElementById("tabRepCollect").classList.toggle("btn-active", isCollect);
+      document.getElementById("tabRepPlenum").classList.toggle("btn-active", !isCollect);
+      document.getElementById("repCollectPane").classList.toggle("hidden", !isCollect);
+      document.getElementById("repPlenumPane").classList.toggle("hidden", isCollect);
+      renderReporter();
+    }
+
+    function openReporterModal(awardId) {
+      const sp = SPORTS[state.sportId];
+      const rep = curReporter();
+      const aw = sp.reporterAwards.find((a) => a.id === awardId);
+      const existing = rep.entries[awardId];
+
+      modalContext = {
+        awardId,
+        team: existing ? existing.team : "Neutral"
+      };
+
+      document.getElementById("repModalTitle").textContent = aw.title;
+      const oldBox = document.getElementById("repModalOld");
+      if (existing) {
+        oldBox.classList.remove("hidden");
+        oldBox.textContent = `Aktueller Eintrag (${teamLabel(existing.team)}): «${existing.note}» — Speichern überschreibt diesen Eintrag.`;
+      } else {
+        oldBox.classList.add("hidden");
+      }
+
+      document.getElementById("btnRepDeleteEntry").classList.toggle("hidden", !existing);
+      document.getElementById("repModalInput").value = "";
+      document.getElementById("repModalInput").placeholder = aw.hint;
+
+      updateModalTeamButtons();
+      document.getElementById("repModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("repModalInput").focus(), 30);
+    }
+
+    function updateModalTeamButtons() {
+      const isSingle = state.mode === 1;
+      document.querySelectorAll("#repModalTeams button").forEach((btn) => {
+        const t = btn.getAttribute("data-team");
+        if (isSingle && t === "B") {
+          btn.classList.add("hidden");
+        } else {
+          btn.classList.remove("hidden");
+        }
+        btn.classList.toggle("active", t === modalContext.team);
+      });
+    }
+
+    function teamLabel(t) {
+      if (t === "A") return "Team A";
+      if (t === "B") return "Team B";
+      return "Allgemein";
+    }
+
+    function saveReporterEntry() {
+      const val = document.getElementById("repModalInput").value.trim();
+      const rep = curReporter();
+      if (!val) {
+        document.getElementById("repModal").classList.add("hidden");
+        return;
+      }
+      rep.entries[modalContext.awardId] = {
+        team: modalContext.team,
+        note: val
+      };
+      save();
+      document.getElementById("repModal").classList.add("hidden");
+      renderReporter();
+    }
+
+    function deleteReporterEntry() {
+      const rep = curReporter();
+      delete rep.entries[modalContext.awardId];
+      if (rep.mvpId === modalContext.awardId) rep.mvpId = null;
+      save();
+      document.getElementById("repModal").classList.add("hidden");
+      renderReporter();
+    }
+
+    function renderReporter() {
+      const sp = SPORTS[state.sportId];
+      const rep = curReporter();
+      const grid = document.getElementById("awardGrid");
+      grid.innerHTML = "";
+
+      sp.reporterAwards.forEach((aw) => {
+        const entry = rep.entries[aw.id];
+        const isMvp = rep.mvpId === aw.id && entry;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "award-card" + (entry ? " filled" : "") + (isMvp ? " mvp" : "");
+
+        const pillClass = entry ? (entry.team === "A" ? "t-a" : entry.team === "B" ? "t-b" : "") : "";
+        card.innerHTML = `
+          <div class="award-top">
+            <span class="award-cat">${isMvp ? "★ " : ""}${aw.title}</span>
+            ${entry ? `<span class="award-team-pill ${pillClass}">${teamLabel(entry.team)}</span>` : ""}
+          </div>
+          <div class="award-body ${entry ? "" : "empty"}">${entry ? entry.note : aw.hint}</div>
+          <div class="award-foot">
+            <span>${entry ? "Antippen zum Überschreiben" : "+ Aktion erfassen"}</span>
+            <span>${isMvp ? "Aktion des Spiels" : ""}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openReporterModal(aw.id));
+        grid.appendChild(card);
+      });
+
+      const mvpEntry = rep.mvpId ? rep.entries[rep.mvpId] : null;
+      const mvpAw = rep.mvpId ? sp.reporterAwards.find((a) => a.id === rep.mvpId) : null;
+      const spotEl = document.getElementById("mvpSpotlightText");
+
+      if (mvpEntry && mvpAw) {
+        spotEl.textContent = `${mvpAw.title} (${teamLabel(mvpEntry.team)}): «${mvpEntry.note}»`;
+      } else {
+        spotEl.textContent = "Wähle unten unter deinen gesammelten Highlights die «Aktion des Spiels» aus.";
+      }
+
+      const list = document.getElementById("repPlenumList");
+      list.innerHTML = "";
+      const filledAwards = sp.reporterAwards.filter((aw) => rep.entries[aw.id]);
+
+      if (!filledAwards.length) {
+        list.innerHTML = `<div class="summary-bar" style="grid-column:1/-1;">Noch keine Highlights gesammelt. Gehe zu «1. Top-6 sammeln».</div>`;
+        return;
+      }
+
+      filledAwards.forEach((aw) => {
+        const entry = rep.entries[aw.id];
+        const isMvp = rep.mvpId === aw.id;
+        const item = document.createElement("div");
+        item.className = "rep-item" + (isMvp ? " is-mvp" : "");
+        item.innerHTML = `
+          <div>
+            <div class="award-top">
+              <span class="award-cat">${aw.title}</span>
+              <span class="award-team-pill">${teamLabel(entry.team)}</span>
+            </div>
+            <div style="font-size:12px; font-weight:600; margin-top:4px;">${entry.note}</div>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn ${isMvp ? "btn-active" : ""}">${isMvp ? "★ Aktion des Spiels" : "Als Aktion des Spiels wählen"}</button>
+          </div>
+        `;
+        item.querySelector("button").addEventListener("click", () => {
+          rep.mvpId = isMvp ? null : aw.id;
+          save();
+          renderReporter();
+        });
+        list.appendChild(item);
+      });
+    }
+
+    /* ================= SCOUT (4. STANDBEIN) ================= */
+    function setScoutTab(tab) {
+      const isLive = tab === "live";
+      document.getElementById("tabScoutLive").classList.toggle("btn-active", isLive);
+      document.getElementById("tabScoutFeedback").classList.toggle("btn-active", !isLive);
+      document.getElementById("scoutLivePane").classList.toggle("hidden", !isLive);
+      document.getElementById("scoutFeedbackPane").classList.toggle("hidden", isLive);
+      renderScout();
+    }
+
+    function recordScoutTap(kind) {
+      const sc = curScout();
+      sc.log.push(kind);
+      save();
+      renderScout();
+    }
+
+    function undoScoutTap() {
+      const sc = curScout();
+      if (!sc.log.length) return;
+      sc.log.pop();
+      save();
+      renderScout();
+    }
+
+    function resetScout() {
+      state.scout[state.sportId] = { player: "", focusIdx: 0, log: [], highlight: "" };
+      save();
+      setScoutTab("live");
+    }
+
+    function renderScout() {
+      const sp = SPORTS[state.sportId];
+      const sc = curScout();
+
+      const pInput = document.getElementById("scoutPlayerInput");
+      if (document.activeElement !== pInput) {
+        pInput.value = sc.player || "";
+      }
+
+      const strip = document.getElementById("scoutFocusStrip");
+      strip.innerHTML = "";
+      sp.scoutFoci.forEach((f, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "scout-focus-pill" + (sc.focusIdx === idx ? " active" : "");
+        btn.textContent = f.label;
+        btn.addEventListener("click", () => {
+          sc.focusIdx = idx;
+          save();
+          renderScout();
+        });
+        strip.appendChild(btn);
+      });
+
+      const posCount = sc.log.filter((x) => x === "pos").length;
+      const negCount = sc.log.filter((x) => x === "neg").length;
+      document.getElementById("scoutPosCount").textContent = String(posCount);
+      document.getElementById("scoutNegCount").textContent = String(negCount);
+      document.getElementById("scoutStarSub").textContent = sc.highlight
+        ? `Notiert: «${sc.highlight}»`
+        : "Antippen für 1-Satz-Notiz";
+
+      const last = sc.log[sc.log.length - 1];
+      document.getElementById("scoutLastInfo").innerHTML = last
+        ? `Letzter Tap: <strong>${last === "pos" ? "Stark umgesetzt (+)" : "Chance verpasst (–)"}</strong>`
+        : "Person eingeben, Fokus antippen und beobachten.";
+      document.getElementById("btnScoutUndo").disabled = sc.log.length === 0;
+
+      const activeFocus = sp.scoutFoci[sc.focusIdx] || sp.scoutFoci[0];
+      const pName = sc.player.trim() || "Beobachtete Person";
+      document.getElementById("scoutFbPlayer").textContent = pName;
+      document.getElementById("scoutFbFocus").textContent = `Fokus: ${activeFocus.label}`;
+      document.getElementById("scoutFbRatio").textContent = `${posCount}× stark · ${negCount}× verpasst`;
+      document.getElementById("scoutFbHighlight").textContent = sc.highlight
+        ? `«${sc.highlight}»`
+        : (posCount > 0
+            ? `${posCount}-mal den Fokus «${activeFocus.label}» stark auf dem Feld umgesetzt.`
+            : "Noch keine Einzelaktion notiert.");
+      document.getElementById("scoutFbTip").textContent = activeFocus.tip;
+    }
+
+    /* ================= EVENTS ================= */
+    document.querySelectorAll("#landingView .pillar-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openSetupForPillar(btn.getAttribute("data-pillar"));
+      });
+    });
+
+    document.querySelectorAll(".btnLanding").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hideAllViews();
+        document.getElementById("landingView").classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("btnMode1").addEventListener("click", () => {
+      state.selectedMode = 1;
+      save();
+      renderSetup();
+    });
+
+    document.getElementById("btnMode2").addEventListener("click", () => {
+      state.selectedMode = 2;
+      save();
+      renderSetup();
+    });
+
+    document.getElementById("btnLaunchChosen").addEventListener("click", launchSelectedPillar);
+
+    // Analyse Listeners
+    document.getElementById("tabRecord").addEventListener("click", () => setViewTab("record"));
+    document.getElementById("tabStats").addEventListener("click", () => setViewTab("stats"));
+
+    document.getElementById("switchTeamA").addEventListener("click", () => {
+      state.activeTeam = "A";
+      renderAnalysis();
+    });
+
+    document.getElementById("switchTeamB").addEventListener("click", () => {
+      state.activeTeam = "B";
+      renderAnalysis();
+    });
+
+    document.getElementById("switchTypeShot").addEventListener("click", () => setActionType("shot"));
+    document.getElementById("switchTypeTo").addEventListener("click", () => setActionType("to"));
+
+    document.getElementById("btnUndo").addEventListener("click", undo);
+    document.getElementById("btnCopy").addEventListener("click", copyReport);
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state.events[state.sportId] = [];
+      save();
+      renderAnalysis();
+      renderStats();
+    });
+
+    // Coach Listeners
+    document.getElementById("tabCoachFocus").addEventListener("click", () => setCoachTab("focus"));
+    document.getElementById("tabCoachPlenum").addEventListener("click", () => setCoachTab("plenum"));
+
+    document.getElementById("ampelGreen").addEventListener("click", () => {
+      curCoach().ampel = "green";
+      save();
+      renderCoach();
+    });
+    document.getElementById("ampelYellow").addEventListener("click", () => {
+      curCoach().ampel = "yellow";
+      save();
+      renderCoach();
+    });
+    document.getElementById("ampelRed").addEventListener("click", () => {
+      curCoach().ampel = "red";
+      save();
+      renderCoach();
+    });
+
+    document.getElementById("coachNoteInput").addEventListener("input", (e) => {
+      curCoach().note = e.target.value;
+      save();
+    });
+
+    document.getElementById("btnCoachReset").addEventListener("click", () => {
+      state.coach[state.sportId] = { foci: [], ampel: "", note: "" };
+      save();
+      renderCoach();
+    });
+
+    // Reporter Listeners
+    document.getElementById("tabRepCollect").addEventListener("click", () => setReporterTab("collect"));
+    document.getElementById("tabRepPlenum").addEventListener("click", () => setReporterTab("plenum"));
+
+    document.querySelectorAll("#repModalTeams button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modalContext.team = btn.getAttribute("data-team");
+        updateModalTeamButtons();
+      });
+    });
+
+    document.getElementById("btnRepCancel").addEventListener("click", () => {
+      document.getElementById("repModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnRepSave").addEventListener("click", saveReporterEntry);
+    document.getElementById("btnRepDeleteEntry").addEventListener("click", deleteReporterEntry);
+
+    document.getElementById("repModalInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") saveReporterEntry();
+    });
+
+    document.getElementById("btnRepReset").addEventListener("click", () => {
+      state.reporter[state.sportId] = { entries: {}, mvpId: null };
+      save();
+      renderReporter();
+    });
+
+    // Scout Listeners
+    document.getElementById("tabScoutLive").addEventListener("click", () => setScoutTab("live"));
+    document.getElementById("tabScoutFeedback").addEventListener("click", () => setScoutTab("feedback"));
+
+    document.getElementById("scoutPlayerInput").addEventListener("input", (e) => {
+      curScout().player = e.target.value;
+      save();
+    });
+
+    document.getElementById("btnScoutPos").addEventListener("click", () => recordScoutTap("pos"));
+    document.getElementById("btnScoutNeg").addEventListener("click", () => recordScoutTap("neg"));
+    document.getElementById("btnScoutUndo").addEventListener("click", undoScoutTap);
+    document.getElementById("btnScoutReset").addEventListener("click", resetScout);
+    document.getElementById("btnScoutReset2").addEventListener("click", resetScout);
+
+    document.getElementById("btnScoutStar").addEventListener("click", () => {
+      document.getElementById("scoutStarInput").value = curScout().highlight || "";
+      document.getElementById("scoutModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("scoutStarInput").focus(), 30);
+    });
+
+    document.getElementById("btnScoutStarCancel").addEventListener("click", () => {
+      document.getElementById("scoutModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnScoutStarSave").addEventListener("click", () => {
+      curScout().highlight = document.getElementById("scoutStarInput").value.trim();
+      save();
+      document.getElementById("scoutModal").classList.add("hidden");
+      renderScout();
+    });
+
+    document.getElementById("scoutStarInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("btnScoutStarSave").click();
+    });
+
+    load();
+  </script>
+</body>
+</html>
