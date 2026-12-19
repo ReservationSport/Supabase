@@ -22,6 +22,9 @@
       --to: #f59e0b;
       --to-bg: rgba(245, 158, 11, 0.14);
       --to-border: rgba(245, 158, 11, 0.42);
+      --scout: #a855f7;
+      --scout-bg: rgba(168, 85, 247, 0.16);
+      --scout-border: rgba(168, 85, 247, 0.5);
       --team-a: #3b82f6;
       --team-b: #a855f7;
     }
@@ -129,13 +132,86 @@
       background: var(--miss-bg);
     }
 
-    /* Start View */
+    /* Main Landing View (4 Pillars only) */
+    .landing-screen {
+      height: calc(100dvh - 40px);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .pillars-grid-4 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pillar-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .pillar-btn:active {
+      transform: scale(0.985);
+    }
+
+    .pillar-btn.p-analyse {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.16), var(--surface));
+    }
+
+    .pillar-btn.p-coach {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), var(--surface));
+    }
+
+    .pillar-btn.p-reporter {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), var(--surface));
+    }
+
+    .pillar-btn.p-scout {
+      border-color: var(--scout-border);
+      background: linear-gradient(180deg, var(--scout-bg), var(--surface));
+    }
+
+    .pillar-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .pillar-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.3;
+      max-width: 280px;
+    }
+
+    /* Setup View (Step 2: Sportart & Teams) */
     .start-screen {
       height: calc(100dvh - 40px);
       padding: 6px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: space-between;
       gap: 6px;
       max-width: 960px;
       margin: 0 auto;
@@ -145,7 +221,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 6px 8px;
+      padding: 7px 8px;
     }
 
     .step-label {
@@ -168,7 +244,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 5px;
-      min-height: 36px;
+      min-height: 42px;
       padding: 3px 6px;
       font-size: 11.5px;
       font-weight: 700;
@@ -212,58 +288,22 @@
       gap: 6px;
     }
 
-    .pillars-grid {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .pillar-btn {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      color: var(--text);
+    .start-cta {
+      width: 100%;
+      height: 42px;
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      text-align: center;
     }
 
-    .pillar-btn:active {
-      transform: scale(0.985);
-    }
-
-    .pillar-btn.p-analyse {
-      border-color: rgba(59, 130, 246, 0.55);
-      background: linear-gradient(180deg, rgba(59, 130, 246, 0.16), var(--surface));
-    }
-
-    .pillar-btn.p-coach {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), var(--surface));
-    }
-
-    .pillar-btn.p-reporter {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), var(--surface));
-    }
-
-    .pillar-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .pillar-sub {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.3;
+    .start-cta:active {
+      opacity: 0.88;
     }
 
     /* Analysis View (Landscape) */
@@ -781,7 +821,6 @@
       align-items: center;
     }
 
-    /* Reporter Plenum View */
     .rep-plenum {
       flex: 1;
       min-height: 0;
@@ -832,7 +871,161 @@
       border-color: #fbbf24;
     }
 
-    /* Modal for Reporter Entry */
+    /* Scout View (4th Pillar: 1-zu-1 / Peer-Feedback) */
+    .scout-screen {
+      height: calc(100dvh - 40px);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .scout-top-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .scout-name-input {
+      width: 100%;
+      height: 36px;
+      background: var(--surface);
+      border: 1.5px solid var(--scout-border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      user-select: text;
+    }
+
+    .scout-focus-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .scout-focus-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 6px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scout-focus-pill.active {
+      background: var(--scout-bg);
+      border-color: var(--scout);
+      color: #f3e8ff;
+    }
+
+    .scout-tap-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .scout-big-btn {
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scout-big-btn:active {
+      transform: scale(0.985);
+    }
+
+    .scout-big-btn.s-pos {
+      background: var(--hit-bg);
+      border-color: var(--hit-border);
+      color: #6ee7b7;
+    }
+
+    .scout-big-btn.s-neg {
+      background: var(--miss-bg);
+      border-color: var(--miss-border);
+      color: #fca5a5;
+    }
+
+    .scout-big-btn.s-star {
+      background: var(--scout-bg);
+      border-color: var(--scout-border);
+      color: #e9d5ff;
+    }
+
+    .scout-count {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .scout-btn-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .scout-btn-sub {
+      font-size: 10.5px;
+      opacity: 0.85;
+    }
+
+    .scout-feedback-card {
+      flex: 1;
+      background: var(--surface);
+      border: 1.5px solid var(--scout-border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .scout-fb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .scout-fb-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .scout-fb-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #d8b4fe;
+      margin-bottom: 3px;
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -898,13 +1091,50 @@
   </style>
 </head>
 <body>
-  <!-- START -->
-  <div id="startView">
+  <!-- 1. VORGELAGERTE HAUPTSEITE: NUR MODUS WÄHLEN -->
+  <div id="landingView">
     <div class="bar">
       <div class="bar-group">
         <img src="logo.jpeg" alt="Game Analysis Logo" class="brand-logo" />
         <span class="brand">Game Analysis</span>
         <span class="tag">Sport-Desk BBZO</span>
+      </div>
+      <span class="tag">Modus wählen</span>
+    </div>
+
+    <div class="landing-screen">
+      <div class="pillars-grid-4">
+        <button type="button" class="pillar-btn p-analyse" data-pillar="analyse">
+          <span class="pillar-title">Analyse</span>
+          <span class="pillar-sub">Würfe, Zonen & Ballverluste des Teams live erfassen</span>
+        </button>
+
+        <button type="button" class="pillar-btn p-coach" data-pillar="coach">
+          <span class="pillar-title">Coach</span>
+          <span class="pillar-sub">1–2 Team-Foki setzen, Pause & Plenum begleiten</span>
+        </button>
+
+        <button type="button" class="pillar-btn p-reporter" data-pillar="reporter">
+          <span class="pillar-title">Reporter</span>
+          <span class="pillar-sub">Top-6 Momente sammeln & Aktion des Spiels wählen</span>
+        </button>
+
+        <button type="button" class="pillar-btn p-scout" data-pillar="scout">
+          <span class="pillar-title">Scout</span>
+          <span class="pillar-sub">1 Person beobachten & 30-Sekunden-Peer-Feedback geben</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SETUP-SEITE: SPORTART & TEAMS WÄHLEN -->
+  <div id="setupView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button type="button" class="btn btnLanding">Modus</button>
+        <img src="logo.jpeg" alt="Game Analysis Logo" class="brand-logo" />
+        <span class="brand" id="setupPillarTitle">Analyse</span>
+        <span class="tag">Sportart wählen</span>
       </div>
     </div>
 
@@ -914,7 +1144,7 @@
         <div class="sport-grid" id="sportGrid"></div>
       </div>
 
-      <div class="step-box">
+      <div class="step-box" id="teamModeBox">
         <div class="step-label">2. Teams wählen</div>
         <div class="mode-grid">
           <button type="button" class="pick-btn" id="btnMode1">1 Team</button>
@@ -922,31 +1152,15 @@
         </div>
       </div>
 
-      <div class="step-box" style="flex:1; display:flex; flex-direction:column; min-height:0;">
-        <div class="step-label">3. Rolle wählen & starten</div>
-        <div class="pillars-grid">
-          <button type="button" class="pillar-btn p-analyse" id="btnStartAnalyse">
-            <span class="pillar-title">Analyse</span>
-            <span class="pillar-sub">Würfe, Zonen & Ballverluste live erfassen</span>
-          </button>
-          <button type="button" class="pillar-btn p-coach" id="btnStartCoach">
-            <span class="pillar-title">Coach</span>
-            <span class="pillar-sub">1–2 Team-Foki setzen, Pause & Plenum begleiten</span>
-          </button>
-          <button type="button" class="pillar-btn p-reporter" id="btnStartReporter">
-            <span class="pillar-title">Reporter</span>
-            <span class="pillar-sub">Top-6 Momente sammeln & Aktion des Spiels wählen</span>
-          </button>
-        </div>
-      </div>
+      <button type="button" class="start-cta" id="btnLaunchChosen">Starten</button>
     </div>
   </div>
 
-  <!-- GAME: ANALYSE -->
+  <!-- MODUS 1: ANALYSE -->
   <div id="gameView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnHome">Start</button>
+        <button type="button" class="btn btnLanding">Modus</button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag topModeTag">2 Teams</span>
@@ -958,7 +1172,6 @@
       </div>
     </div>
 
-    <!-- ANALYSE RECORD -->
     <div id="recordView" class="analysis-screen">
       <div class="switch-row-2" id="teamSwitchRow">
         <button type="button" class="team-switch-btn active-a" id="switchTeamA">
@@ -993,7 +1206,6 @@
       </div>
     </div>
 
-    <!-- AUSWERTUNG -->
     <div id="statsView" class="stats-screen hidden">
       <div class="summary-bar" id="summaryBar">Noch keine Daten erfasst.</div>
       <div class="stats-grid" id="statsGrid"></div>
@@ -1004,11 +1216,11 @@
     </div>
   </div>
 
-  <!-- COACH VIEW -->
+  <!-- MODUS 2: COACH -->
   <div id="coachView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnHome">Start</button>
+        <button type="button" class="btn btnLanding">Modus</button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag">Coach</span>
@@ -1049,18 +1261,18 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-          <span style="font-size:11px; color:var(--muted);">Tipp im Plenum: 1. Fokus nennen · 2. Sagen, was gut klappte · 3. Nächsten Schritt festhalten.</span>
+          <span style="font-size:11px; color:var(--muted);">Plenum: 1. Fokus nennen · 2. Sagen, was gut klappte · 3. Nächsten Schritt festhalten.</span>
           <button type="button" class="btn btn-danger" id="btnCoachReset">Reset</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- REPORTER VIEW -->
+  <!-- MODUS 3: REPORTER -->
   <div id="reporterView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnHome">Start</button>
+        <button type="button" class="btn btnLanding">Modus</button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag">Reporter</span>
@@ -1072,7 +1284,6 @@
     </div>
 
     <div class="reporter-screen">
-      <!-- COLLECT 6 AWARDS -->
       <div id="repCollectPane" style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
         <div class="award-grid" id="awardGrid"></div>
         <div class="bottom-strip">
@@ -1081,13 +1292,90 @@
         </div>
       </div>
 
-      <!-- PLENUM & AKTION DES SPIELS -->
       <div id="repPlenumPane" class="rep-plenum hidden">
         <div class="mvp-spotlight">
           <div class="mvp-spotlight-label">★ Aktion des Spiels</div>
           <div class="mvp-spotlight-text" id="mvpSpotlightText">Wähle unten unter deinen gesammelten Highlights die Aktion des Spiels aus.</div>
         </div>
         <div class="rep-list" id="repPlenumList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODUS 4: SCOUT (1-ZU-1 / PEER-FEEDBACK) -->
+  <div id="scoutView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button type="button" class="btn btnLanding">Modus</button>
+        <span class="topSportIconSlot"></span>
+        <span class="brand topSportName">Basketball</span>
+        <span class="tag">Scout (1-zu-1)</span>
+      </div>
+      <div class="bar-group">
+        <button type="button" class="btn btn-active" id="tabScoutLive">1. Beobachten</button>
+        <button type="button" class="btn" id="tabScoutFeedback">2. Wechsel-Feedback</button>
+      </div>
+    </div>
+
+    <div class="scout-screen">
+      <div id="scoutLivePane" style="flex:1; display:flex; flex-direction:column; gap:6px; min-height:0;">
+        <div class="scout-top-row">
+          <input type="text" class="scout-name-input" id="scoutPlayerInput" placeholder="Name / Trikot (z. B. Noah)" />
+          <div class="scout-focus-strip" id="scoutFocusStrip"></div>
+        </div>
+
+        <div class="scout-tap-grid">
+          <button type="button" class="scout-big-btn s-pos" id="btnScoutPos">
+            <span class="scout-count" id="scoutPosCount">0</span>
+            <span class="scout-btn-title">Stark umgesetzt (+)</span>
+            <span class="scout-btn-sub">Fokus sauber gezeigt</span>
+          </button>
+
+          <button type="button" class="scout-big-btn s-neg" id="btnScoutNeg">
+            <span class="scout-count" id="scoutNegCount">0</span>
+            <span class="scout-btn-title">Chance verpasst (–)</span>
+            <span class="scout-btn-sub">Passiv / zu hektisch</span>
+          </button>
+
+          <button type="button" class="scout-big-btn s-star" id="btnScoutStar">
+            <span class="scout-count">★</span>
+            <span class="scout-btn-title">Starke Einzelaktion</span>
+            <span class="scout-btn-sub" id="scoutStarSub">Antippen für 1-Satz-Notiz</span>
+          </button>
+        </div>
+
+        <div class="bottom-strip">
+          <span id="scoutLastInfo">Person eingeben, Fokus antippen und beobachten.</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn" id="btnScoutUndo" disabled>Undo</button>
+            <button type="button" class="btn btn-danger" id="btnScoutReset">Neuer Spieler</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="scoutFeedbackPane" class="scout-feedback-card hidden">
+        <div class="scout-fb-header">
+          <div>
+            <div style="font-size:15px; font-weight:800;" id="scoutFbPlayer">Beobachtete Person</div>
+            <div style="font-size:11px; color:var(--muted);" id="scoutFbFocus">Fokus: —</div>
+          </div>
+          <span class="tag" id="scoutFbRatio">0× stark · 0× verpasst</span>
+        </div>
+
+        <div class="scout-fb-box">
+          <div class="scout-fb-label">1. Das lief stark</div>
+          <div style="font-size:12.5px; font-weight:600;" id="scoutFbHighlight">Noch keine Einzelaktion notiert.</div>
+        </div>
+
+        <div class="scout-fb-box">
+          <div class="scout-fb-label">2. Tipp für den nächsten Einsatz</div>
+          <div style="font-size:12.5px; font-weight:600;" id="scoutFbTip">Wähle einen Beobachtungs-Fokus aus.</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11px; color:var(--muted);">30 Sekunden beim Wechsel direkt besprechen.</span>
+          <button type="button" class="btn btn-danger" id="btnScoutReset2">Nächste Person beobachten</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1113,6 +1401,21 @@
     </div>
   </div>
 
+  <!-- MODAL FOR SCOUT STAR ACTION -->
+  <div id="scoutModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title" style="color:#d8b4fe;">Starke Einzelaktion festhalten</div>
+      <input type="text" class="modal-input" id="scoutStarInput" placeholder="z. B. Super freigelaufen und sicher gepasst" />
+      <div class="modal-actions">
+        <span></span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn" id="btnScoutStarCancel">Abbrechen</button>
+          <button type="button" class="btn btn-active" id="btnScoutStarSave">Speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const ICONS = {
       basketball: `<img src="basket.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
@@ -1128,6 +1431,13 @@
       tchoukball: `<img src="tchoukball.jpeg" alt="Tchoukball" class="top-sport-icon" />`,
       unihockey: `<img src="unihockey.jpeg" alt="Unihockey" class="top-sport-icon" />`,
       volleyball: `<img src="volleyball.jpeg" alt="Volleyball" class="top-sport-icon" />`
+    };
+
+    const PILLAR_NAMES = {
+      analyse: "Analyse",
+      coach: "Coach",
+      reporter: "Reporter",
+      scout: "Scout"
     };
 
     const SPORTS = {
@@ -1166,6 +1476,12 @@
           { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Sauberer Block oder Ballgewinn" },
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Ausball ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball tanzt auf dem Ring und fällt rein" }
+        ],
+        scoutFoci: [
+          { label: "Aktiv freilaufen", tip: "Weiter so freilaufen – heb kurz die Hand, damit dich deine Mitspielenden noch schneller sehen." },
+          { label: "Sichere Pässe", tip: "Kurz stoppen, den freien Mitspieler anschauen und erst dann den Pass spielen." },
+          { label: "Gute Wurfauswahl", tip: "Wenn der Gegner eng dran ist, lieber nochmal passen oder näher zum Korb ziehen." },
+          { label: "Sofort zurückrennen", tip: "Nach Wurf oder Ballverlust sofort umschalten und deinen Gegenspieler wieder aufnehmen." }
         ]
       },
       frisbee: {
@@ -1203,6 +1519,12 @@
           { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Scheibe sauber abgefangen" },
           { id: "fairplay", title: "Spirit / Fairplay-Moment", hint: "z. B. Faire Einigung ohne Diskussion" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Scheibe im letzten Moment noch gefangen" }
+        ],
+        scoutFoci: [
+          { label: "Aktiv freilaufen", tip: "Mit einem kurzen Antritt in die Lücke starten und klar anzeigen, wohin der Pass soll." },
+          { label: "Sicher fangen", tip: "Immer entgegenlaufen und die Scheibe konsequent mit beiden Händen sichern." },
+          { label: "Kurze Pässe", tip: "Lieber den sicheren kurzen Pass zum freien Mitspieler wählen statt den Risiko-Pass." },
+          { label: "Eng verteidigen", tip: "Nach Scheibenverlust sofort nah an deinem Gegenspieler dranbleiben." }
         ]
       },
       tchoukball: {
@@ -1240,6 +1562,12 @@
           { id: "defense", title: "Stärkste Abwehr", hint: "z. B. Harten Wurf sauber gefangen" },
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Zonenfehler selbst angezeigt" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Verrückter Winkel am Frame" }
+        ],
+        scoutFoci: [
+          { label: "Frei anbieten", tip: "Rechtzeitig an den Zonenrand bewegen, damit der Passgeber eine freie Anspielstation hat." },
+          { label: "Sauberer Abschluss", tip: "Vor dem Wurf kurz schauen, wo die Abwehr offen steht, und gezielt aufs Netz werfen." },
+          { label: "Abwehrbereit stehen", tip: "Sobald der Gegner wirft, tief in die Knie gehen und den Raum abdecken." },
+          { label: "Laut kommunizieren", tip: "Frühzeitig «Ich!» rufen, wenn der Abpraller in deine Zone kommt." }
         ]
       },
       unihockey: {
@@ -1278,6 +1606,12 @@
           { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Schuss geblockt oder Ball sauber erobert" },
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Hohen Stock ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball springt über die Bande zurück" }
+        ],
+        scoutFoci: [
+          { label: "Früh abspielen", tip: "Kopf hoch beim Dribbeln – sobald der erste Gegenspieler kommt, den flachen Pass spielen." },
+          { label: "Vor dem Tor anbieten", tip: "Mutig in den freien Raum vor dem Tor laufen und die Schaufel bereit halten." },
+          { label: "Sofort zurückarbeiten", tip: "Nach Ballverlust sofort hinter den Ball sprinten und den Passweg zustellen." },
+          { label: "Saubere Ballannahme", tip: "Den Ball weich annehmen und sofort in Richtung freier Raum mitnehmen." }
         ]
       },
       volleyball: {
@@ -1316,13 +1650,20 @@
           { id: "defense", title: "Stärkste Abwehr", hint: "z. B. Harten Schmetterschlag sauber abgewehrt" },
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Netzberührung ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Rettung mit dem Fuss oder über die Schulter" }
+        ],
+        scoutFoci: [
+          { label: "Laut «Ich!» rufen", tip: "Noch früher und deutlicher rufen, damit es keine Missverständnisse zwischen zwei Spielern gibt." },
+          { label: "Tief & wach stehen", tip: "Schon vor dem gegnerischen Schlag in die tiefe Grundstellung gehen und auf den Ball warten." },
+          { label: "Ball hoch zuspielen", tip: "Den zweiten Ball hoch und ruhig in die Mitte stellen, damit der Angreifer Zeit hat." },
+          { label: "Sicherer Service", tip: "Vor dem Aufschlag kurz durchatmen und den Ball sicher ins Feld bringen." }
         ]
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_game_analysis_v2";
+    const STORAGE_KEY = "sportdesk_bbzo_game_analysis_v3";
 
     const state = {
+      selectedPillar: "analyse",
       selectedSport: "basketball",
       selectedMode: 2,
       sportId: null,
@@ -1349,6 +1690,13 @@
         tchoukball: { entries: {}, mvpId: null },
         unihockey: { entries: {}, mvpId: null },
         volleyball: { entries: {}, mvpId: null }
+      },
+      scout: {
+        basketball: { player: "", focusIdx: 0, log: [], highlight: "" },
+        frisbee: { player: "", focusIdx: 0, log: [], highlight: "" },
+        tchoukball: { player: "", focusIdx: 0, log: [], highlight: "" },
+        unihockey: { player: "", focusIdx: 0, log: [], highlight: "" },
+        volleyball: { player: "", focusIdx: 0, log: [], highlight: "" }
       }
     };
 
@@ -1359,6 +1707,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const data = JSON.parse(raw);
+        if (data.selectedPillar && PILLAR_NAMES[data.selectedPillar]) state.selectedPillar = data.selectedPillar;
         if (data.selectedSport && SPORTS[data.selectedSport]) state.selectedSport = data.selectedSport;
         if (data.selectedMode === 1 || data.selectedMode === 2) state.selectedMode = data.selectedMode;
         if (data.events) {
@@ -1387,6 +1736,18 @@
             }
           });
         }
+        if (data.scout) {
+          Object.keys(SPORTS).forEach((k) => {
+            if (data.scout[k]) {
+              state.scout[k] = {
+                player: data.scout[k].player || "",
+                focusIdx: typeof data.scout[k].focusIdx === "number" ? data.scout[k].focusIdx : 0,
+                log: Array.isArray(data.scout[k].log) ? data.scout[k].log : [],
+                highlight: data.scout[k].highlight || ""
+              };
+            }
+          });
+        }
       } catch (_) {}
     }
 
@@ -1395,11 +1756,13 @@
         localStorage.setItem(
           STORAGE_KEY,
           JSON.stringify({
+            selectedPillar: state.selectedPillar,
             selectedSport: state.selectedSport,
             selectedMode: state.selectedMode,
             events: state.events,
             coach: state.coach,
-            reporter: state.reporter
+            reporter: state.reporter,
+            scout: state.scout
           })
         );
       } catch (_) {}
@@ -1417,6 +1780,10 @@
       return state.reporter[state.sportId];
     }
 
+    function curScout() {
+      return state.scout[state.sportId];
+    }
+
     function syncTopHeaders() {
       const sp = SPORTS[state.sportId];
       document.querySelectorAll(".topSportIconSlot").forEach((el) => {
@@ -1431,13 +1798,30 @@
     }
 
     function hideAllViews() {
-      document.getElementById("startView").classList.add("hidden");
+      document.getElementById("landingView").classList.add("hidden");
+      document.getElementById("setupView").classList.add("hidden");
       document.getElementById("gameView").classList.add("hidden");
       document.getElementById("coachView").classList.add("hidden");
       document.getElementById("reporterView").classList.add("hidden");
+      document.getElementById("scoutView").classList.add("hidden");
     }
 
-    function renderStart() {
+    function openSetupForPillar(pillar) {
+      state.selectedPillar = pillar;
+      save();
+      hideAllViews();
+      document.getElementById("setupView").classList.remove("hidden");
+      document.getElementById("setupPillarTitle").textContent = PILLAR_NAMES[pillar] || "Analyse";
+
+      // Team-Anzahl nur für Analyse & Reporter relevant, bei Coach & Scout optional/ausgeblendet
+      const showTeamMode = pillar === "analyse" || pillar === "reporter";
+      document.getElementById("teamModeBox").classList.toggle("hidden", !showTeamMode);
+      document.getElementById("btnLaunchChosen").textContent = `${PILLAR_NAMES[pillar]} starten`;
+
+      renderSetup();
+    }
+
+    function renderSetup() {
       const grid = document.getElementById("sportGrid");
       grid.innerHTML = "";
 
@@ -1449,7 +1833,7 @@
         btn.addEventListener("click", () => {
           state.selectedSport = sp.id;
           save();
-          renderStart();
+          renderSetup();
         });
         grid.appendChild(btn);
       });
@@ -1458,7 +1842,8 @@
       document.getElementById("btnMode2").classList.toggle("active", state.selectedMode === 2);
     }
 
-    function launchPillar(pillar) {
+    function launchSelectedPillar() {
+      const pillar = state.selectedPillar || "analyse";
       state.sportId = state.selectedSport || "basketball";
       state.mode = state.selectedMode || 2;
       state.activeTeam = "A";
@@ -1479,6 +1864,10 @@
         document.getElementById("reporterView").classList.remove("hidden");
         setReporterTab("collect");
         renderReporter();
+      } else if (pillar === "scout") {
+        document.getElementById("scoutView").classList.remove("hidden");
+        setScoutTab("live");
+        renderScout();
       }
     }
 
@@ -1905,7 +2294,6 @@
         grid.appendChild(card);
       });
 
-      // Plenum view
       const mvpEntry = rep.mvpId ? rep.entries[rep.mvpId] : null;
       const mvpAw = rep.mvpId ? sp.reporterAwards.find((a) => a.id === rep.mvpId) : null;
       const spotEl = document.getElementById("mvpSpotlightText");
@@ -1951,30 +2339,119 @@
       });
     }
 
+    /* ================= SCOUT (4. STANDBEIN) ================= */
+    function setScoutTab(tab) {
+      const isLive = tab === "live";
+      document.getElementById("tabScoutLive").classList.toggle("btn-active", isLive);
+      document.getElementById("tabScoutFeedback").classList.toggle("btn-active", !isLive);
+      document.getElementById("scoutLivePane").classList.toggle("hidden", !isLive);
+      document.getElementById("scoutFeedbackPane").classList.toggle("hidden", isLive);
+      renderScout();
+    }
+
+    function recordScoutTap(kind) {
+      const sc = curScout();
+      sc.log.push(kind);
+      save();
+      renderScout();
+    }
+
+    function undoScoutTap() {
+      const sc = curScout();
+      if (!sc.log.length) return;
+      sc.log.pop();
+      save();
+      renderScout();
+    }
+
+    function resetScout() {
+      state.scout[state.sportId] = { player: "", focusIdx: 0, log: [], highlight: "" };
+      save();
+      setScoutTab("live");
+    }
+
+    function renderScout() {
+      const sp = SPORTS[state.sportId];
+      const sc = curScout();
+
+      const pInput = document.getElementById("scoutPlayerInput");
+      if (document.activeElement !== pInput) {
+        pInput.value = sc.player || "";
+      }
+
+      const strip = document.getElementById("scoutFocusStrip");
+      strip.innerHTML = "";
+      sp.scoutFoci.forEach((f, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "scout-focus-pill" + (sc.focusIdx === idx ? " active" : "");
+        btn.textContent = f.label;
+        btn.addEventListener("click", () => {
+          sc.focusIdx = idx;
+          save();
+          renderScout();
+        });
+        strip.appendChild(btn);
+      });
+
+      const posCount = sc.log.filter((x) => x === "pos").length;
+      const negCount = sc.log.filter((x) => x === "neg").length;
+      document.getElementById("scoutPosCount").textContent = String(posCount);
+      document.getElementById("scoutNegCount").textContent = String(negCount);
+      document.getElementById("scoutStarSub").textContent = sc.highlight
+        ? `Notiert: «${sc.highlight}»`
+        : "Antippen für 1-Satz-Notiz";
+
+      const last = sc.log[sc.log.length - 1];
+      document.getElementById("scoutLastInfo").innerHTML = last
+        ? `Letzter Tap: <strong>${last === "pos" ? "Stark umgesetzt (+)" : "Chance verpasst (–)"}</strong>`
+        : "Person eingeben, Fokus antippen und beobachten.";
+      document.getElementById("btnScoutUndo").disabled = sc.log.length === 0;
+
+      // Feedback Card (Tab 2)
+      const activeFocus = sp.scoutFoci[sc.focusIdx] || sp.scoutFoci[0];
+      const pName = sc.player.trim() || "Beobachtete Person";
+      document.getElementById("scoutFbPlayer").textContent = pName;
+      document.getElementById("scoutFbFocus").textContent = `Fokus: ${activeFocus.label}`;
+      document.getElementById("scoutFbRatio").textContent = `${posCount}× stark · ${negCount}× verpasst`;
+      document.getElementById("scoutFbHighlight").textContent = sc.highlight
+        ? `«${sc.highlight}»`
+        : (posCount > 0
+            ? `${posCount}-mal den Fokus «${activeFocus.label}» stark auf dem Feld umgesetzt.`
+            : "Noch keine Einzelaktion notiert.");
+      document.getElementById("scoutFbTip").textContent = activeFocus.tip;
+    }
+
     /* ================= EVENTS ================= */
+    // Landing Page: 4 Pillars
+    document.querySelectorAll("#landingView .pillar-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openSetupForPillar(btn.getAttribute("data-pillar"));
+      });
+    });
+
+    // Back to Main Landing Page
+    document.querySelectorAll(".btnLanding").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        hideAllViews();
+        document.getElementById("landingView").classList.remove("hidden");
+      });
+    });
+
+    // Setup Page
     document.getElementById("btnMode1").addEventListener("click", () => {
       state.selectedMode = 1;
       save();
-      renderStart();
+      renderSetup();
     });
 
     document.getElementById("btnMode2").addEventListener("click", () => {
       state.selectedMode = 2;
       save();
-      renderStart();
+      renderSetup();
     });
 
-    document.getElementById("btnStartAnalyse").addEventListener("click", () => launchPillar("analyse"));
-    document.getElementById("btnStartCoach").addEventListener("click", () => launchPillar("coach"));
-    document.getElementById("btnStartReporter").addEventListener("click", () => launchPillar("reporter"));
-
-    document.querySelectorAll(".btnHome").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        hideAllViews();
-        document.getElementById("startView").classList.remove("hidden");
-        renderStart();
-      });
-    });
+    document.getElementById("btnLaunchChosen").addEventListener("click", launchSelectedPillar);
 
     // Analyse Listeners
     document.getElementById("tabRecord").addEventListener("click", () => setViewTab("record"));
@@ -2061,8 +2538,43 @@
       renderReporter();
     });
 
+    // Scout Listeners
+    document.getElementById("tabScoutLive").addEventListener("click", () => setScoutTab("live"));
+    document.getElementById("tabScoutFeedback").addEventListener("click", () => setScoutTab("feedback"));
+
+    document.getElementById("scoutPlayerInput").addEventListener("input", (e) => {
+      curScout().player = e.target.value;
+      save();
+    });
+
+    document.getElementById("btnScoutPos").addEventListener("click", () => recordScoutTap("pos"));
+    document.getElementById("btnScoutNeg").addEventListener("click", () => recordScoutTap("neg"));
+    document.getElementById("btnScoutUndo").addEventListener("click", undoScoutTap);
+    document.getElementById("btnScoutReset").addEventListener("click", resetScout);
+    document.getElementById("btnScoutReset2").addEventListener("click", resetScout);
+
+    document.getElementById("btnScoutStar").addEventListener("click", () => {
+      document.getElementById("scoutStarInput").value = curScout().highlight || "";
+      document.getElementById("scoutModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("scoutStarInput").focus(), 30);
+    });
+
+    document.getElementById("btnScoutStarCancel").addEventListener("click", () => {
+      document.getElementById("scoutModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnScoutStarSave").addEventListener("click", () => {
+      curScout().highlight = document.getElementById("scoutStarInput").value.trim();
+      save();
+      document.getElementById("scoutModal").classList.add("hidden");
+      renderScout();
+    });
+
+    document.getElementById("scoutStarInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("btnScoutStarSave").click();
+    });
+
     load();
-    renderStart();
   </script>
 </body>
 </html>
