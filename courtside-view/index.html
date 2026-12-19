@@ -351,6 +351,16 @@
       gap: 6px;
     }
 
+    .team-names-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .team-names-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
     .pick-btn {
       background: var(--bg);
       color: var(--text);
@@ -1812,12 +1822,13 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v2";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v3";
 
     const state = {
       pillar: "analyse",
       sportId: "basketball",
       teamCount: 2,
+      teamNames: { A: "", B: "", C: "", D: "" },
       activeTeam: "A",
       activeActionType: "shot",
       matchLabel: "",
@@ -1847,6 +1858,14 @@
 
     let modalContext = { awardId: null, team: "Neutral" };
 
+    function escapeAttr(val) {
+      return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
     function load() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1855,6 +1874,11 @@
         if (d.pillar && PILLAR_NAMES[d.pillar]) state.pillar = d.pillar;
         if (d.sportId && SPORTS[d.sportId]) state.sportId = d.sportId;
         if ([1, 2, 3, 4].includes(d.teamCount)) state.teamCount = d.teamCount;
+        if (d.teamNames && typeof d.teamNames === "object") {
+          TEAM_KEYS.forEach((k) => {
+            if (typeof d.teamNames[k] === "string") state.teamNames[k] = d.teamNames[k];
+          });
+        }
         if (typeof d.matchLabel === "string") state.matchLabel = d.matchLabel;
         if (d.events) Object.keys(SPORTS).forEach((k) => { if (Array.isArray(d.events[k])) state.events[k] = d.events[k]; });
         if (d.coach) Object.keys(SPORTS).forEach((k) => { if (d.coach[k]) state.coach[k] = { ...state.coach[k], ...d.coach[k] }; });
@@ -1869,6 +1893,7 @@
           pillar: state.pillar,
           sportId: state.sportId,
           teamCount: state.teamCount,
+          teamNames: state.teamNames,
           matchLabel: state.matchLabel,
           events: state.events,
           coach: state.coach,
@@ -1880,6 +1905,12 @@
 
     function activeTeamKeys() {
       return TEAM_KEYS.slice(0, state.teamCount);
+    }
+
+    function getTeamName(key) {
+      const custom = (state.teamNames[key] || "").trim();
+      if (custom) return custom;
+      return state.teamCount === 1 ? "Team" : `Team ${key}`;
     }
 
     function curEvents() {
@@ -1953,6 +1984,8 @@
         box.innerHTML = `
           <div class="step-label">Anzahl Teams (1–4)</div>
           <div class="team-count-grid" id="detailTeamCountGrid"></div>
+          <div class="step-label" style="margin-top:4px;">Teambezeichnungen</div>
+          <div class="team-names-grid ${state.teamCount === 1 ? "single-col" : ""}" id="detailTeamNamesGrid"></div>
         `;
         body.appendChild(box);
 
@@ -1970,11 +2003,26 @@
           grid.appendChild(b);
         });
 
+        const namesGrid = box.querySelector("#detailTeamNamesGrid");
+        activeTeamKeys().forEach((k) => {
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "detail-input";
+          inp.value = state.teamNames[k] || "";
+          inp.placeholder = state.teamCount === 1 ? "Teamname (optional)" : `Team ${k} Name`;
+          inp.setAttribute("aria-label", state.teamCount === 1 ? "Teamname" : `Name für Team ${k}`);
+          inp.addEventListener("input", (e) => {
+            state.teamNames[k] = e.target.value;
+            save();
+          });
+          namesGrid.appendChild(inp);
+        });
+
         const nameBox = document.createElement("div");
         nameBox.className = "step-box";
         nameBox.innerHTML = `
           <div class="step-label">Spiel- / Gruppenbezeichnung (optional)</div>
-          <input type="text" class="detail-input" id="detailMatchInput" value="${state.matchLabel || ""}" placeholder="z. B. Gruppe A · Blockspiel" />
+          <input type="text" class="detail-input" id="detailMatchInput" value="${escapeAttr(state.matchLabel)}" placeholder="z. B. Gruppe A · Blockspiel" />
         `;
         body.appendChild(nameBox);
         nameBox.querySelector("#detailMatchInput").addEventListener("input", (e) => {
@@ -1987,7 +2035,7 @@
         box1.className = "step-box";
         box1.innerHTML = `
           <div class="step-label">Teamname / Gruppe</div>
-          <input type="text" class="detail-input" id="detailCoachTeamInput" value="${c.teamName || ""}" placeholder="z. B. Team Blau oder Klasse GIBS" />
+          <input type="text" class="detail-input" id="detailCoachTeamInput" value="${escapeAttr(c.teamName)}" placeholder="z. B. Team Blau oder Klasse GIBS" />
         `;
         body.appendChild(box1);
         box1.querySelector("#detailCoachTeamInput").addEventListener("input", (e) => {
@@ -2028,7 +2076,7 @@
         box.className = "step-box";
         box.innerHTML = `
           <div class="step-label">Spiel- / Matchtitel (optional)</div>
-          <input type="text" class="detail-input" id="detailRepMatchInput" value="${r.matchName || ""}" placeholder="z. B. Halbfinale · Halle 1" />
+          <input type="text" class="detail-input" id="detailRepMatchInput" value="${escapeAttr(r.matchName)}" placeholder="z. B. Halbfinale · Halle 1" />
         `;
         body.appendChild(box);
         box.querySelector("#detailRepMatchInput").addEventListener("input", (e) => {
@@ -2041,7 +2089,7 @@
         box1.className = "step-box";
         box1.innerHTML = `
           <div class="step-label">Name des Lernenden / Trikot</div>
-          <input type="text" class="detail-input" id="detailScoutPlayerInput" value="${sc.player || ""}" placeholder="z. B. Noah oder #7" />
+          <input type="text" class="detail-input" id="detailScoutPlayerInput" value="${escapeAttr(sc.player)}" placeholder="z. B. Noah oder #7" />
         `;
         body.appendChild(box1);
         box1.querySelector("#detailScoutPlayerInput").addEventListener("input", (e) => {
@@ -2178,7 +2226,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "team-switch-btn" + (isAct ? ` active-${k}` : "");
-          btn.innerHTML = `<span>Team ${k}${isAct ? " *" : ""}</span><span>${sh} · ${to} TO</span>`;
+          btn.innerHTML = `<span>${getTeamName(k)}${isAct ? " *" : ""}</span><span>${sh} · ${to} TO</span>`;
           btn.addEventListener("click", () => {
             state.activeTeam = k;
             renderAnalysis();
@@ -2238,7 +2286,7 @@
 
       const last = ev[ev.length - 1];
       document.getElementById("lastEventInfo").innerHTML = last
-        ? `Letzter Eintrag: <strong>${isSingle ? "" : "Team " + last.team + " · "}${last.text}</strong>`
+        ? `Letzter Eintrag: <strong>${isSingle ? "" : getTeamName(last.team) + " · "}${last.text}</strong>`
         : "Noch kein Eintrag.";
       document.getElementById("btnUndo").disabled = ev.length === 0;
 
@@ -2284,7 +2332,7 @@
       grid.classList.toggle("one-col", keys.length === 1);
       grid.innerHTML = "";
 
-      const metrics = keys.map((k) => metricsFor(k, keys.length === 1 ? "Team" : `Team ${k}`));
+      const metrics = keys.map((k) => metricsFor(k, getTeamName(k)));
       const hasAny = metrics.some((m) => m.total > 0);
       const headerPrefix = state.matchLabel ? `${state.matchLabel} · ` : "";
       sum.textContent = !hasAny
@@ -2321,7 +2369,7 @@
         ...m.zones.map((z) => `  - ${z.label}: ${z.made}/${z.att} (${z.pct}%)`)
       ].join("\n");
 
-      const body = keys.map((k) => fmt(metricsFor(k, keys.length === 1 ? "Team" : `Team ${k}`))).join("\n\n");
+      const body = keys.map((k) => fmt(metricsFor(k, getTeamName(k)))).join("\n\n");
       const text = `COURTSIDE-VIEW — ${sp.name.toUpperCase()}${state.matchLabel ? " · " + state.matchLabel : ""}\n\n${body}`;
       navigator.clipboard?.writeText(text).catch(() => {});
     }
@@ -2411,7 +2459,7 @@
       teamsWrap.innerHTML = "";
       const options = [
         { k: "Neutral", label: "Allgemein" },
-        ...activeTeamKeys().map((k) => ({ k, label: `Team ${k}` }))
+        ...activeTeamKeys().map((k) => ({ k, label: getTeamName(k) }))
       ];
       options.forEach((opt) => {
         const b = document.createElement("button");
@@ -2433,17 +2481,17 @@
     }
 
     function openReporterModalTeamsRefresh() {
-      const options = ["Allgemein", ...activeTeamKeys().map((k) => `Team ${k}`)];
       const keys = ["Neutral", ...activeTeamKeys()];
+      const labels = keys.map((k) => teamLabel(k));
       document.querySelectorAll("#repModalTeams button").forEach((b, i) => {
         b.classList.toggle("active", keys[i] === modalContext.team);
-        b.textContent = options[i];
+        b.textContent = labels[i];
       });
     }
 
     function teamLabel(t) {
       if (t === "Neutral") return "Allgemein";
-      return `Team ${t}`;
+      return getTeamName(t);
     }
 
     function saveReporterEntry() {
