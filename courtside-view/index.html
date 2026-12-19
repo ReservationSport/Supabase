@@ -27,6 +27,8 @@
       --scout-border: rgba(168, 85, 247, 0.5);
       --team-a: #3b82f6;
       --team-b: #a855f7;
+      --team-c: #10b981;
+      --team-d: #f59e0b;
     }
 
     * {
@@ -132,7 +134,7 @@
       background: var(--miss-bg);
     }
 
-    /* Main Landing View (4 Pillars only) */
+    /* 1. Landing View (4 Pillars only) */
     .landing-screen {
       height: calc(100dvh - 40px);
       padding: 8px;
@@ -205,66 +207,150 @@
       max-width: 280px;
     }
 
-    /* Setup View (Step 2: Sportart & Teams) */
-    .start-screen {
+    /* 2. Sport Selection View (nur Sportart) */
+    .sport-screen {
       height: calc(100dvh - 40px);
-      padding: 6px 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .sport-pick-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .sport-card-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .sport-card-btn:active {
+      transform: scale(0.985);
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.18);
+    }
+
+    .sport-card-icon {
+      width: 48px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    /* 3. Mode Details View (je nach Modus) */
+    .details-screen {
+      height: calc(100dvh - 40px);
+      padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       max-width: 960px;
       margin: 0 auto;
+      overflow-y: auto;
     }
 
     .step-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 8px;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .step-label {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .sport-grid {
+    .team-count-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .pick-btn {
       background: var(--bg);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      min-height: 42px;
-      padding: 3px 6px;
-      font-size: 11.5px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      min-height: 44px;
+      padding: 6px 8px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      text-align: center;
-      white-space: nowrap;
-      overflow: visible;
     }
 
-    .sport-img-icon {
-      width: 17px;
-      height: 13px;
-      border-radius: 2px;
-      object-fit: contain;
+    .pick-btn.active {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .detail-input {
+      width: 100%;
+      height: 42px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 0 10px;
+      font-size: 13px;
+      font-family: inherit;
+      user-select: text;
+    }
+
+    .coach-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .start-cta {
+      width: 100%;
+      height: 44px;
       flex-shrink: 0;
-      display: block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .start-cta:active {
+      opacity: 0.88;
     }
 
     .top-sport-icon {
@@ -276,43 +362,19 @@
       display: block;
     }
 
-    .pick-btn.active {
-      background: rgba(59, 130, 246, 0.24);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .start-cta {
-      width: 100%;
-      height: 42px;
-      flex-shrink: 0;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-    }
-
-    .start-cta:active {
-      opacity: 0.88;
-    }
-
-    /* Analysis View (Landscape) */
+    /* Analysis View */
     .analysis-screen {
       height: calc(100dvh - 40px);
       padding: 5px 8px 6px;
       display: flex;
       flex-direction: column;
       gap: 5px;
+    }
+
+    .switch-row-teams {
+      display: grid;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .switch-row-2 {
@@ -328,25 +390,45 @@
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 10px;
+      padding: 0 8px;
       font-variant-numeric: tabular-nums;
+      gap: 4px;
+      min-width: 0;
     }
 
-    .team-switch-btn.active-a {
+    .team-switch-btn > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .team-switch-btn.active-A {
       background: rgba(59, 130, 246, 0.22);
       border-color: var(--team-a);
       color: #fff;
     }
 
-    .team-switch-btn.active-b {
+    .team-switch-btn.active-B {
       background: rgba(168, 85, 247, 0.22);
       border-color: var(--team-b);
+      color: #fff;
+    }
+
+    .team-switch-btn.active-C {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--team-c);
+      color: #fff;
+    }
+
+    .team-switch-btn.active-D {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--team-d);
       color: #fff;
     }
 
@@ -511,7 +593,7 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
     }
 
@@ -786,16 +868,6 @@
       border: 1px solid var(--border);
     }
 
-    .award-team-pill.t-a {
-      border-color: var(--team-a);
-      color: #93c5fd;
-    }
-
-    .award-team-pill.t-b {
-      border-color: var(--team-b);
-      color: #d8b4fe;
-    }
-
     .award-body {
       font-size: 12px;
       font-weight: 600;
@@ -871,7 +943,7 @@
       border-color: #fbbf24;
     }
 
-    /* Scout View (4th Pillar: 1-zu-1 / Peer-Feedback) */
+    /* Scout View */
     .scout-screen {
       height: calc(100dvh - 40px);
       padding: 6px 8px;
@@ -1025,7 +1097,7 @@
       margin-bottom: 3px;
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1066,7 +1138,7 @@
 
     .modal-teams {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
       gap: 5px;
     }
 
@@ -1091,7 +1163,7 @@
   </style>
 </head>
 <body>
-  <!-- 1. VORGELAGERTE HAUPTSEITE: NUR MODUS WÄHLEN -->
+  <!-- 1. STARTSEITE: NUR MODUS WÄHLEN -->
   <div id="landingView">
     <div class="bar">
       <div class="bar-group">
@@ -1106,12 +1178,12 @@
       <div class="pillars-grid-4">
         <button type="button" class="pillar-btn p-analyse" data-pillar="analyse">
           <span class="pillar-title">Analyse</span>
-          <span class="pillar-sub">Würfe, Zonen & Ballverluste des Teams live erfassen</span>
+          <span class="pillar-sub">Würfe, Zonen & Ballverluste live erfassen</span>
         </button>
 
         <button type="button" class="pillar-btn p-coach" data-pillar="coach">
           <span class="pillar-title">Coach</span>
-          <span class="pillar-sub">1–2 Team-Foki setzen, Pause & Plenum begleiten</span>
+          <span class="pillar-sub">Team-Foki setzen, Pause & Plenum begleiten</span>
         </button>
 
         <button type="button" class="pillar-btn p-reporter" data-pillar="reporter">
@@ -1121,46 +1193,49 @@
 
         <button type="button" class="pillar-btn p-scout" data-pillar="scout">
           <span class="pillar-title">Scout</span>
-          <span class="pillar-sub">1 Person beobachten & 30-Sekunden-Peer-Feedback geben</span>
+          <span class="pillar-sub">1 Person beobachten & 30-Sekunden-Feedback geben</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 2. SETUP-SEITE: SPORTART & TEAMS WÄHLEN -->
-  <div id="setupView" class="hidden">
+  <!-- 2. SPORTART-SEITE: NUR SPORTART WÄHLEN -->
+  <div id="sportView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnLanding">Modus</button>
-        <img src="logo.jpeg" alt="Courtside-View Logo" class="brand-logo" />
-        <span class="brand" id="setupPillarTitle">Analyse</span>
+        <button type="button" class="btn btnBackToLanding">← Modus</button>
+        <span class="brand" id="sportScreenTitle">Analyse</span>
         <span class="tag">Sportart wählen</span>
       </div>
     </div>
 
-    <div class="start-screen">
-      <div class="step-box">
-        <div class="step-label">1. Sportart wählen</div>
-        <div class="sport-grid" id="sportGrid"></div>
-      </div>
-
-      <div class="step-box" id="teamModeBox">
-        <div class="step-label">2. Teams wählen</div>
-        <div class="mode-grid">
-          <button type="button" class="pick-btn" id="btnMode1">1 Team</button>
-          <button type="button" class="pick-btn" id="btnMode2">2 Teams</button>
-        </div>
-      </div>
-
-      <button type="button" class="start-cta" id="btnLaunchChosen">Starten</button>
+    <div class="sport-screen">
+      <div class="sport-pick-grid" id="sportPickGrid"></div>
     </div>
   </div>
 
-  <!-- MODUS 1: ANALYSE -->
+  <!-- 3. MODUS-DETAILS-SEITE: JE NACH MODUS -->
+  <div id="detailsView" class="hidden">
+    <div class="bar">
+      <div class="bar-group">
+        <button type="button" class="btn btnBackToSport">← Sportart</button>
+        <span class="topSportIconSlot"></span>
+        <span class="brand topSportName">Basketball</span>
+        <span class="tag" id="detailsModeTag">Analyse</span>
+      </div>
+    </div>
+
+    <div class="details-screen">
+      <div id="detailsBody" style="display:flex; flex-direction:column; gap:8px; flex:1;"></div>
+      <button type="button" class="start-cta" id="btnStartFromDetails">Starten</button>
+    </div>
+  </div>
+
+  <!-- 4A. ANALYSE -->
   <div id="gameView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnLanding">Modus</button>
+        <button type="button" class="btn btnBackToDetails">← Details</button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag topModeTag">2 Teams</span>
@@ -1173,16 +1248,7 @@
     </div>
 
     <div id="recordView" class="analysis-screen">
-      <div class="switch-row-2" id="teamSwitchRow">
-        <button type="button" class="team-switch-btn active-a" id="switchTeamA">
-          <span id="labelTeamA">Team A (aktiv)</span>
-          <span id="countTeamA">0 Würfe · 0 TO</span>
-        </button>
-        <button type="button" class="team-switch-btn" id="switchTeamB">
-          <span id="labelTeamB">Team B</span>
-          <span id="countTeamB">0 Würfe · 0 TO</span>
-        </button>
-      </div>
+      <div class="switch-row-teams" id="teamSwitchRow"></div>
 
       <div class="switch-row-2">
         <button type="button" class="type-switch-btn active-shot" id="switchTypeShot">
@@ -1216,14 +1282,14 @@
     </div>
   </div>
 
-  <!-- MODUS 2: COACH -->
+  <!-- 4B. COACH -->
   <div id="coachView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnLanding">Modus</button>
+        <button type="button" class="btn btnBackToDetails">← Details</button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
-        <span class="tag">Coach</span>
+        <span class="tag" id="coachTeamTag">Coach</span>
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabCoachFocus">1. Team-Fokus</button>
@@ -1233,8 +1299,8 @@
 
     <div class="coach-screen">
       <div id="coachFocusPane" style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
-        <div class="step-box" style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="step-label" style="margin:0;">Wähle 1 bis 2 einfache Team-Foki für das ganze Team</span>
+        <div class="step-box" style="display:flex; justify-content:space-between; align-items:center; flex-direction:row;">
+          <span class="step-label" style="margin:0;">Wähle 1 bis 2 einfache Team-Foki</span>
           <span class="tag" id="coachFocusCountTag">0 / 2 gewählt</span>
         </div>
         <div class="coach-grid" id="coachFocusGrid"></div>
@@ -1268,14 +1334,14 @@
     </div>
   </div>
 
-  <!-- MODUS 3: REPORTER -->
+  <!-- 4C. REPORTER -->
   <div id="reporterView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnLanding">Modus</button>
+        <button type="button" class="btn btnBackToDetails">← Details</button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
-        <span class="tag">Reporter</span>
+        <span class="tag" id="repMatchTag">Reporter</span>
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabRepCollect">1. Top-6 sammeln</button>
@@ -1302,14 +1368,14 @@
     </div>
   </div>
 
-  <!-- MODUS 4: SCOUT (1-ZU-1 / PEER-FEEDBACK) -->
+  <!-- 4D. SCOUT -->
   <div id="scoutView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnLanding">Modus</button>
+        <button type="button" class="btn btnBackToDetails">← Details</button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
-        <span class="tag">Scout (1-zu-1)</span>
+        <span class="tag">Scout</span>
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabScoutLive">1. Beobachten</button>
@@ -1320,7 +1386,7 @@
     <div class="scout-screen">
       <div id="scoutLivePane" style="flex:1; display:flex; flex-direction:column; gap:6px; min-height:0;">
         <div class="scout-top-row">
-          <input type="text" class="scout-name-input" id="scoutPlayerInput" placeholder="Name / Trikot (z. B. Noah)" />
+          <input type="text" class="scout-name-input" id="scoutPlayerInput" placeholder="Name / Trikot" />
           <div class="scout-focus-strip" id="scoutFocusStrip"></div>
         </div>
 
@@ -1385,11 +1451,7 @@
     <div class="modal-box">
       <div class="modal-title" id="repModalTitle">Kategorie</div>
       <div class="modal-old hidden" id="repModalOld"></div>
-      <div class="modal-teams" id="repModalTeams">
-        <button type="button" class="pick-btn active" data-team="Neutral">Allgemein</button>
-        <button type="button" class="pick-btn" data-team="A">Team A</button>
-        <button type="button" class="pick-btn" data-team="B">Team B</button>
-      </div>
+      <div class="modal-teams" id="repModalTeams"></div>
       <input type="text" class="modal-input" id="repModalInput" placeholder="Kurze Beschreibung (Wer hat was gemacht?)" />
       <div class="modal-actions">
         <button type="button" class="btn btn-danger" id="btnRepDeleteEntry">Löschen</button>
@@ -1417,12 +1479,14 @@
   </div>
 
   <script>
+    const TEAM_KEYS = ["A", "B", "C", "D"];
+
     const ICONS = {
-      basketball: `<img src="basket.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
-      frisbee: `<img src="frisbee.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
-      tchoukball: `<img src="tchoukball.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
-      unihockey: `<img src="unihockey.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`,
-      volleyball: `<img src="volleyball.jpeg" alt="" class="sport-img-icon" aria-hidden="true" />`
+      basketball: `<img src="basket.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`,
+      frisbee: `<img src="frisbee.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`,
+      tchoukball: `<img src="tchoukball.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`,
+      unihockey: `<img src="unihockey.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`,
+      volleyball: `<img src="volleyball.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`
     };
 
     const TOP_ICONS = {
@@ -1660,36 +1724,29 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v1";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v2";
 
     const state = {
-      selectedPillar: "analyse",
-      selectedSport: "basketball",
-      selectedMode: 2,
-      sportId: null,
-      mode: 2,
+      pillar: "analyse",
+      sportId: "basketball",
+      teamCount: 2,
       activeTeam: "A",
       activeActionType: "shot",
-      events: {
-        basketball: [],
-        frisbee: [],
-        tchoukball: [],
-        unihockey: [],
-        volleyball: []
-      },
+      matchLabel: "",
+      events: { basketball: [], frisbee: [], tchoukball: [], unihockey: [], volleyball: [] },
       coach: {
-        basketball: { foci: [], ampel: "", note: "" },
-        frisbee: { foci: [], ampel: "", note: "" },
-        tchoukball: { foci: [], ampel: "", note: "" },
-        unihockey: { foci: [], ampel: "", note: "" },
-        volleyball: { foci: [], ampel: "", note: "" }
+        basketball: { teamName: "", foci: [], ampel: "", note: "" },
+        frisbee: { teamName: "", foci: [], ampel: "", note: "" },
+        tchoukball: { teamName: "", foci: [], ampel: "", note: "" },
+        unihockey: { teamName: "", foci: [], ampel: "", note: "" },
+        volleyball: { teamName: "", foci: [], ampel: "", note: "" }
       },
       reporter: {
-        basketball: { entries: {}, mvpId: null },
-        frisbee: { entries: {}, mvpId: null },
-        tchoukball: { entries: {}, mvpId: null },
-        unihockey: { entries: {}, mvpId: null },
-        volleyball: { entries: {}, mvpId: null }
+        basketball: { matchName: "", entries: {}, mvpId: null },
+        frisbee: { matchName: "", entries: {}, mvpId: null },
+        tchoukball: { matchName: "", entries: {}, mvpId: null },
+        unihockey: { matchName: "", entries: {}, mvpId: null },
+        volleyball: { matchName: "", entries: {}, mvpId: null }
       },
       scout: {
         basketball: { player: "", focusIdx: 0, log: [], highlight: "" },
@@ -1706,66 +1763,35 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
-        const data = JSON.parse(raw);
-        if (data.selectedPillar && PILLAR_NAMES[data.selectedPillar]) state.selectedPillar = data.selectedPillar;
-        if (data.selectedSport && SPORTS[data.selectedSport]) state.selectedSport = data.selectedSport;
-        if (data.selectedMode === 1 || data.selectedMode === 2) state.selectedMode = data.selectedMode;
-        if (data.events) {
-          Object.keys(SPORTS).forEach((k) => {
-            if (Array.isArray(data.events[k])) state.events[k] = data.events[k];
-          });
-        }
-        if (data.coach) {
-          Object.keys(SPORTS).forEach((k) => {
-            if (data.coach[k]) {
-              state.coach[k] = {
-                foci: Array.isArray(data.coach[k].foci) ? data.coach[k].foci : [],
-                ampel: data.coach[k].ampel || "",
-                note: data.coach[k].note || ""
-              };
-            }
-          });
-        }
-        if (data.reporter) {
-          Object.keys(SPORTS).forEach((k) => {
-            if (data.reporter[k]) {
-              state.reporter[k] = {
-                entries: data.reporter[k].entries || {},
-                mvpId: data.reporter[k].mvpId || null
-              };
-            }
-          });
-        }
-        if (data.scout) {
-          Object.keys(SPORTS).forEach((k) => {
-            if (data.scout[k]) {
-              state.scout[k] = {
-                player: data.scout[k].player || "",
-                focusIdx: typeof data.scout[k].focusIdx === "number" ? data.scout[k].focusIdx : 0,
-                log: Array.isArray(data.scout[k].log) ? data.scout[k].log : [],
-                highlight: data.scout[k].highlight || ""
-              };
-            }
-          });
-        }
+        const d = JSON.parse(raw);
+        if (d.pillar && PILLAR_NAMES[d.pillar]) state.pillar = d.pillar;
+        if (d.sportId && SPORTS[d.sportId]) state.sportId = d.sportId;
+        if ([1, 2, 3, 4].includes(d.teamCount)) state.teamCount = d.teamCount;
+        if (typeof d.matchLabel === "string") state.matchLabel = d.matchLabel;
+        if (d.events) Object.keys(SPORTS).forEach((k) => { if (Array.isArray(d.events[k])) state.events[k] = d.events[k]; });
+        if (d.coach) Object.keys(SPORTS).forEach((k) => { if (d.coach[k]) state.coach[k] = { ...state.coach[k], ...d.coach[k] }; });
+        if (d.reporter) Object.keys(SPORTS).forEach((k) => { if (d.reporter[k]) state.reporter[k] = { ...state.reporter[k], ...d.reporter[k] }; });
+        if (d.scout) Object.keys(SPORTS).forEach((k) => { if (d.scout[k]) state.scout[k] = { ...state.scout[k], ...d.scout[k] }; });
       } catch (_) {}
     }
 
     function save() {
       try {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
-            selectedPillar: state.selectedPillar,
-            selectedSport: state.selectedSport,
-            selectedMode: state.selectedMode,
-            events: state.events,
-            coach: state.coach,
-            reporter: state.reporter,
-            scout: state.scout
-          })
-        );
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          pillar: state.pillar,
+          sportId: state.sportId,
+          teamCount: state.teamCount,
+          matchLabel: state.matchLabel,
+          events: state.events,
+          coach: state.coach,
+          reporter: state.reporter,
+          scout: state.scout
+        }));
       } catch (_) {}
+    }
+
+    function activeTeamKeys() {
+      return TEAM_KEYS.slice(0, state.teamCount);
     }
 
     function curEvents() {
@@ -1784,86 +1810,200 @@
       return state.scout[state.sportId];
     }
 
+    function hideAllViews() {
+      ["landingView", "sportView", "detailsView", "gameView", "coachView", "reporterView", "scoutView"]
+        .forEach((id) => document.getElementById(id).classList.add("hidden"));
+    }
+
     function syncTopHeaders() {
       const sp = SPORTS[state.sportId];
-      document.querySelectorAll(".topSportIconSlot").forEach((el) => {
-        el.innerHTML = TOP_ICONS[sp.id] || "";
-      });
-      document.querySelectorAll(".topSportName").forEach((el) => {
-        el.textContent = sp.name;
-      });
-      document.querySelectorAll(".topModeTag").forEach((el) => {
-        el.textContent = state.mode === 1 ? "1 Team" : "2 Teams";
-      });
+      document.querySelectorAll(".topSportIconSlot").forEach((el) => { el.innerHTML = TOP_ICONS[sp.id] || ""; });
+      document.querySelectorAll(".topSportName").forEach((el) => { el.textContent = sp.name; });
+      document.querySelectorAll(".topModeTag").forEach((el) => { el.textContent = `${state.teamCount} ${state.teamCount === 1 ? "Team" : "Teams"}`; });
     }
 
-    function hideAllViews() {
-      document.getElementById("landingView").classList.add("hidden");
-      document.getElementById("setupView").classList.add("hidden");
-      document.getElementById("gameView").classList.add("hidden");
-      document.getElementById("coachView").classList.add("hidden");
-      document.getElementById("reporterView").classList.add("hidden");
-      document.getElementById("scoutView").classList.add("hidden");
+    /* Navigation Steps */
+    function goLanding() {
+      hideAllViews();
+      document.getElementById("landingView").classList.remove("hidden");
     }
 
-    function openSetupForPillar(pillar) {
-      state.selectedPillar = pillar;
+    function goSportSelect(pillar) {
+      state.pillar = pillar;
       save();
       hideAllViews();
-      document.getElementById("setupView").classList.remove("hidden");
-      document.getElementById("setupPillarTitle").textContent = PILLAR_NAMES[pillar] || "Analyse";
+      document.getElementById("sportView").classList.remove("hidden");
+      document.getElementById("sportScreenTitle").textContent = PILLAR_NAMES[pillar];
 
-      const showTeamMode = pillar === "analyse" || pillar === "reporter";
-      document.getElementById("teamModeBox").classList.toggle("hidden", !showTeamMode);
-      document.getElementById("btnLaunchChosen").textContent = `${PILLAR_NAMES[pillar]} starten`;
-
-      renderSetup();
-    }
-
-    function renderSetup() {
-      const grid = document.getElementById("sportGrid");
+      const grid = document.getElementById("sportPickGrid");
       grid.innerHTML = "";
-
       Object.values(SPORTS).forEach((sp) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pick-btn" + (state.selectedSport === sp.id ? " active" : "");
-        btn.innerHTML = `<span>${sp.name}</span>${ICONS[sp.id] || ""}`;
-        btn.addEventListener("click", () => {
-          state.selectedSport = sp.id;
-          save();
-          renderSetup();
-        });
+        btn.className = "sport-card-btn";
+        btn.innerHTML = `${ICONS[sp.id] || ""}<span>${sp.name}</span>`;
+        btn.addEventListener("click", () => goDetails(sp.id));
         grid.appendChild(btn);
       });
-
-      document.getElementById("btnMode1").classList.toggle("active", state.selectedMode === 1);
-      document.getElementById("btnMode2").classList.toggle("active", state.selectedMode === 2);
     }
 
-    function launchSelectedPillar() {
-      const pillar = state.selectedPillar || "analyse";
-      state.sportId = state.selectedSport || "basketball";
-      state.mode = state.selectedMode || 2;
-      state.activeTeam = "A";
-      state.activeActionType = "shot";
+    function goDetails(sportId) {
+      state.sportId = sportId;
       save();
       syncTopHeaders();
       hideAllViews();
+      document.getElementById("detailsView").classList.remove("hidden");
+      document.getElementById("detailsModeTag").textContent = PILLAR_NAMES[state.pillar];
 
-      if (pillar === "analyse") {
+      const body = document.getElementById("detailsBody");
+      const sp = SPORTS[state.sportId];
+      body.innerHTML = "";
+
+      if (state.pillar === "analyse") {
+        const box = document.createElement("div");
+        box.className = "step-box";
+        box.innerHTML = `
+          <div class="step-label">Anzahl Teams (1–4)</div>
+          <div class="team-count-grid" id="detailTeamCountGrid"></div>
+        `;
+        body.appendChild(box);
+
+        const grid = box.querySelector("#detailTeamCountGrid");
+        [1, 2, 3, 4].forEach((n) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-btn" + (state.teamCount === n ? " active" : "");
+          b.textContent = n === 1 ? "1 Team" : `${n} Teams`;
+          b.addEventListener("click", () => {
+            state.teamCount = n;
+            save();
+            goDetails(sportId);
+          });
+          grid.appendChild(b);
+        });
+
+        const nameBox = document.createElement("div");
+        nameBox.className = "step-box";
+        nameBox.innerHTML = `
+          <div class="step-label">Spiel- / Gruppenbezeichnung (optional)</div>
+          <input type="text" class="detail-input" id="detailMatchInput" value="${state.matchLabel || ""}" placeholder="z. B. Gruppe A · Blockspiel" />
+        `;
+        body.appendChild(nameBox);
+        nameBox.querySelector("#detailMatchInput").addEventListener("input", (e) => {
+          state.matchLabel = e.target.value;
+          save();
+        });
+      } else if (state.pillar === "coach") {
+        const c = curCoach();
+        const box1 = document.createElement("div");
+        box1.className = "step-box";
+        box1.innerHTML = `
+          <div class="step-label">Teamname / Gruppe</div>
+          <input type="text" class="detail-input" id="detailCoachTeamInput" value="${c.teamName || ""}" placeholder="z. B. Team Blau oder Klasse GIBS" />
+        `;
+        body.appendChild(box1);
+        box1.querySelector("#detailCoachTeamInput").addEventListener("input", (e) => {
+          c.teamName = e.target.value;
+          save();
+        });
+
+        const box2 = document.createElement("div");
+        box2.className = "step-box";
+        box2.innerHTML = `
+          <div class="step-label">Start-Fokus (max. 2 wählen)</div>
+          <div class="coach-detail-grid" id="detailCoachFociGrid"></div>
+        `;
+        body.appendChild(box2);
+        const fg = box2.querySelector("#detailCoachFociGrid");
+        sp.coachFoci.forEach((f) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-btn" + (c.foci.includes(f) ? " active" : "");
+          b.style.justifyContent = "flex-start";
+          b.style.textAlign = "left";
+          b.textContent = f;
+          b.addEventListener("click", () => {
+            const idx = c.foci.indexOf(f);
+            if (idx >= 0) c.foci.splice(idx, 1);
+            else {
+              if (c.foci.length >= 2) c.foci.shift();
+              c.foci.push(f);
+            }
+            save();
+            goDetails(sportId);
+          });
+          fg.appendChild(b);
+        });
+      } else if (state.pillar === "reporter") {
+        const r = curReporter();
+        const box = document.createElement("div");
+        box.className = "step-box";
+        box.innerHTML = `
+          <div class="step-label">Spiel- / Matchtitel (optional)</div>
+          <input type="text" class="detail-input" id="detailRepMatchInput" value="${r.matchName || ""}" placeholder="z. B. Halbfinale · Halle 1" />
+        `;
+        body.appendChild(box);
+        box.querySelector("#detailRepMatchInput").addEventListener("input", (e) => {
+          r.matchName = e.target.value;
+          save();
+        });
+      } else if (state.pillar === "scout") {
+        const sc = curScout();
+        const box1 = document.createElement("div");
+        box1.className = "step-box";
+        box1.innerHTML = `
+          <div class="step-label">Name des Lernenden / Trikot</div>
+          <input type="text" class="detail-input" id="detailScoutPlayerInput" value="${sc.player || ""}" placeholder="z. B. Noah oder #7" />
+        `;
+        body.appendChild(box1);
+        box1.querySelector("#detailScoutPlayerInput").addEventListener("input", (e) => {
+          sc.player = e.target.value;
+          save();
+        });
+
+        const box2 = document.createElement("div");
+        box2.className = "step-box";
+        box2.innerHTML = `
+          <div class="step-label">Beobachtungs-Fokus</div>
+          <div class="team-count-grid" style="grid-template-columns:repeat(2,1fr);" id="detailScoutFociGrid"></div>
+        `;
+        body.appendChild(box2);
+        const sg = box2.querySelector("#detailScoutFociGrid");
+        sp.scoutFoci.forEach((f, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-btn" + (sc.focusIdx === idx ? " active" : "");
+          b.textContent = f.label;
+          b.addEventListener("click", () => {
+            sc.focusIdx = idx;
+            save();
+            goDetails(sportId);
+          });
+          sg.appendChild(b);
+        });
+      }
+    }
+
+    function launchPillarFromDetails() {
+      hideAllViews();
+      syncTopHeaders();
+
+      if (state.pillar === "analyse") {
+        if (!activeTeamKeys().includes(state.activeTeam)) state.activeTeam = "A";
         document.getElementById("gameView").classList.remove("hidden");
         setViewTab("record");
         renderAnalysis();
-      } else if (pillar === "coach") {
+      } else if (state.pillar === "coach") {
         document.getElementById("coachView").classList.remove("hidden");
+        document.getElementById("coachTeamTag").textContent = curCoach().teamName.trim() || "Coach";
         setCoachTab("focus");
         renderCoach();
-      } else if (pillar === "reporter") {
+      } else if (state.pillar === "reporter") {
         document.getElementById("reporterView").classList.remove("hidden");
+        document.getElementById("repMatchTag").textContent = curReporter().matchName.trim() || "Reporter";
         setReporterTab("collect");
         renderReporter();
-      } else if (pillar === "scout") {
+      } else if (state.pillar === "scout") {
         document.getElementById("scoutView").classList.remove("hidden");
         setScoutTab("live");
         renderScout();
@@ -1888,7 +2028,7 @@
     function recordShot(zoneId, made) {
       const sp = SPORTS[state.sportId];
       const z = sp.zones.find((x) => x.id === zoneId);
-      const team = state.mode === 1 ? "A" : state.activeTeam;
+      const team = state.teamCount === 1 ? "A" : state.activeTeam;
       curEvents().push({
         id: Date.now() + Math.random(),
         team,
@@ -1904,7 +2044,7 @@
     function recordTurnover(toId) {
       const sp = SPORTS[state.sportId];
       const t = sp.turnovers.find((x) => x.id === toId);
-      const team = state.mode === 1 ? "A" : state.activeTeam;
+      const team = state.teamCount === 1 ? "A" : state.activeTeam;
       curEvents().push({
         id: Date.now() + Math.random(),
         team,
@@ -1927,8 +2067,9 @@
     function renderAnalysis() {
       const sp = SPORTS[state.sportId];
       const ev = curEvents();
-      const isSingle = state.mode === 1;
-      const targetTeam = isSingle ? "A" : state.activeTeam;
+      const keys = activeTeamKeys();
+      const isSingle = state.teamCount === 1;
+      const targetTeam = isSingle ? "A" : (keys.includes(state.activeTeam) ? state.activeTeam : "A");
       const teamEv = ev.filter((e) => e.team === targetTeam);
 
       document.getElementById("topTotalTag").textContent = `${ev.length} Angriffe`;
@@ -1936,28 +2077,31 @@
 
       const teamRow = document.getElementById("teamSwitchRow");
       teamRow.classList.toggle("hidden", isSingle);
+      teamRow.style.gridTemplateColumns = `repeat(${keys.length}, 1fr)`;
+      teamRow.innerHTML = "";
 
       if (!isSingle) {
-        const btnA = document.getElementById("switchTeamA");
-        const btnB = document.getElementById("switchTeamB");
-        btnA.className = "team-switch-btn" + (state.activeTeam === "A" ? " active-a" : "");
-        btnB.className = "team-switch-btn" + (state.activeTeam === "B" ? " active-b" : "");
-        document.getElementById("labelTeamA").textContent = state.activeTeam === "A" ? "Team A (aktiv)" : "Team A";
-        document.getElementById("labelTeamB").textContent = state.activeTeam === "B" ? "Team B (aktiv)" : "Team B";
-
-        ["A", "B"].forEach((k) => {
+        keys.forEach((k) => {
           const te = ev.filter((e) => e.team === k);
           const sh = te.filter((e) => e.type === "shot").length;
           const to = te.filter((e) => e.type === "to").length;
-          document.getElementById(`countTeam${k}`).textContent = `${sh} ${sp.shotMetricLabel} · ${to} TO`;
+          const isAct = state.activeTeam === k;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "team-switch-btn" + (isAct ? ` active-${k}` : "");
+          btn.innerHTML = `<span>Team ${k}${isAct ? " *" : ""}</span><span>${sh} · ${to} TO</span>`;
+          btn.addEventListener("click", () => {
+            state.activeTeam = k;
+            renderAnalysis();
+          });
+          teamRow.appendChild(btn);
         });
       }
 
       const isShot = state.activeActionType === "shot";
-      document.getElementById("switchTypeShot").className =
-        "type-switch-btn" + (isShot ? " active-shot" : "");
-      document.getElementById("switchTypeTo").className =
-        "type-switch-btn" + (!isShot ? " active-to" : "");
+      document.getElementById("switchTypeShot").className = "type-switch-btn" + (isShot ? " active-shot" : "");
+      document.getElementById("switchTypeTo").className = "type-switch-btn" + (!isShot ? " active-to" : "");
 
       const shotTotal = teamEv.filter((e) => e.type === "shot").length;
       const toTotal = teamEv.filter((e) => e.type === "to").length;
@@ -2010,9 +2154,7 @@
         : "Noch kein Eintrag.";
       document.getElementById("btnUndo").disabled = ev.length === 0;
 
-      if (!document.getElementById("statsView").classList.contains("hidden")) {
-        renderStats();
-      }
+      if (!document.getElementById("statsView").classList.contains("hidden")) renderStats();
     }
 
     function metricsFor(teamKey, title) {
@@ -2043,53 +2185,29 @@
         return { label: z.label, made: zh.length, att: zs.length, pct };
       });
 
-      return {
-        title,
-        shotMetricLabel: sp.shotMetricLabel,
-        total,
-        shotsCount: shots.length,
-        hitsCount: hits.length,
-        tosCount: tos.length,
-        shotPct,
-        toPct,
-        hitPct,
-        topTo,
-        zones
-      };
+      return { title, shotMetricLabel: sp.shotMetricLabel, total, shotsCount: shots.length, hitsCount: hits.length, tosCount: tos.length, shotPct, toPct, hitPct, topTo, zones };
     }
 
     function renderStats() {
       const sp = SPORTS[state.sportId];
-      const isSingle = state.mode === 1;
+      const keys = activeTeamKeys();
       const grid = document.getElementById("statsGrid");
       const sum = document.getElementById("summaryBar");
-      grid.classList.toggle("one-col", isSingle);
+      grid.classList.toggle("one-col", keys.length === 1);
       grid.innerHTML = "";
 
-      if (isSingle) {
-        const m = metricsFor("A", "Team");
-        sum.textContent = !m.total
-          ? "Noch keine Daten erfasst."
-          : `${sp.name} (1 Team) · ${m.shotPct}% ${m.shotMetricLabel} (${m.shotsCount}/${m.total}) · ${m.tosCount} TO (${m.toPct}%)`;
-        grid.appendChild(makeStatCard(m));
-        return;
-      }
+      const metrics = keys.map((k) => metricsFor(k, keys.length === 1 ? "Team" : `Team ${k}`));
+      const hasAny = metrics.some((m) => m.total > 0);
+      const headerPrefix = state.matchLabel ? `${state.matchLabel} · ` : "";
+      sum.textContent = !hasAny
+        ? `${headerPrefix}Noch keine Daten erfasst.`
+        : `${headerPrefix}${sp.name} · ` + metrics.map((m) => `${m.title}: ${m.shotPct}% ${m.shotMetricLabel} (${m.tosCount} TO)`).join(" · ");
 
-      const a = metricsFor("A", "Team A");
-      const b = metricsFor("B", "Team B");
-      sum.textContent = (!a.total && !b.total)
-        ? "Noch keine Daten erfasst."
-        : `${sp.name} · Team A: ${a.shotPct}% ${a.shotMetricLabel} (${a.tosCount} TO) · Team B: ${b.shotPct}% ${b.shotMetricLabel} (${b.tosCount} TO)`;
-
-      grid.appendChild(makeStatCard(a));
-      grid.appendChild(makeStatCard(b));
+      metrics.forEach((m) => grid.appendChild(makeStatCard(m)));
     }
 
     function makeStatCard(m) {
-      const zRows = m.zones
-        .map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`)
-        .join("");
-
+      const zRows = m.zones.map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`).join("");
       const div = document.createElement("div");
       div.className = "stat-panel";
       div.innerHTML = `
@@ -2109,16 +2227,14 @@
 
     function copyReport() {
       const sp = SPORTS[state.sportId];
+      const keys = activeTeamKeys();
       const fmt = (m) => [
         `${m.title} (${m.total} Angriffe): ${m.shotMetricLabel} ${m.shotsCount} (${m.shotPct}%), TO ${m.tosCount} (${m.toPct}%), Quote ${m.hitsCount}/${m.shotsCount} (${m.hitPct}%), Top-TO: ${m.topTo}`,
         ...m.zones.map((z) => `  - ${z.label}: ${z.made}/${z.att} (${z.pct}%)`)
       ].join("\n");
 
-      const body = state.mode === 1
-        ? fmt(metricsFor("A", "Team"))
-        : `${fmt(metricsFor("A", "Team A"))}\n\n${fmt(metricsFor("B", "Team B"))}`;
-
-      const text = `COURTSIDE-VIEW — ${sp.name.toUpperCase()} (${state.mode === 1 ? "1 Team" : "2 Teams"})\n\n${body}`;
+      const body = keys.map((k) => fmt(metricsFor(k, keys.length === 1 ? "Team" : `Team ${k}`))).join("\n\n");
+      const text = `COURTSIDE-VIEW — ${sp.name.toUpperCase()}${state.matchLabel ? " · " + state.matchLabel : ""}\n\n${body}`;
       navigator.clipboard?.writeText(text).catch(() => {});
     }
 
@@ -2135,9 +2251,8 @@
     function toggleCoachFocus(text) {
       const c = curCoach();
       const idx = c.foci.indexOf(text);
-      if (idx >= 0) {
-        c.foci.splice(idx, 1);
-      } else {
+      if (idx >= 0) c.foci.splice(idx, 1);
+      else {
         if (c.foci.length >= 2) c.foci.shift();
         c.foci.push(text);
       }
@@ -2165,20 +2280,16 @@
       });
 
       const listEl = document.getElementById("coachActiveFociList");
-      if (!c.foci.length) {
-        listEl.innerHTML = `<span style="color:var(--muted);">Noch kein Team-Fokus gewählt (unter «1. Team-Fokus» antippen).</span>`;
-      } else {
-        listEl.innerHTML = c.foci.map((f, i) => `<div class="active-focus-item">${i + 1}. ${f}</div>`).join("");
-      }
+      listEl.innerHTML = !c.foci.length
+        ? `<span style="color:var(--muted);">Noch kein Team-Fokus gewählt.</span>`
+        : c.foci.map((f, i) => `<div class="active-focus-item">${i + 1}. ${f}</div>`).join("");
 
       document.getElementById("ampelGreen").className = "ampel-btn" + (c.ampel === "green" ? " active-g" : "");
       document.getElementById("ampelYellow").className = "ampel-btn" + (c.ampel === "yellow" ? " active-y" : "");
       document.getElementById("ampelRed").className = "ampel-btn" + (c.ampel === "red" ? " active-r" : "");
 
       const noteInput = document.getElementById("coachNoteInput");
-      if (document.activeElement !== noteInput) {
-        noteInput.value = c.note || "";
-      }
+      if (document.activeElement !== noteInput) noteInput.value = c.note || "";
     }
 
     /* ================= REPORTER ================= */
@@ -2197,59 +2308,60 @@
       const aw = sp.reporterAwards.find((a) => a.id === awardId);
       const existing = rep.entries[awardId];
 
-      modalContext = {
-        awardId,
-        team: existing ? existing.team : "Neutral"
-      };
+      modalContext = { awardId, team: existing ? existing.team : "Neutral" };
 
       document.getElementById("repModalTitle").textContent = aw.title;
       const oldBox = document.getElementById("repModalOld");
       if (existing) {
         oldBox.classList.remove("hidden");
-        oldBox.textContent = `Aktueller Eintrag (${teamLabel(existing.team)}): «${existing.note}» — Speichern überschreibt diesen Eintrag.`;
+        oldBox.textContent = `Aktueller Eintrag (${teamLabel(existing.team)}): «${existing.note}» — Speichern überschreibt.`;
       } else {
         oldBox.classList.add("hidden");
       }
 
+      const teamsWrap = document.getElementById("repModalTeams");
+      teamsWrap.innerHTML = "";
+      const options = [
+        { k: "Neutral", label: "Allgemein" },
+        ...activeTeamKeys().map((k) => ({ k, label: `Team ${k}` }))
+      ];
+      options.forEach((opt) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pick-btn" + (modalContext.team === opt.k ? " active" : "");
+        b.textContent = opt.label;
+        b.addEventListener("click", () => {
+          modalContext.team = opt.k;
+          openReporterModalTeamsRefresh();
+        });
+        teamsWrap.appendChild(b);
+      });
+
       document.getElementById("btnRepDeleteEntry").classList.toggle("hidden", !existing);
       document.getElementById("repModalInput").value = "";
       document.getElementById("repModalInput").placeholder = aw.hint;
-
-      updateModalTeamButtons();
       document.getElementById("repModal").classList.remove("hidden");
       setTimeout(() => document.getElementById("repModalInput").focus(), 30);
     }
 
-    function updateModalTeamButtons() {
-      const isSingle = state.mode === 1;
-      document.querySelectorAll("#repModalTeams button").forEach((btn) => {
-        const t = btn.getAttribute("data-team");
-        if (isSingle && t === "B") {
-          btn.classList.add("hidden");
-        } else {
-          btn.classList.remove("hidden");
-        }
-        btn.classList.toggle("active", t === modalContext.team);
+    function openReporterModalTeamsRefresh() {
+      const options = ["Allgemein", ...activeTeamKeys().map((k) => `Team ${k}`)];
+      const keys = ["Neutral", ...activeTeamKeys()];
+      document.querySelectorAll("#repModalTeams button").forEach((b, i) => {
+        b.classList.toggle("active", keys[i] === modalContext.team);
+        b.textContent = options[i];
       });
     }
 
     function teamLabel(t) {
-      if (t === "A") return "Team A";
-      if (t === "B") return "Team B";
-      return "Allgemein";
+      if (t === "Neutral") return "Allgemein";
+      return `Team ${t}`;
     }
 
     function saveReporterEntry() {
       const val = document.getElementById("repModalInput").value.trim();
       const rep = curReporter();
-      if (!val) {
-        document.getElementById("repModal").classList.add("hidden");
-        return;
-      }
-      rep.entries[modalContext.awardId] = {
-        team: modalContext.team,
-        note: val
-      };
+      if (val) rep.entries[modalContext.awardId] = { team: modalContext.team, note: val };
       save();
       document.getElementById("repModal").classList.add("hidden");
       renderReporter();
@@ -2276,12 +2388,10 @@
         const card = document.createElement("button");
         card.type = "button";
         card.className = "award-card" + (entry ? " filled" : "") + (isMvp ? " mvp" : "");
-
-        const pillClass = entry ? (entry.team === "A" ? "t-a" : entry.team === "B" ? "t-b" : "") : "";
         card.innerHTML = `
           <div class="award-top">
             <span class="award-cat">${isMvp ? "★ " : ""}${aw.title}</span>
-            ${entry ? `<span class="award-team-pill ${pillClass}">${teamLabel(entry.team)}</span>` : ""}
+            ${entry ? `<span class="award-team-pill">${teamLabel(entry.team)}</span>` : ""}
           </div>
           <div class="award-body ${entry ? "" : "empty"}">${entry ? entry.note : aw.hint}</div>
           <div class="award-foot">
@@ -2295,20 +2405,15 @@
 
       const mvpEntry = rep.mvpId ? rep.entries[rep.mvpId] : null;
       const mvpAw = rep.mvpId ? sp.reporterAwards.find((a) => a.id === rep.mvpId) : null;
-      const spotEl = document.getElementById("mvpSpotlightText");
-
-      if (mvpEntry && mvpAw) {
-        spotEl.textContent = `${mvpAw.title} (${teamLabel(mvpEntry.team)}): «${mvpEntry.note}»`;
-      } else {
-        spotEl.textContent = "Wähle unten unter deinen gesammelten Highlights die «Aktion des Spiels» aus.";
-      }
+      document.getElementById("mvpSpotlightText").textContent = (mvpEntry && mvpAw)
+        ? `${mvpAw.title} (${teamLabel(mvpEntry.team)}): «${mvpEntry.note}»`
+        : "Wähle unten unter deinen gesammelten Highlights die «Aktion des Spiels» aus.";
 
       const list = document.getElementById("repPlenumList");
       list.innerHTML = "";
       const filledAwards = sp.reporterAwards.filter((aw) => rep.entries[aw.id]);
-
       if (!filledAwards.length) {
-        list.innerHTML = `<div class="summary-bar" style="grid-column:1/-1;">Noch keine Highlights gesammelt. Gehe zu «1. Top-6 sammeln».</div>`;
+        list.innerHTML = `<div class="summary-bar" style="grid-column:1/-1;">Noch keine Highlights gesammelt.</div>`;
         return;
       }
 
@@ -2338,7 +2443,7 @@
       });
     }
 
-    /* ================= SCOUT (4. STANDBEIN) ================= */
+    /* ================= SCOUT ================= */
     function setScoutTab(tab) {
       const isLive = tab === "live";
       document.getElementById("tabScoutLive").classList.toggle("btn-active", isLive);
@@ -2349,8 +2454,7 @@
     }
 
     function recordScoutTap(kind) {
-      const sc = curScout();
-      sc.log.push(kind);
+      curScout().log.push(kind);
       save();
       renderScout();
     }
@@ -2374,9 +2478,7 @@
       const sc = curScout();
 
       const pInput = document.getElementById("scoutPlayerInput");
-      if (document.activeElement !== pInput) {
-        pInput.value = sc.player || "";
-      }
+      if (document.activeElement !== pInput) pInput.value = sc.player || "";
 
       const strip = document.getElementById("scoutFocusStrip");
       strip.innerHTML = "";
@@ -2397,9 +2499,7 @@
       const negCount = sc.log.filter((x) => x === "neg").length;
       document.getElementById("scoutPosCount").textContent = String(posCount);
       document.getElementById("scoutNegCount").textContent = String(negCount);
-      document.getElementById("scoutStarSub").textContent = sc.highlight
-        ? `Notiert: «${sc.highlight}»`
-        : "Antippen für 1-Satz-Notiz";
+      document.getElementById("scoutStarSub").textContent = sc.highlight ? `Notiert: «${sc.highlight}»` : "Antippen für 1-Satz-Notiz";
 
       const last = sc.log[sc.log.length - 1];
       document.getElementById("scoutLastInfo").innerHTML = last
@@ -2408,63 +2508,30 @@
       document.getElementById("btnScoutUndo").disabled = sc.log.length === 0;
 
       const activeFocus = sp.scoutFoci[sc.focusIdx] || sp.scoutFoci[0];
-      const pName = sc.player.trim() || "Beobachtete Person";
-      document.getElementById("scoutFbPlayer").textContent = pName;
+      document.getElementById("scoutFbPlayer").textContent = sc.player.trim() || "Beobachtete Person";
       document.getElementById("scoutFbFocus").textContent = `Fokus: ${activeFocus.label}`;
       document.getElementById("scoutFbRatio").textContent = `${posCount}× stark · ${negCount}× verpasst`;
       document.getElementById("scoutFbHighlight").textContent = sc.highlight
         ? `«${sc.highlight}»`
-        : (posCount > 0
-            ? `${posCount}-mal den Fokus «${activeFocus.label}» stark auf dem Feld umgesetzt.`
-            : "Noch keine Einzelaktion notiert.");
+        : (posCount > 0 ? `${posCount}-mal den Fokus «${activeFocus.label}» stark umgesetzt.` : "Noch keine Einzelaktion notiert.");
       document.getElementById("scoutFbTip").textContent = activeFocus.tip;
     }
 
     /* ================= EVENTS ================= */
     document.querySelectorAll("#landingView .pillar-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openSetupForPillar(btn.getAttribute("data-pillar"));
-      });
+      btn.addEventListener("click", () => goSportSelect(btn.getAttribute("data-pillar")));
     });
 
-    document.querySelectorAll(".btnLanding").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        hideAllViews();
-        document.getElementById("landingView").classList.remove("hidden");
-      });
-    });
+    document.querySelectorAll(".btnBackToLanding").forEach((btn) => btn.addEventListener("click", goLanding));
+    document.querySelectorAll(".btnBackToSport").forEach((btn) => btn.addEventListener("click", () => goSportSelect(state.pillar)));
+    document.querySelectorAll(".btnBackToDetails").forEach((btn) => btn.addEventListener("click", () => goDetails(state.sportId)));
+    document.getElementById("btnStartFromDetails").addEventListener("click", launchPillarFromDetails);
 
-    document.getElementById("btnMode1").addEventListener("click", () => {
-      state.selectedMode = 1;
-      save();
-      renderSetup();
-    });
-
-    document.getElementById("btnMode2").addEventListener("click", () => {
-      state.selectedMode = 2;
-      save();
-      renderSetup();
-    });
-
-    document.getElementById("btnLaunchChosen").addEventListener("click", launchSelectedPillar);
-
-    // Analyse Listeners
+    // Analyse
     document.getElementById("tabRecord").addEventListener("click", () => setViewTab("record"));
     document.getElementById("tabStats").addEventListener("click", () => setViewTab("stats"));
-
-    document.getElementById("switchTeamA").addEventListener("click", () => {
-      state.activeTeam = "A";
-      renderAnalysis();
-    });
-
-    document.getElementById("switchTeamB").addEventListener("click", () => {
-      state.activeTeam = "B";
-      renderAnalysis();
-    });
-
     document.getElementById("switchTypeShot").addEventListener("click", () => setActionType("shot"));
     document.getElementById("switchTypeTo").addEventListener("click", () => setActionType("to"));
-
     document.getElementById("btnUndo").addEventListener("click", undo);
     document.getElementById("btnCopy").addEventListener("click", copyReport);
     document.getElementById("btnReset").addEventListener("click", () => {
@@ -2474,102 +2541,57 @@
       renderStats();
     });
 
-    // Coach Listeners
+    // Coach
     document.getElementById("tabCoachFocus").addEventListener("click", () => setCoachTab("focus"));
     document.getElementById("tabCoachPlenum").addEventListener("click", () => setCoachTab("plenum"));
-
-    document.getElementById("ampelGreen").addEventListener("click", () => {
-      curCoach().ampel = "green";
-      save();
-      renderCoach();
-    });
-    document.getElementById("ampelYellow").addEventListener("click", () => {
-      curCoach().ampel = "yellow";
-      save();
-      renderCoach();
-    });
-    document.getElementById("ampelRed").addEventListener("click", () => {
-      curCoach().ampel = "red";
-      save();
-      renderCoach();
-    });
-
-    document.getElementById("coachNoteInput").addEventListener("input", (e) => {
-      curCoach().note = e.target.value;
-      save();
-    });
-
+    document.getElementById("ampelGreen").addEventListener("click", () => { curCoach().ampel = "green"; save(); renderCoach(); });
+    document.getElementById("ampelYellow").addEventListener("click", () => { curCoach().ampel = "yellow"; save(); renderCoach(); });
+    document.getElementById("ampelRed").addEventListener("click", () => { curCoach().ampel = "red"; save(); renderCoach(); });
+    document.getElementById("coachNoteInput").addEventListener("input", (e) => { curCoach().note = e.target.value; save(); });
     document.getElementById("btnCoachReset").addEventListener("click", () => {
-      state.coach[state.sportId] = { foci: [], ampel: "", note: "" };
+      state.coach[state.sportId] = { teamName: "", foci: [], ampel: "", note: "" };
       save();
       renderCoach();
     });
 
-    // Reporter Listeners
+    // Reporter
     document.getElementById("tabRepCollect").addEventListener("click", () => setReporterTab("collect"));
     document.getElementById("tabRepPlenum").addEventListener("click", () => setReporterTab("plenum"));
-
-    document.querySelectorAll("#repModalTeams button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        modalContext.team = btn.getAttribute("data-team");
-        updateModalTeamButtons();
-      });
-    });
-
-    document.getElementById("btnRepCancel").addEventListener("click", () => {
-      document.getElementById("repModal").classList.add("hidden");
-    });
-
+    document.getElementById("btnRepCancel").addEventListener("click", () => document.getElementById("repModal").classList.add("hidden"));
     document.getElementById("btnRepSave").addEventListener("click", saveReporterEntry);
     document.getElementById("btnRepDeleteEntry").addEventListener("click", deleteReporterEntry);
-
-    document.getElementById("repModalInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") saveReporterEntry();
-    });
-
+    document.getElementById("repModalInput").addEventListener("keydown", (e) => { if (e.key === "Enter") saveReporterEntry(); });
     document.getElementById("btnRepReset").addEventListener("click", () => {
-      state.reporter[state.sportId] = { entries: {}, mvpId: null };
+      state.reporter[state.sportId] = { matchName: curReporter().matchName || "", entries: {}, mvpId: null };
       save();
       renderReporter();
     });
 
-    // Scout Listeners
+    // Scout
     document.getElementById("tabScoutLive").addEventListener("click", () => setScoutTab("live"));
     document.getElementById("tabScoutFeedback").addEventListener("click", () => setScoutTab("feedback"));
-
-    document.getElementById("scoutPlayerInput").addEventListener("input", (e) => {
-      curScout().player = e.target.value;
-      save();
-    });
-
+    document.getElementById("scoutPlayerInput").addEventListener("input", (e) => { curScout().player = e.target.value; save(); });
     document.getElementById("btnScoutPos").addEventListener("click", () => recordScoutTap("pos"));
     document.getElementById("btnScoutNeg").addEventListener("click", () => recordScoutTap("neg"));
     document.getElementById("btnScoutUndo").addEventListener("click", undoScoutTap);
     document.getElementById("btnScoutReset").addEventListener("click", resetScout);
     document.getElementById("btnScoutReset2").addEventListener("click", resetScout);
-
     document.getElementById("btnScoutStar").addEventListener("click", () => {
       document.getElementById("scoutStarInput").value = curScout().highlight || "";
       document.getElementById("scoutModal").classList.remove("hidden");
       setTimeout(() => document.getElementById("scoutStarInput").focus(), 30);
     });
-
-    document.getElementById("btnScoutStarCancel").addEventListener("click", () => {
-      document.getElementById("scoutModal").classList.add("hidden");
-    });
-
+    document.getElementById("btnScoutStarCancel").addEventListener("click", () => document.getElementById("scoutModal").classList.add("hidden"));
     document.getElementById("btnScoutStarSave").addEventListener("click", () => {
       curScout().highlight = document.getElementById("scoutStarInput").value.trim();
       save();
       document.getElementById("scoutModal").classList.add("hidden");
       renderScout();
     });
-
-    document.getElementById("scoutStarInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") document.getElementById("btnScoutStarSave").click();
-    });
+    document.getElementById("scoutStarInput").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("btnScoutStarSave").click(); });
 
     load();
+    goLanding();
   </script>
 </body>
 </html>
