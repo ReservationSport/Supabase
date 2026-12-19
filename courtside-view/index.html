@@ -130,6 +130,19 @@
       cursor: not-allowed;
     }
 
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px 4px 7px;
+    }
+
+    .btn-back svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
     .btn-active {
       background: var(--accent);
       border-color: var(--accent);
@@ -1181,7 +1194,6 @@
       <span class="bar-hint">Modus wählen</span>
     </div>
 
-
     <div class="landing-screen">
       <div class="pillars-grid-4">
         <button type="button" class="pillar-btn p-analyse" data-pillar="analyse">
@@ -1211,10 +1223,15 @@
   <div id="sportView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnBackToLanding">← Modus</button>
+        <button type="button" class="btn btn-back btnBackToLanding">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Zurück</span>
+        </button>
         <span class="brand" id="sportScreenTitle">Analyst</span>
-        <span class="bar-hint">Sportart wählen</span>
       </div>
+      <span class="bar-hint">Sportart wählen</span>
     </div>
 
     <div class="sport-screen">
@@ -1226,11 +1243,17 @@
   <div id="detailsView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnBackToSport">← Sportart</button>
+        <button type="button" class="btn btn-back btnBackToSport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Zurück</span>
+        </button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag" id="detailsModeTag">Analyst</span>
       </div>
+      <span class="bar-hint">Details festlegen</span>
     </div>
 
     <div class="details-screen">
@@ -1243,7 +1266,12 @@
   <div id="gameView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnBackToDetails">← Details</button>
+        <button type="button" class="btn btn-back btnBackToDetails">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Zurück</span>
+        </button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag topModeTag">2 Teams</span>
@@ -1294,14 +1322,19 @@
   <div id="coachView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnBackToDetails">← Details</button>
+        <button type="button" class="btn btn-back btnBackToDetails">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Zurück</span>
+        </button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag" id="coachTeamTag">Coach</span>
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabCoachFocus">1. Team-Fokus</button>
-        <button type="button" class="btn" id="tabCoachPlenum">2. Pause & Plenum</button>
+        <button type="button" class="btn" id="tabCoachPlenum">2. Pause &amp; Plenum</button>
       </div>
     </div>
 
@@ -1346,14 +1379,19 @@
   <div id="reporterView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnBackToDetails">← Details</button>
+        <button type="button" class="btn btn-back btnBackToDetails">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Zurück</span>
+        </button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag" id="repMatchTag">Reporter</span>
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabRepCollect">1. Top-6 sammeln</button>
-        <button type="button" class="btn" id="tabRepPlenum">2. Plenum & Aktion des Spiels</button>
+        <button type="button" class="btn" id="tabRepPlenum">2. Plenum &amp; Aktion des Spiels</button>
       </div>
     </div>
 
@@ -1380,7 +1418,12 @@
   <div id="scoutView" class="hidden">
     <div class="bar">
       <div class="bar-group">
-        <button type="button" class="btn btnBackToDetails">← Details</button>
+        <button type="button" class="btn btn-back btnBackToDetails">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Zurück</span>
+        </button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
         <span class="tag">Scout</span>
