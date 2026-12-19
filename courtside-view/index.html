@@ -361,12 +361,28 @@
       cursor: not-allowed;
     }
 
-    .color-swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .color-pick-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      min-height: 44px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .color-pick-btn.active {
+      box-shadow: 0 0 0 1px currentColor inset;
+    }
+
+    .color-pick-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
     }
 
     .color-palette-grid {
@@ -525,14 +541,14 @@
       min-width: 0;
     }
 
-    .team-switch-left > span:last-child {
+    .team-switch-left > span {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     .team-switch-btn.is-active {
-      color: #fff;
+      box-shadow: 0 0 0 1px currentColor inset;
     }
 
     .type-switch-btn {
@@ -1018,7 +1034,7 @@
 
     .award-team-pill {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 1px 6px;
       border-radius: 4px;
       background: var(--surface-2);
@@ -1691,8 +1707,8 @@
       { id: "yellow", label: "Gelb", hex: "#eab308", bg: "rgba(234, 179, 8, 0.22)", text: "#fde047" },
       { id: "green", label: "Grün", hex: "#10b981", bg: "rgba(16, 185, 129, 0.22)", text: "#6ee7b7" },
       { id: "orange", label: "Orange", hex: "#f97316", bg: "rgba(249, 115, 22, 0.22)", text: "#fdba74" },
-      { id: "black", label: "Schwarz", hex: "#1f2937", bg: "rgba(31, 41, 55, 0.65)", text: "#e5e7eb" },
-      { id: "white", label: "Weiss", hex: "#f8fafc", bg: "rgba(248, 250, 252, 0.18)", text: "#f8fafc" }
+      { id: "black", label: "Schwarz", hex: "#1f2937", bg: "rgba(31, 41, 55, 0.65)", text: "#cbd5e1" },
+      { id: "white", label: "Weiss", hex: "#f8fafc", bg: "rgba(248, 250, 252, 0.16)", text: "#f8fafc" }
     ];
 
     const ICONS = {
@@ -1952,7 +1968,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v8";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v9";
 
     const state = {
       pillar: "analyse",
@@ -2003,9 +2019,16 @@
       return TEAM_COLORS.find((c) => c.id === colorId) || TEAM_COLORS[1];
     }
 
-    function colorDotHtml(colorId) {
+    function applyColorButtonStyle(el, colorId, isActive) {
       const c = getColorMeta(colorId);
-      return `<span class="color-swatch" style="background:${c.hex};" aria-hidden="true"></span>`;
+      el.style.color = c.text;
+      if (isActive) {
+        el.style.borderColor = c.hex;
+        el.style.background = c.bg;
+      } else {
+        el.style.borderColor = "var(--border)";
+        el.style.background = "var(--bg)";
+      }
     }
 
     function sanitizeColorList(list, fallback) {
@@ -2208,9 +2231,10 @@
           const atLimit = !isSelected && selected.length >= MAX_TEAM_COLORS;
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "pick-btn" + (isSelected ? " active" : "");
+          b.className = "color-pick-btn" + (isSelected ? " active" : "");
           b.disabled = atLimit;
-          b.innerHTML = `${colorDotHtml(col.id)}<span>${col.label}</span>`;
+          b.textContent = col.label;
+          applyColorButtonStyle(b, col.id, isSelected);
           b.addEventListener("click", () => {
             toggleMultiColor(state.analystTeams, col.id);
             if (!state.analystTeams.includes(state.activeTeam)) {
@@ -2233,10 +2257,12 @@
 
         const palette = box1.querySelector("#detailCoachColorsGrid");
         TEAM_COLORS.forEach((col) => {
+          const isSelected = c.color === col.id;
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "pick-btn" + (c.color === col.id ? " active" : "");
-          b.innerHTML = `${colorDotHtml(col.id)}<span>${col.label}</span>`;
+          b.className = "color-pick-btn" + (isSelected ? " active" : "");
+          b.textContent = col.label;
+          applyColorButtonStyle(b, col.id, isSelected);
           b.addEventListener("click", () => {
             c.color = col.id;
             save();
@@ -2324,9 +2350,10 @@
           const atLimit = !isSelected && selected.length >= MAX_TEAM_COLORS;
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "pick-btn" + (isSelected ? " active" : "");
+          b.className = "color-pick-btn" + (isSelected ? " active" : "");
           b.disabled = atLimit;
-          b.innerHTML = `${colorDotHtml(col.id)}<span>${col.label}</span>`;
+          b.textContent = col.label;
+          applyColorButtonStyle(b, col.id, isSelected);
           b.addEventListener("click", () => {
             toggleMultiColor(rep.teams, col.id);
             save();
@@ -2410,8 +2437,12 @@
         renderAnalysis();
       } else if (state.pillar === "coach") {
         const c = curCoach();
+        const cMeta = getColorMeta(c.color);
+        const tag = document.getElementById("coachTeamTag");
+        tag.textContent = cMeta.label;
+        tag.style.color = cMeta.text;
+        tag.style.borderColor = cMeta.hex;
         document.getElementById("coachView").classList.remove("hidden");
-        document.getElementById("coachTeamTag").innerHTML = `${colorDotHtml(c.color)}<span>${getTeamLabel(c.color)}</span>`;
         setCoachTab("record");
         renderCoach();
       } else if (state.pillar === "reporter") {
@@ -2510,13 +2541,13 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "team-switch-btn" + (isAct ? " is-active" : "");
+          btn.style.color = cMeta.text;
           if (isAct) {
             btn.style.background = cMeta.bg;
             btn.style.borderColor = cMeta.hex;
-            btn.style.color = cMeta.text;
           }
           btn.innerHTML = `
-            <span class="team-switch-left">${colorDotHtml(cMeta.id)}<span>${cMeta.label}${isAct ? " *" : ""}</span></span>
+            <span class="team-switch-left"><span>${cMeta.label}${isAct ? " *" : ""}</span></span>
             <span>${sh} · ${to} TO</span>
           `;
           btn.addEventListener("click", () => {
@@ -2636,11 +2667,12 @@
     }
 
     function makeStatCard(m) {
+      const cMeta = getColorMeta(m.colorId);
       const zRows = m.zones.map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`).join("");
       const div = document.createElement("div");
       div.className = "stat-panel";
       div.innerHTML = `
-        <div class="stat-head"><span style="display:inline-flex;align-items:center;gap:6px;">${colorDotHtml(m.colorId)}${m.title}</span><span>${m.total} Angriffe</span></div>
+        <div class="stat-head"><span style="color:${cMeta.text};">${m.title}</span><span>${m.total} Angriffe</span></div>
         <div class="ratio-track">
           <div class="ratio-s" style="width:${m.shotPct}%"></div>
           <div class="ratio-t" style="width:${m.toPct}%"></div>
@@ -2783,10 +2815,12 @@
       const teamsWrap = document.getElementById("repModalTeams");
       teamsWrap.innerHTML = "";
       options.forEach((opt) => {
+        const isSel = modalContext.team === opt.k;
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "pick-btn" + (modalContext.team === opt.k ? " active" : "");
-        b.innerHTML = `${opt.colorId ? colorDotHtml(opt.colorId) : ""}<span>${opt.label}</span>`;
+        b.className = (opt.colorId ? "color-pick-btn" : "pick-btn") + (isSel ? " active" : "");
+        b.textContent = opt.label;
+        if (opt.colorId) applyColorButtonStyle(b, opt.colorId, isSel);
         b.addEventListener("click", () => {
           modalContext.team = opt.k;
           openReporterModalTeamsRefresh();
@@ -2804,7 +2838,11 @@
     function openReporterModalTeamsRefresh() {
       const options = getReporterTeamOptions();
       document.querySelectorAll("#repModalTeams button").forEach((b, i) => {
-        b.classList.toggle("active", options[i] && options[i].k === modalContext.team);
+        const opt = options[i];
+        if (!opt) return;
+        const isSel = opt.k === modalContext.team;
+        b.classList.toggle("active", isSel);
+        if (opt.colorId) applyColorButtonStyle(b, opt.colorId, isSel);
       });
     }
 
@@ -2815,8 +2853,11 @@
     }
 
     function teamPillHtml(t) {
-      const dot = isValidColorId(t) ? colorDotHtml(t) : "";
-      return `<span class="award-team-pill">${dot}<span>${teamLabel(t)}</span></span>`;
+      if (isValidColorId(t)) {
+        const c = getColorMeta(t);
+        return `<span class="award-team-pill" style="color:${c.text};border-color:${c.hex};">${c.label}</span>`;
+      }
+      return `<span class="award-team-pill">${teamLabel(t)}</span>`;
     }
 
     function saveReporterEntry() {
