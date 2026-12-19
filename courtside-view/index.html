@@ -413,7 +413,7 @@
     }
 
     .top-sport-icon {
-      width: 22px;
+      width: 24px;
       height: 18px;
       border-radius: 3px;
       object-fit: contain;
@@ -1287,9 +1287,8 @@
           </svg>
           <span>Zurück</span>
         </button>
+        <span class="brand" id="detailsRoleTitle">Analyst</span>
         <span class="topSportIconSlot"></span>
-        <span class="brand topSportName">Basketball</span>
-        <span class="tag" id="detailsModeTag">Analyst</span>
       </div>
       <span class="bar-hint">Details festlegen</span>
     </div>
@@ -1942,7 +1941,7 @@
       syncTopHeaders();
       hideAllViews();
       document.getElementById("detailsView").classList.remove("hidden");
-      document.getElementById("detailsModeTag").textContent = PILLAR_NAMES[state.pillar];
+      document.getElementById("detailsRoleTitle").textContent = PILLAR_NAMES[state.pillar];
 
       const body = document.getElementById("detailsBody");
       const sp = SPORTS[state.sportId];
