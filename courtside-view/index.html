@@ -25,10 +25,6 @@
       --scout: #a855f7;
       --scout-bg: rgba(168, 85, 247, 0.16);
       --scout-border: rgba(168, 85, 247, 0.5);
-      --team-a: #3b82f6;
-      --team-b: #a855f7;
-      --team-c: #10b981;
-      --team-d: #f59e0b;
     }
 
     * {
@@ -291,26 +287,6 @@
       transform: scale(0.985);
     }
 
-    .sport-card-btn.mode-analyse:active {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.24);
-    }
-
-    .sport-card-btn.mode-coach:active {
-      border-color: var(--hit);
-      background: rgba(16, 185, 129, 0.24);
-    }
-
-    .sport-card-btn.mode-reporter:active {
-      border-color: var(--to);
-      background: rgba(245, 158, 11, 0.24);
-    }
-
-    .sport-card-btn.mode-scout:active {
-      border-color: var(--scout);
-      background: rgba(168, 85, 247, 0.24);
-    }
-
     .sport-card-icon {
       width: 48px;
       height: 36px;
@@ -355,16 +331,6 @@
       gap: 6px;
     }
 
-    .team-names-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-
-    .team-names-grid.single-col {
-      grid-template-columns: 1fr;
-    }
-
     .pick-btn {
       background: var(--bg);
       color: var(--text);
@@ -378,13 +344,53 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .pick-btn.active {
       background: rgba(59, 130, 246, 0.24);
       border-color: var(--accent);
       color: #fff;
+    }
+
+    .color-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .color-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+      gap: 6px;
+    }
+
+    .slot-tabs-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .slot-tab-btn {
+      min-height: 44px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 8px;
+    }
+
+    .slot-tab-btn.active {
+      border-color: #fff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
     }
 
     .detail-input {
@@ -486,37 +492,24 @@
       justify-content: space-between;
       padding: 0 8px;
       font-variant-numeric: tabular-nums;
-      gap: 4px;
+      gap: 5px;
       min-width: 0;
     }
 
-    .team-switch-btn > span {
+    .team-switch-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .team-switch-left > span:last-child {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .team-switch-btn.active-A {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: var(--team-a);
-      color: #fff;
-    }
-
-    .team-switch-btn.active-B {
-      background: rgba(168, 85, 247, 0.22);
-      border-color: var(--team-b);
-      color: #fff;
-    }
-
-    .team-switch-btn.active-C {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: var(--team-c);
-      color: #fff;
-    }
-
-    .team-switch-btn.active-D {
-      background: rgba(245, 158, 11, 0.22);
-      border-color: var(--team-d);
+    .team-switch-btn.is-active {
       color: #fff;
     }
 
@@ -950,10 +943,13 @@
     .award-team-pill {
       font-size: 10px;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 4px;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .award-body {
@@ -1226,7 +1222,7 @@
 
     .modal-teams {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
       gap: 5px;
     }
 
@@ -1601,6 +1597,18 @@
   <script>
     const TEAM_KEYS = ["A", "B", "C", "D"];
 
+    const TEAM_COLORS = [
+      { id: "red", label: "Rot", hex: "#ef4444", bg: "rgba(239, 68, 68, 0.22)", text: "#fca5a5" },
+      { id: "blue", label: "Blau", hex: "#3b82f6", bg: "rgba(59, 130, 246, 0.22)", text: "#93c5fd" },
+      { id: "yellow", label: "Gelb", hex: "#eab308", bg: "rgba(234, 179, 8, 0.22)", text: "#fde047" },
+      { id: "green", label: "Grün", hex: "#10b981", bg: "rgba(16, 185, 129, 0.22)", text: "#6ee7b7" },
+      { id: "orange", label: "Orange", hex: "#f97316", bg: "rgba(249, 115, 22, 0.22)", text: "#fdba74" },
+      { id: "black", label: "Schwarz", hex: "#1f2937", bg: "rgba(31, 41, 55, 0.65)", text: "#e5e7eb" },
+      { id: "white", label: "Weiss", hex: "#f8fafc", bg: "rgba(248, 250, 252, 0.18)", text: "#f8fafc" }
+    ];
+
+    const DEFAULT_SLOT_COLORS = { A: "blue", B: "red", C: "green", D: "yellow" };
+
     const ICONS = {
       basketball: `<img src="basket.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`,
       frisbee: `<img src="frisbee.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`,
@@ -1844,13 +1852,14 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v4";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v5";
 
     const state = {
       pillar: "analyse",
       sportId: "basketball",
       teamCount: 2,
-      teamNames: { A: "", B: "", C: "", D: "" },
+      activeSlot: "A",
+      teamColors: { ...DEFAULT_SLOT_COLORS },
       activeTeam: "A",
       activeActionType: "shot",
       events: { basketball: [], frisbee: [], tchoukball: [], unihockey: [], volleyball: [] },
@@ -1862,11 +1871,11 @@
         volleyball: { teamName: "", foci: [], ampel: "", note: "" }
       },
       reporter: {
-        basketball: { matchName: "", entries: {}, mvpId: null },
-        frisbee: { matchName: "", entries: {}, mvpId: null },
-        tchoukball: { matchName: "", entries: {}, mvpId: null },
-        unihockey: { matchName: "", entries: {}, mvpId: null },
-        volleyball: { matchName: "", entries: {}, mvpId: null }
+        basketball: { teams: ["blue", "red"], entries: {}, mvpId: null },
+        frisbee: { teams: ["blue", "red"], entries: {}, mvpId: null },
+        tchoukball: { teams: ["blue", "red"], entries: {}, mvpId: null },
+        unihockey: { teams: ["blue", "red"], entries: {}, mvpId: null },
+        volleyball: { teams: ["blue", "red"], entries: {}, mvpId: null }
       },
       scout: {
         basketball: { player: "", focusIdx: 0, log: [], highlight: "" },
@@ -1887,6 +1896,15 @@
         .replace(/>/g, "&gt;");
     }
 
+    function getColorMeta(colorId) {
+      return TEAM_COLORS.find((c) => c.id === colorId) || TEAM_COLORS[1];
+    }
+
+    function colorDotHtml(colorId) {
+      const c = getColorMeta(colorId);
+      return `<span class="color-swatch" style="background:${c.hex};" aria-hidden="true"></span>`;
+    }
+
     function load() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1895,14 +1913,21 @@
         if (d.pillar && PILLAR_NAMES[d.pillar]) state.pillar = d.pillar;
         if (d.sportId && SPORTS[d.sportId]) state.sportId = d.sportId;
         if ([1, 2, 3, 4].includes(d.teamCount)) state.teamCount = d.teamCount;
-        if (d.teamNames && typeof d.teamNames === "object") {
+        if (d.teamColors && typeof d.teamColors === "object") {
           TEAM_KEYS.forEach((k) => {
-            if (typeof d.teamNames[k] === "string") state.teamNames[k] = d.teamNames[k];
+            if (TEAM_COLORS.some((c) => c.id === d.teamColors[k])) state.teamColors[k] = d.teamColors[k];
           });
         }
         if (d.events) Object.keys(SPORTS).forEach((k) => { if (Array.isArray(d.events[k])) state.events[k] = d.events[k]; });
         if (d.coach) Object.keys(SPORTS).forEach((k) => { if (d.coach[k]) state.coach[k] = { ...state.coach[k], ...d.coach[k] }; });
-        if (d.reporter) Object.keys(SPORTS).forEach((k) => { if (d.reporter[k]) state.reporter[k] = { ...state.reporter[k], ...d.reporter[k] }; });
+        if (d.reporter) Object.keys(SPORTS).forEach((k) => {
+          if (d.reporter[k]) {
+            const teams = Array.isArray(d.reporter[k].teams)
+              ? d.reporter[k].teams.filter((id) => TEAM_COLORS.some((c) => c.id === id))
+              : ["blue", "red"];
+            state.reporter[k] = { ...state.reporter[k], ...d.reporter[k], teams };
+          }
+        });
         if (d.scout) Object.keys(SPORTS).forEach((k) => { if (d.scout[k]) state.scout[k] = { ...state.scout[k], ...d.scout[k] }; });
       } catch (_) {}
     }
@@ -1913,7 +1938,7 @@
           pillar: state.pillar,
           sportId: state.sportId,
           teamCount: state.teamCount,
-          teamNames: state.teamNames,
+          teamColors: state.teamColors,
           events: state.events,
           coach: state.coach,
           reporter: state.reporter,
@@ -1926,10 +1951,8 @@
       return TEAM_KEYS.slice(0, state.teamCount);
     }
 
-    function getTeamName(key) {
-      const custom = (state.teamNames[key] || "").trim();
-      if (custom) return custom;
-      return state.teamCount === 1 ? "Team" : `Team ${key}`;
+    function getTeamLabel(key) {
+      return getColorMeta(state.teamColors[key]).label;
     }
 
     function curEvents() {
@@ -1998,17 +2021,21 @@
       body.innerHTML = "";
 
       if (state.pillar === "analyse") {
+        const keys = activeTeamKeys();
+        if (!keys.includes(state.activeSlot)) state.activeSlot = keys[0];
+
         const box = document.createElement("div");
         box.className = "step-box";
         box.innerHTML = `
           <div class="step-label">Anzahl Teams (1–4)</div>
           <div class="team-count-grid" id="detailTeamCountGrid"></div>
-          <div class="step-label" style="margin-top:4px;">Teambezeichnungen</div>
-          <div class="team-names-grid ${state.teamCount === 1 ? "single-col" : ""}" id="detailTeamNamesGrid"></div>
+          <div class="step-label" style="margin-top:4px;">Team-Farbe wählen (Slot antippen, dann Farbe)</div>
+          <div class="slot-tabs-row" id="detailSlotTabsRow"></div>
+          <div class="color-palette-grid" id="detailColorPaletteGrid"></div>
         `;
         body.appendChild(box);
 
-        const grid = box.querySelector("#detailTeamCountGrid");
+        const countGrid = box.querySelector("#detailTeamCountGrid");
         [1, 2, 3, 4].forEach((n) => {
           const b = document.createElement("button");
           b.type = "button";
@@ -2016,25 +2043,41 @@
           b.textContent = n === 1 ? "1 Team" : `${n} Teams`;
           b.addEventListener("click", () => {
             state.teamCount = n;
+            if (!activeTeamKeys().includes(state.activeSlot)) state.activeSlot = "A";
             save();
             goDetails(sportId);
           });
-          grid.appendChild(b);
+          countGrid.appendChild(b);
         });
 
-        const namesGrid = box.querySelector("#detailTeamNamesGrid");
-        activeTeamKeys().forEach((k) => {
-          const inp = document.createElement("input");
-          inp.type = "text";
-          inp.className = "detail-input";
-          inp.value = state.teamNames[k] || "";
-          inp.placeholder = state.teamCount === 1 ? "Teamname (optional)" : `Team ${k} Name`;
-          inp.setAttribute("aria-label", state.teamCount === 1 ? "Teamname" : `Name für Team ${k}`);
-          inp.addEventListener("input", (e) => {
-            state.teamNames[k] = e.target.value;
-            save();
+        const slotsRow = box.querySelector("#detailSlotTabsRow");
+        slotsRow.style.gridTemplateColumns = `repeat(${keys.length}, 1fr)`;
+        keys.forEach((k, idx) => {
+          const cMeta = getColorMeta(state.teamColors[k]);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-tab-btn" + (state.activeSlot === k ? " active" : "");
+          btn.innerHTML = `${colorDotHtml(cMeta.id)}<span>${state.teamCount === 1 ? "Team" : `Team ${idx + 1}`}: ${cMeta.label}</span>`;
+          btn.addEventListener("click", () => {
+            state.activeSlot = k;
+            goDetails(sportId);
           });
-          namesGrid.appendChild(inp);
+          slotsRow.appendChild(btn);
+        });
+
+        const palette = box.querySelector("#detailColorPaletteGrid");
+        const currentSlotColor = state.teamColors[state.activeSlot];
+        TEAM_COLORS.forEach((col) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-btn" + (currentSlotColor === col.id ? " active" : "");
+          b.innerHTML = `${colorDotHtml(col.id)}<span>${col.label}</span>`;
+          b.addEventListener("click", () => {
+            state.teamColors[state.activeSlot] = col.id;
+            save();
+            goDetails(sportId);
+          });
+          palette.appendChild(b);
         });
       } else if (state.pillar === "coach") {
         const c = curCoach();
@@ -2078,18 +2121,40 @@
           fg.appendChild(b);
         });
       } else if (state.pillar === "reporter") {
-        const r = curReporter();
+        const rep = curReporter();
         const box = document.createElement("div");
         box.className = "step-box";
         box.innerHTML = `
-          <div class="step-label">Matchtitel (optional)</div>
-          <input type="text" class="detail-input" id="detailRepMatchInput" value="${escapeAttr(r.matchName)}" placeholder="z. B. Halbfinale · Halle 1" />
+          <div class="step-label">Beteiligte Teams (Farben antippen)</div>
+          <div class="color-palette-grid" id="detailRepColorsGrid"></div>
+          <div class="step-label" style="margin-top:2px;" id="detailRepSelectedSummary"></div>
         `;
         body.appendChild(box);
-        box.querySelector("#detailRepMatchInput").addEventListener("input", (e) => {
-          r.matchName = e.target.value;
-          save();
+
+        const palette = box.querySelector("#detailRepColorsGrid");
+        TEAM_COLORS.forEach((col) => {
+          const isSelected = rep.teams.includes(col.id);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-btn" + (isSelected ? " active" : "");
+          b.innerHTML = `${colorDotHtml(col.id)}<span>${col.label}</span>`;
+          b.addEventListener("click", () => {
+            const idx = rep.teams.indexOf(col.id);
+            if (idx >= 0) {
+              if (rep.teams.length > 1) rep.teams.splice(idx, 1);
+            } else {
+              rep.teams.push(col.id);
+            }
+            save();
+            goDetails(sportId);
+          });
+          palette.appendChild(b);
         });
+
+        const summary = box.querySelector("#detailRepSelectedSummary");
+        summary.textContent = rep.teams.length
+          ? `Aktiv: ${rep.teams.map((id) => getColorMeta(id).label).join(" · ")}`
+          : "Aktiv: Allgemein";
       } else if (state.pillar === "scout") {
         const sc = curScout();
         const box1 = document.createElement("div");
@@ -2131,13 +2196,14 @@
       const sportId = state.sportId;
       if (state.pillar === "analyse") {
         state.teamCount = 2;
-        state.teamNames = { A: "", B: "", C: "", D: "" };
+        state.activeSlot = "A";
+        state.teamColors = { ...DEFAULT_SLOT_COLORS };
         state.activeTeam = "A";
         state.events[sportId] = [];
       } else if (state.pillar === "coach") {
         state.coach[sportId] = { teamName: "", foci: [], ampel: "", note: "" };
       } else if (state.pillar === "reporter") {
-        state.reporter[sportId] = { matchName: "", entries: {}, mvpId: null };
+        state.reporter[sportId] = { teams: ["blue", "red"], entries: {}, mvpId: null };
       } else if (state.pillar === "scout") {
         state.scout[sportId] = { player: "", focusIdx: 0, log: [], highlight: "" };
       }
@@ -2161,7 +2227,10 @@
         renderCoach();
       } else if (state.pillar === "reporter") {
         document.getElementById("reporterView").classList.remove("hidden");
-        document.getElementById("repMatchTag").textContent = curReporter().matchName.trim() || "Reporter";
+        const repTeams = curReporter().teams || [];
+        document.getElementById("repMatchTag").textContent = repTeams.length
+          ? repTeams.map((id) => getColorMeta(id).label).join(" · ")
+          : "Reporter";
         setReporterTab("collect");
         renderReporter();
       } else if (state.pillar === "scout") {
@@ -2247,11 +2316,20 @@
           const sh = te.filter((e) => e.type === "shot").length;
           const to = te.filter((e) => e.type === "to").length;
           const isAct = state.activeTeam === k;
+          const cMeta = getColorMeta(state.teamColors[k]);
 
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "team-switch-btn" + (isAct ? ` active-${k}` : "");
-          btn.innerHTML = `<span>${getTeamName(k)}${isAct ? " *" : ""}</span><span>${sh} · ${to} TO</span>`;
+          btn.className = "team-switch-btn" + (isAct ? " is-active" : "");
+          if (isAct) {
+            btn.style.background = cMeta.bg;
+            btn.style.borderColor = cMeta.hex;
+            btn.style.color = cMeta.text;
+          }
+          btn.innerHTML = `
+            <span class="team-switch-left">${colorDotHtml(cMeta.id)}<span>${cMeta.label}${isAct ? " *" : ""}</span></span>
+            <span>${sh} · ${to} TO</span>
+          `;
           btn.addEventListener("click", () => {
             state.activeTeam = k;
             renderAnalysis();
@@ -2311,14 +2389,14 @@
 
       const last = ev[ev.length - 1];
       document.getElementById("lastEventInfo").innerHTML = last
-        ? `Letzter Eintrag: <strong>${isSingle ? "" : getTeamName(last.team) + " · "}${last.text}</strong>`
+        ? `Letzter Eintrag: <strong>${isSingle ? "" : getTeamLabel(last.team) + " · "}${last.text}</strong>`
         : "Noch kein Eintrag.";
       document.getElementById("btnUndo").disabled = ev.length === 0;
 
       if (!document.getElementById("statsView").classList.contains("hidden")) renderStats();
     }
 
-    function metricsFor(teamKey, title) {
+    function metricsFor(teamKey, title, colorId) {
       const sp = SPORTS[state.sportId];
       const list = curEvents().filter((e) => e.team === teamKey);
       const shots = list.filter((e) => e.type === "shot");
@@ -2346,7 +2424,7 @@
         return { label: z.label, made: zh.length, att: zs.length, pct };
       });
 
-      return { title, shotMetricLabel: sp.shotMetricLabel, total, shotsCount: shots.length, hitsCount: hits.length, tosCount: tos.length, shotPct, toPct, hitPct, topTo, zones };
+      return { title, colorId, shotMetricLabel: sp.shotMetricLabel, total, shotsCount: shots.length, hitsCount: hits.length, tosCount: tos.length, shotPct, toPct, hitPct, topTo, zones };
     }
 
     function renderStats() {
@@ -2357,7 +2435,7 @@
       grid.classList.toggle("one-col", keys.length === 1);
       grid.innerHTML = "";
 
-      const metrics = keys.map((k) => metricsFor(k, getTeamName(k)));
+      const metrics = keys.map((k) => metricsFor(k, getTeamLabel(k), state.teamColors[k]));
       const hasAny = metrics.some((m) => m.total > 0);
       sum.textContent = !hasAny
         ? "Noch keine Daten erfasst."
@@ -2371,7 +2449,7 @@
       const div = document.createElement("div");
       div.className = "stat-panel";
       div.innerHTML = `
-        <div class="stat-head"><span>${m.title}</span><span>${m.total} Angriffe</span></div>
+        <div class="stat-head"><span style="display:inline-flex;align-items:center;gap:6px;">${colorDotHtml(m.colorId)}${m.title}</span><span>${m.total} Angriffe</span></div>
         <div class="ratio-track">
           <div class="ratio-s" style="width:${m.shotPct}%"></div>
           <div class="ratio-t" style="width:${m.toPct}%"></div>
@@ -2393,7 +2471,7 @@
         ...m.zones.map((z) => `  - ${z.label}: ${z.made}/${z.att} (${z.pct}%)`)
       ].join("\n");
 
-      const body = keys.map((k) => fmt(metricsFor(k, getTeamName(k)))).join("\n\n");
+      const body = keys.map((k) => fmt(metricsFor(k, getTeamLabel(k), state.teamColors[k]))).join("\n\n");
       const text = `COURTSIDE-VIEW — ${sp.name.toUpperCase()}\n\n${body}`;
       navigator.clipboard?.writeText(text).catch(() => {});
     }
@@ -2462,13 +2540,27 @@
       renderReporter();
     }
 
+    function getReporterTeamOptions() {
+      const repTeams = Array.isArray(curReporter().teams) && curReporter().teams.length
+        ? curReporter().teams
+        : TEAM_COLORS.map((c) => c.id);
+      return [
+        { k: "Neutral", label: "Allgemein", colorId: null },
+        ...repTeams.map((id) => ({ k: id, label: getColorMeta(id).label, colorId: id }))
+      ];
+    }
+
     function openReporterModal(awardId) {
       const sp = SPORTS[state.sportId];
       const rep = curReporter();
       const aw = sp.reporterAwards.find((a) => a.id === awardId);
       const existing = rep.entries[awardId];
+      const options = getReporterTeamOptions();
 
-      modalContext = { awardId, team: existing ? existing.team : "Neutral" };
+      modalContext = {
+        awardId,
+        team: existing && options.some((o) => o.k === existing.team) ? existing.team : "Neutral"
+      };
 
       document.getElementById("repModalTitle").textContent = aw.title;
       const oldBox = document.getElementById("repModalOld");
@@ -2481,15 +2573,11 @@
 
       const teamsWrap = document.getElementById("repModalTeams");
       teamsWrap.innerHTML = "";
-      const options = [
-        { k: "Neutral", label: "Allgemein" },
-        ...activeTeamKeys().map((k) => ({ k, label: getTeamName(k) }))
-      ];
       options.forEach((opt) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "pick-btn" + (modalContext.team === opt.k ? " active" : "");
-        b.textContent = opt.label;
+        b.innerHTML = `${opt.colorId ? colorDotHtml(opt.colorId) : ""}<span>${opt.label}</span>`;
         b.addEventListener("click", () => {
           modalContext.team = opt.k;
           openReporterModalTeamsRefresh();
@@ -2505,17 +2593,24 @@
     }
 
     function openReporterModalTeamsRefresh() {
-      const keys = ["Neutral", ...activeTeamKeys()];
-      const labels = keys.map((k) => teamLabel(k));
+      const options = getReporterTeamOptions();
       document.querySelectorAll("#repModalTeams button").forEach((b, i) => {
-        b.classList.toggle("active", keys[i] === modalContext.team);
-        b.textContent = labels[i];
+        b.classList.toggle("active", options[i] && options[i].k === modalContext.team);
       });
     }
 
     function teamLabel(t) {
       if (t === "Neutral") return "Allgemein";
-      return getTeamName(t);
+      if (TEAM_COLORS.some((c) => c.id === t)) return getColorMeta(t).label;
+      if (TEAM_KEYS.includes(t)) return getTeamLabel(t);
+      return t;
+    }
+
+    function teamPillHtml(t) {
+      const dot = TEAM_COLORS.some((c) => c.id === t)
+        ? colorDotHtml(t)
+        : (TEAM_KEYS.includes(t) ? colorDotHtml(state.teamColors[t]) : "");
+      return `<span class="award-team-pill">${dot}<span>${teamLabel(t)}</span></span>`;
     }
 
     function saveReporterEntry() {
@@ -2551,7 +2646,7 @@
         card.innerHTML = `
           <div class="award-top">
             <span class="award-cat">${isMvp ? "★ " : ""}${aw.title}</span>
-            ${entry ? `<span class="award-team-pill">${teamLabel(entry.team)}</span>` : ""}
+            ${entry ? teamPillHtml(entry.team) : ""}
           </div>
           <div class="award-body ${entry ? "" : "empty"}">${entry ? entry.note : aw.hint}</div>
           <div class="award-foot">
@@ -2586,7 +2681,7 @@
           <div>
             <div class="award-top">
               <span class="award-cat">${aw.title}</span>
-              <span class="award-team-pill">${teamLabel(entry.team)}</span>
+              ${teamPillHtml(entry.team)}
             </div>
             <div style="font-size:12px; font-weight:600; margin-top:4px;">${entry.note}</div>
           </div>
@@ -2723,7 +2818,7 @@
     document.getElementById("btnRepDeleteEntry").addEventListener("click", deleteReporterEntry);
     document.getElementById("repModalInput").addEventListener("keydown", (e) => { if (e.key === "Enter") saveReporterEntry(); });
     document.getElementById("btnRepReset").addEventListener("click", () => {
-      state.reporter[state.sportId] = { matchName: curReporter().matchName || "", entries: {}, mvpId: null };
+      state.reporter[state.sportId] = { teams: curReporter().teams || ["blue", "red"], entries: {}, mvpId: null };
       save();
       renderReporter();
     });
