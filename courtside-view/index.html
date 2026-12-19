@@ -90,6 +90,14 @@
       white-space: nowrap;
     }
 
+    .bar-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
     .tag {
       font-size: 11px;
       color: var(--muted);
@@ -362,7 +370,7 @@
       display: block;
     }
 
-    /* Analysis View */
+    /* Analyst View */
     .analysis-screen {
       height: calc(100dvh - 40px);
       padding: 5px 8px 6px;
@@ -1171,29 +1179,29 @@
         <span class="brand">Courtside-View</span>
         <span class="tag">Sport-Desk BBZO</span>
       </div>
-      <span class="tag">Modus wählen</span>
+      <span class="bar-hint">Modus wählen</span>
     </div>
 
     <div class="landing-screen">
       <div class="pillars-grid-4">
         <button type="button" class="pillar-btn p-analyse" data-pillar="analyse">
-          <span class="pillar-title">Analyse</span>
-          <span class="pillar-sub">Würfe, Zonen & Ballverluste live erfassen</span>
+          <span class="pillar-title">Analyst</span>
+          <span class="pillar-sub">Spielstatistiken erfassen</span>
         </button>
 
         <button type="button" class="pillar-btn p-coach" data-pillar="coach">
           <span class="pillar-title">Coach</span>
-          <span class="pillar-sub">Team-Foki setzen, Pause & Plenum begleiten</span>
+          <span class="pillar-sub">Team lenken</span>
         </button>
 
         <button type="button" class="pillar-btn p-reporter" data-pillar="reporter">
           <span class="pillar-title">Reporter</span>
-          <span class="pillar-sub">Top-6 Momente sammeln & Aktion des Spiels wählen</span>
+          <span class="pillar-sub">Highlights festhalten</span>
         </button>
 
         <button type="button" class="pillar-btn p-scout" data-pillar="scout">
           <span class="pillar-title">Scout</span>
-          <span class="pillar-sub">1 Person beobachten & 30-Sekunden-Feedback geben</span>
+          <span class="pillar-sub">Gezielt beobachten</span>
         </button>
       </div>
     </div>
@@ -1204,8 +1212,8 @@
     <div class="bar">
       <div class="bar-group">
         <button type="button" class="btn btnBackToLanding">← Modus</button>
-        <span class="brand" id="sportScreenTitle">Analyse</span>
-        <span class="tag">Sportart wählen</span>
+        <span class="brand" id="sportScreenTitle">Analyst</span>
+        <span class="bar-hint">Sportart wählen</span>
       </div>
     </div>
 
@@ -1221,7 +1229,7 @@
         <button type="button" class="btn btnBackToSport">← Sportart</button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
-        <span class="tag" id="detailsModeTag">Analyse</span>
+        <span class="tag" id="detailsModeTag">Analyst</span>
       </div>
     </div>
 
@@ -1231,7 +1239,7 @@
     </div>
   </div>
 
-  <!-- 4A. ANALYSE -->
+  <!-- 4A. ANALYST -->
   <div id="gameView" class="hidden">
     <div class="bar">
       <div class="bar-group">
@@ -1242,7 +1250,7 @@
         <span class="tag" id="topTotalTag">0 Angriffe</span>
       </div>
       <div class="bar-group">
-        <button type="button" class="btn btn-active" id="tabRecord">Analyse</button>
+        <button type="button" class="btn btn-active" id="tabRecord">Analyst</button>
         <button type="button" class="btn" id="tabStats">Auswertung</button>
       </div>
     </div>
@@ -1498,7 +1506,7 @@
     };
 
     const PILLAR_NAMES = {
-      analyse: "Analyse",
+      analyse: "Analyst",
       coach: "Coach",
       reporter: "Reporter",
       scout: "Scout"
@@ -2010,7 +2018,7 @@
       }
     }
 
-    /* ================= ANALYSE ================= */
+    /* ================= ANALYST ================= */
     function setViewTab(tab) {
       const isRecord = tab === "record";
       document.getElementById("tabRecord").classList.toggle("btn-active", isRecord);
@@ -2527,7 +2535,7 @@
     document.querySelectorAll(".btnBackToDetails").forEach((btn) => btn.addEventListener("click", () => goDetails(state.sportId)));
     document.getElementById("btnStartFromDetails").addEventListener("click", launchPillarFromDetails);
 
-    // Analyse
+    // Analyst
     document.getElementById("tabRecord").addEventListener("click", () => setViewTab("record"));
     document.getElementById("tabStats").addEventListener("click", () => setViewTab("stats"));
     document.getElementById("switchTypeShot").addEventListener("click", () => setActionType("shot"));
