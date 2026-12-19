@@ -356,9 +356,74 @@
       color: #fff;
     }
 
+    .pick-btn.scout-focus-pick.active {
+      background: var(--scout-bg);
+      border-color: var(--scout);
+      color: #f3e8ff;
+    }
+
     .pick-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
+    }
+
+    .scout-focus-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .scout-focus-card.active {
+      background: var(--scout-bg);
+      border-color: var(--scout);
+    }
+
+    .scout-focus-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .scout-focus-card-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .scout-focus-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .scout-type-pill {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .scout-type-pill.pos {
+      color: #6ee7b7;
+      border-color: var(--hit-border);
+    }
+
+    .scout-type-pill.avoid {
+      color: #fcd34d;
+      border-color: var(--to-border);
     }
 
     .color-pick-btn {
@@ -1132,14 +1197,14 @@
 
     .scout-top-row {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 200px 1fr;
       gap: 6px;
       flex-shrink: 0;
     }
 
     .scout-name-input {
       width: 100%;
-      height: 36px;
+      height: 38px;
       background: var(--surface);
       border: 1.5px solid var(--scout-border);
       border-radius: 6px;
@@ -1152,9 +1217,10 @@
     }
 
     .scout-focus-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 1px;
     }
 
     .scout-focus-pill {
@@ -1164,18 +1230,28 @@
       color: var(--muted);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 6px;
+      padding: 4px 8px;
       cursor: pointer;
-      text-align: center;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .scout-focus-pill.active {
       background: var(--scout-bg);
       border-color: var(--scout);
       color: #f3e8ff;
+    }
+
+    .scout-pill-score {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
     }
 
     .scout-tap-grid {
@@ -1245,7 +1321,6 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 8px;
       overflow-y: auto;
     }
@@ -1256,6 +1331,34 @@
       align-items: center;
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
+    }
+
+    .scout-matrix {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .scout-matrix-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scout-matrix-title {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .scout-matrix-sub {
+      font-size: 10.5px;
+      color: var(--muted);
     }
 
     .scout-fb-box {
@@ -1339,6 +1442,9 @@
 
     @media (max-width: 720px) {
       .coach-groups-grid {
+        grid-template-columns: 1fr;
+      }
+      .scout-top-row {
         grid-template-columns: 1fr;
       }
     }
@@ -1614,13 +1720,13 @@
           <button type="button" class="scout-big-btn s-pos" id="btnScoutPos">
             <span class="scout-count" id="scoutPosCount">0</span>
             <span class="scout-btn-title">Stark umgesetzt (+)</span>
-            <span class="scout-btn-sub">Fokus sauber gezeigt</span>
+            <span class="scout-btn-sub" id="scoutPosSub">Fokus sauber gezeigt</span>
           </button>
 
           <button type="button" class="scout-big-btn s-neg" id="btnScoutNeg">
             <span class="scout-count" id="scoutNegCount">0</span>
             <span class="scout-btn-title">Chance verpasst (–)</span>
-            <span class="scout-btn-sub">Passiv / zu hektisch</span>
+            <span class="scout-btn-sub" id="scoutNegSub">Passiv / zu hektisch</span>
           </button>
 
           <button type="button" class="scout-big-btn s-star" id="btnScoutStar">
@@ -1645,8 +1751,13 @@
             <div style="font-size:15px; font-weight:800;" id="scoutFbPlayer">Beobachtete Person</div>
             <div style="font-size:11px; color:var(--muted);" id="scoutFbFocus">Fokus: —</div>
           </div>
-          <span class="tag" id="scoutFbRatio">0× stark · 0× verpasst</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="tag" id="scoutFbRatio">0× stark · 0× verpasst</span>
+            <button type="button" class="btn" id="btnScoutCopy">Kopieren</button>
+          </div>
         </div>
+
+        <div class="scout-matrix" id="scoutMatrix"></div>
 
         <div class="scout-fb-box">
           <div class="scout-fb-label">1. Das lief stark</div>
@@ -1785,11 +1896,125 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Ausball ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball tanzt auf dem Ring und fällt rein" }
         ],
+        scoutDefaultPreset: ["bb_run", "bb_pass", "bb_switch", "bb_call"],
         scoutFoci: [
-          { label: "Aktiv freilaufen", tip: "Weiter so freilaufen – heb kurz die Hand, damit dich deine Mitspielenden noch schneller sehen." },
-          { label: "Sichere Pässe", tip: "Kurz stoppen, den freien Mitspieler anschauen und erst dann den Pass spielen." },
-          { label: "Gute Wurfauswahl", tip: "Wenn der Gegner eng dran ist, lieber nochmal passen oder näher zum Korb ziehen." },
-          { label: "Sofort zurückrennen", tip: "Nach Wurf oder Ballverlust sofort umschalten und deinen Gegenspieler wieder aufnehmen." }
+          {
+            id: "bb_run",
+            area: "Angriff",
+            title: "Aktiv freilaufen & Lücken nutzen",
+            label: "Freilaufen",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Kurz mit der Hand anzeigen, wohin der Pass soll – dann sehen dich Mitspielende schneller."
+          },
+          {
+            id: "bb_pass",
+            area: "Angriff",
+            title: "Sichere Pässe ohne Risiko",
+            label: "Passsicherheit",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Kurz stoppen, freien Mitspieler ansehen und erst dann passen."
+          },
+          {
+            id: "bb_catch",
+            area: "Angriff",
+            title: "Zweihändige Ballannahme",
+            label: "Ballannahme",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Den Ball aktiv entgegennehmen und mit beiden Händen sichern."
+          },
+          {
+            id: "bb_balance",
+            area: "Angriff",
+            title: "Balance vor dem Wurf",
+            label: "Wurfbalance",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Erst abstoppen und ausrichten, dann werfen – nicht im Fallen."
+          },
+          {
+            id: "bb_no_dribble",
+            area: "Angriff",
+            title: "Unnötige Dribbelläufe vermeiden",
+            label: "Kein Blind-Dribbling",
+            type: "avoid",
+            typeLabel: "Vermeiden",
+            tip: "Kopf hoch: Wenn der erste Verteidiger steht, früh abspielen."
+          },
+          {
+            id: "bb_shot_select",
+            area: "Angriff",
+            title: "Überhastete Distanzwürfe vermeiden",
+            label: "Wurfauswahl",
+            type: "avoid",
+            typeLabel: "Vermeiden",
+            tip: "Bei engem Gegner lieber näher zum Korb ziehen oder weiterpassen."
+          },
+          {
+            id: "bb_switch",
+            area: "Defensive",
+            title: "Sofort zurück nach Ballverlust",
+            label: "Umschalten",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Nach dem Wurf oder Verlust direkt sprinten und den Raum schliessen."
+          },
+          {
+            id: "bb_man_def",
+            area: "Defensive",
+            title: "Gegenspieler nicht aus den Augen verlieren",
+            label: "Mann-Verteidigung",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Körper zwischen Ball und Gegenspieler halten, nicht nur den Ball fixieren."
+          },
+          {
+            id: "bb_boxout",
+            area: "Defensive",
+            title: "Ausboxen beim Rebound",
+            label: "Ausboxen",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Früh Kontakt aufnehmen und mit tiefem Schwerpunkt blocken."
+          },
+          {
+            id: "bb_closeout",
+            area: "Defensive",
+            title: "Keine freien Würfe zulassen",
+            label: "Close-out",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Den letzten Schritt kontrolliert abbremsen, damit kein Foul entsteht."
+          },
+          {
+            id: "bb_no_press",
+            area: "Defensive",
+            title: "Kein Pressing über das ganze Feld",
+            label: "Kein Vollfeld-Druck",
+            type: "avoid",
+            typeLabel: "Vermeiden",
+            tip: "Hinten geordnet formieren statt Kräfte im Alleingang zu verbrauchen."
+          },
+          {
+            id: "bb_call",
+            area: "Spielkultur",
+            title: "Laut & klar kommunizieren",
+            label: "Ansagen",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Kurze Kommandos geben («Switch», «Hilfe», «Frei!»), besonders bei Wechseln."
+          },
+          {
+            id: "bb_composure",
+            area: "Spielkultur",
+            title: "Ruhig bleiben nach Fehlern",
+            label: "Fokus halten",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Fehler abhaken, Blick nach vorn und direkt in die nächste Aktion gehen."
+          }
         ]
       },
       frisbee: {
@@ -1828,11 +2053,12 @@
           { id: "fairplay", title: "Spirit / Fairplay-Moment", hint: "z. B. Faire Einigung ohne Diskussion" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Scheibe im letzten Moment noch gefangen" }
         ],
+        scoutDefaultPreset: ["uf_cut", "uf_catch", "uf_short", "uf_def"],
         scoutFoci: [
-          { label: "Aktiv freilaufen", tip: "Mit einem kurzen Antritt in die Lücke starten und klar anzeigen, wohin der Pass soll." },
-          { label: "Sicher fangen", tip: "Immer entgegenlaufen und die Scheibe konsequent mit beiden Händen sichern." },
-          { label: "Kurze Pässe", tip: "Lieber den sicheren kurzen Pass zum freien Mitspieler wählen statt den Risiko-Pass." },
-          { label: "Eng verteidigen", tip: "Nach Scheibenverlust sofort nah an deinem Gegenspieler dranbleiben." }
+          { id: "uf_cut", area: "Angriff", title: "Aktiv freilaufen", label: "Freilaufen", type: "pos", typeLabel: "Positiv", tip: "Mit einem kurzen Antritt in die Lücke starten und klar anzeigen, wohin der Pass soll." },
+          { id: "uf_catch", area: "Angriff", title: "Sicher fangen", label: "Fangen", type: "pos", typeLabel: "Positiv", tip: "Immer entgegenlaufen und die Scheibe konsequent mit beiden Händen sichern." },
+          { id: "uf_short", area: "Angriff", title: "Kurze Pässe", label: "Kurze Pässe", type: "pos", typeLabel: "Positiv", tip: "Lieber den sicheren kurzen Pass zum freien Mitspieler wählen statt den Risiko-Pass." },
+          { id: "uf_def", area: "Defensive", title: "Eng verteidigen", label: "Verteidigen", type: "pos", typeLabel: "Positiv", tip: "Nach Scheibenverlust sofort nah an deinem Gegenspieler dranbleiben." }
         ]
       },
       tchoukball: {
@@ -1871,11 +2097,12 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Zonenfehler selbst angezeigt" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Verrückter Winkel am Frame" }
         ],
+        scoutDefaultPreset: ["tb_offer", "tb_shot", "tb_def", "tb_call"],
         scoutFoci: [
-          { label: "Frei anbieten", tip: "Rechtzeitig an den Zonenrand bewegen, damit der Passgeber eine freie Anspielstation hat." },
-          { label: "Sauberer Abschluss", tip: "Vor dem Wurf kurz schauen, wo die Abwehr offen steht, und gezielt aufs Netz werfen." },
-          { label: "Abwehrbereit stehen", tip: "Sobald der Gegner wirft, tief in die Knie gehen und den Raum abdecken." },
-          { label: "Laut kommunizieren", tip: "Frühzeitig «Ich!» rufen, wenn der Abpraller in deine Zone kommt." }
+          { id: "tb_offer", area: "Angriff", title: "Frei anbieten", label: "Anbieten", type: "pos", typeLabel: "Positiv", tip: "Rechtzeitig an den Zonenrand bewegen, damit der Passgeber eine freie Anspielstation hat." },
+          { id: "tb_shot", area: "Angriff", title: "Sauberer Abschluss", label: "Abschluss", type: "pos", typeLabel: "Positiv", tip: "Vor dem Wurf kurz schauen, wo die Abwehr offen steht, und gezielt aufs Netz werfen." },
+          { id: "tb_def", area: "Defensive", title: "Abwehrbereit stehen", label: "Abwehr", type: "pos", typeLabel: "Positiv", tip: "Sobald der Gegner wirft, tief in die Knie gehen und den Raum abdecken." },
+          { id: "tb_call", area: "Spielkultur", title: "Laut kommunizieren", label: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Frühzeitig «Ich!» rufen, wenn der Abpraller in deine Zone kommt." }
         ]
       },
       unihockey: {
@@ -1915,11 +2142,12 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Hohen Stock ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball springt über die Bande zurück" }
         ],
+        scoutDefaultPreset: ["uh_pass", "uh_slot", "uh_back", "uh_trap"],
         scoutFoci: [
-          { label: "Früh abspielen", tip: "Kopf hoch beim Dribbeln – sobald der erste Gegenspieler kommt, den flachen Pass spielen." },
-          { label: "Vor dem Tor anbieten", tip: "Mutig in den freien Raum vor dem Tor laufen und die Schaufel bereit halten." },
-          { label: "Sofort zurückarbeiten", tip: "Nach Ballverlust sofort hinter den Ball sprinten und den Passweg zustellen." },
-          { label: "Saubere Ballannahme", tip: "Den Ball weich annehmen und sofort in Richtung freier Raum mitnehmen." }
+          { id: "uh_pass", area: "Angriff", title: "Früh abspielen", label: "Passspiel", type: "pos", typeLabel: "Positiv", tip: "Kopf hoch beim Dribbeln – sobald der erste Gegenspieler kommt, den flachen Pass spielen." },
+          { id: "uh_slot", area: "Angriff", title: "Vor dem Tor anbieten", label: "Slot-Lauf", type: "pos", typeLabel: "Positiv", tip: "Mutig in den freien Raum vor dem Tor laufen und die Schaufel bereit halten." },
+          { id: "uh_back", area: "Defensive", title: "Sofort zurückarbeiten", label: "Rückzug", type: "pos", typeLabel: "Positiv", tip: "Nach Ballverlust sofort hinter den Ball sprinten und den Passweg zustellen." },
+          { id: "uh_trap", area: "Angriff", title: "Saubere Ballannahme", label: "Annahme", type: "pos", typeLabel: "Positiv", tip: "Den Ball weich annehmen und sofort in Richtung freier Raum mitnehmen." }
         ]
       },
       volleyball: {
@@ -1959,16 +2187,31 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Netzberührung ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Rettung mit dem Fuss oder über die Schulter" }
         ],
+        scoutDefaultPreset: ["vb_call", "vb_stance", "vb_set", "vb_serve"],
         scoutFoci: [
-          { label: "Laut «Ich!» rufen", tip: "Noch früher und deutlicher rufen, damit es keine Missverständnisse zwischen zwei Spielern gibt." },
-          { label: "Tief & wach stehen", tip: "Schon vor dem gegnerischen Schlag in die tiefe Grundstellung gehen und auf den Ball warten." },
-          { label: "Ball hoch zuspielen", tip: "Den zweiten Ball hoch und ruhig in die Mitte stellen, damit der Angreifer Zeit hat." },
-          { label: "Sicherer Service", tip: "Vor dem Aufschlag kurz durchatmen und den Ball sicher ins Feld bringen." }
+          { id: "vb_call", area: "Spielkultur", title: "Laut «Ich!» rufen", label: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Noch früher und deutlicher rufen, damit es keine Missverständnisse zwischen zwei Spielern gibt." },
+          { id: "vb_stance", area: "Defensive", title: "Tief & wach stehen", label: "Abwehrstand", type: "pos", typeLabel: "Positiv", tip: "Schon vor dem gegnerischen Schlag in die tiefe Grundstellung gehen und auf den Ball warten." },
+          { id: "vb_set", area: "Angriff", title: "Ball hoch zuspielen", label: "Zuspiel", type: "pos", typeLabel: "Positiv", tip: "Den zweiten Ball hoch und ruhig in die Mitte stellen, damit der Angreifer Zeit hat." },
+          { id: "vb_serve", area: "Angriff", title: "Sicherer Service", label: "Service", type: "pos", typeLabel: "Positiv", tip: "Vor dem Aufschlag kurz durchatmen und den Ball sicher ins Feld bringen." }
         ]
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v9";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v10";
+
+    function defaultScoutState(sportId) {
+      const sp = SPORTS[sportId];
+      const preset = Array.isArray(sp.scoutDefaultPreset) && sp.scoutDefaultPreset.length
+        ? [...sp.scoutDefaultPreset]
+        : sp.scoutFoci.slice(0, 4).map((f) => f.id);
+      return {
+        player: "",
+        selectedFoci: preset,
+        activeFocusId: preset[0],
+        log: [],
+        highlight: ""
+      };
+    }
 
     const state = {
       pillar: "analyse",
@@ -1992,11 +2235,11 @@
         volleyball: { teams: ["blue", "red"], entries: {}, mvpId: null }
       },
       scout: {
-        basketball: { player: "", focusIdx: 0, log: [], highlight: "" },
-        frisbee: { player: "", focusIdx: 0, log: [], highlight: "" },
-        tchoukball: { player: "", focusIdx: 0, log: [], highlight: "" },
-        unihockey: { player: "", focusIdx: 0, log: [], highlight: "" },
-        volleyball: { player: "", focusIdx: 0, log: [], highlight: "" }
+        basketball: defaultScoutState("basketball"),
+        frisbee: defaultScoutState("frisbee"),
+        tchoukball: defaultScoutState("tchoukball"),
+        unihockey: defaultScoutState("unihockey"),
+        volleyball: defaultScoutState("volleyball")
       }
     };
 
@@ -2042,6 +2285,38 @@
       return unique.length ? unique : [...fallback];
     }
 
+    function normalizeScoutState(sportId, raw) {
+      const sp = SPORTS[sportId];
+      const validIds = new Set(sp.scoutFoci.map((f) => f.id));
+      const base = defaultScoutState(sportId);
+      if (!raw || typeof raw !== "object") return base;
+
+      let selected = Array.isArray(raw.selectedFoci)
+        ? raw.selectedFoci.filter((id) => validIds.has(id))
+        : [];
+      if (!selected.length) selected = [...base.selectedFoci];
+
+      const activeFocusId = validIds.has(raw.activeFocusId) && selected.includes(raw.activeFocusId)
+        ? raw.activeFocusId
+        : selected[0];
+
+      const log = Array.isArray(raw.log)
+        ? raw.log.filter((item) => item && typeof item === "object" && (item.kind === "pos" || item.kind === "neg"))
+            .map((item) => ({
+              kind: item.kind,
+              focusId: validIds.has(item.focusId) ? item.focusId : activeFocusId
+            }))
+        : [];
+
+      return {
+        player: typeof raw.player === "string" ? raw.player : "",
+        selectedFoci: selected,
+        activeFocusId,
+        log,
+        highlight: typeof raw.highlight === "string" ? raw.highlight : ""
+      };
+    }
+
     function load() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2069,7 +2344,9 @@
             };
           }
         });
-        if (d.scout) Object.keys(SPORTS).forEach((k) => { if (d.scout[k]) state.scout[k] = { ...state.scout[k], ...d.scout[k] }; });
+        if (d.scout) Object.keys(SPORTS).forEach((k) => {
+          state.scout[k] = normalizeScoutState(k, d.scout[k]);
+        });
       } catch (_) {}
     }
 
@@ -2113,6 +2390,11 @@
 
     function curScout() {
       return state.scout[state.sportId];
+    }
+
+    function getScoutFocusById(sportId, focusId) {
+      const sp = SPORTS[sportId];
+      return sp.scoutFoci.find((f) => f.id === focusId) || sp.scoutFoci[0];
     }
 
     function getCoachGroupMeta(sportId, focusText) {
@@ -2163,8 +2445,10 @@
         startBtn.disabled = false;
         return;
       }
-      const hasName = curScout().player.trim().length > 0;
-      startBtn.disabled = !hasName;
+      const sc = curScout();
+      const hasName = sc.player.trim().length > 0;
+      const hasFocus = Array.isArray(sc.selectedFoci) && sc.selectedFoci.length > 0;
+      startBtn.disabled = !hasName || !hasFocus;
       const errEl = document.getElementById("detailScoutNameError");
       const inputEl = document.getElementById("detailScoutPlayerInput");
       if (errEl) {
@@ -2380,22 +2664,59 @@
         const box2 = document.createElement("div");
         box2.className = "step-box";
         box2.innerHTML = `
-          <div class="step-label">Beobachtungs-Fokus</div>
-          <div class="coach-detail-grid" style="grid-template-columns:repeat(2,1fr);" id="detailScoutFociGrid"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="step-label">Kompetenzen / Fokus-Elemente (Mehrfachauswahl)</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="tag">${sc.selectedFoci.length} gewählt</span>
+              <button type="button" class="btn" id="btnScoutPreset">Standard-Set</button>
+            </div>
+          </div>
+          <div class="coach-groups-grid" id="detailScoutFociGrid"></div>
         `;
         body.appendChild(box2);
+
+        box2.querySelector("#btnScoutPreset").addEventListener("click", () => {
+          const preset = Array.isArray(sp.scoutDefaultPreset) && sp.scoutDefaultPreset.length
+            ? [...sp.scoutDefaultPreset]
+            : sp.scoutFoci.slice(0, 4).map((f) => f.id);
+          sc.selectedFoci = preset;
+          sc.activeFocusId = preset[0];
+          save();
+          goDetails(sportId);
+        });
+
         const sg = box2.querySelector("#detailScoutFociGrid");
-        sp.scoutFoci.forEach((f, idx) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "pick-btn" + (sc.focusIdx === idx ? " active" : "");
-          b.textContent = f.label;
-          b.addEventListener("click", () => {
-            sc.focusIdx = idx;
+        sp.scoutFoci.forEach((f) => {
+          const isSel = sc.selectedFoci.includes(f.id);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "scout-focus-card" + (isSel ? " active" : "");
+          card.innerHTML = `
+            <div class="scout-focus-card-top">
+              <span class="scout-focus-card-title">${f.title}</span>
+              <span class="scout-type-pill ${f.type}">${f.typeLabel}</span>
+            </div>
+            <div class="scout-focus-meta">
+              <span>${f.area}</span>
+              <span>·</span>
+              <span>Live-Tag: <strong>${f.label}</strong></span>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            const idx = sc.selectedFoci.indexOf(f.id);
+            if (idx >= 0) {
+              if (sc.selectedFoci.length > 1) {
+                sc.selectedFoci.splice(idx, 1);
+                if (sc.activeFocusId === f.id) sc.activeFocusId = sc.selectedFoci[0];
+              }
+            } else {
+              sc.selectedFoci.push(f.id);
+              if (!sc.activeFocusId) sc.activeFocusId = f.id;
+            }
             save();
             goDetails(sportId);
           });
-          sg.appendChild(b);
+          sg.appendChild(card);
         });
         syncScoutStartButton();
       }
@@ -2412,18 +2733,26 @@
       } else if (state.pillar === "reporter") {
         state.reporter[sportId] = { teams: ["blue", "red"], entries: {}, mvpId: null };
       } else if (state.pillar === "scout") {
-        state.scout[sportId] = { player: "", focusIdx: 0, log: [], highlight: "" };
+        state.scout[sportId] = defaultScoutState(sportId);
       }
       save();
       goDetails(sportId);
     }
 
     function launchPillarFromDetails() {
-      if (state.pillar === "scout" && !curScout().player.trim()) {
-        scoutValidationShown = true;
-        syncScoutStartButton();
-        document.getElementById("detailScoutPlayerInput")?.focus();
-        return;
+      if (state.pillar === "scout") {
+        const sc = curScout();
+        if (!sc.player.trim()) {
+          scoutValidationShown = true;
+          syncScoutStartButton();
+          document.getElementById("detailScoutPlayerInput")?.focus();
+          return;
+        }
+        if (!sc.selectedFoci.length) {
+          const preset = SPORTS[state.sportId].scoutDefaultPreset || [SPORTS[state.sportId].scoutFoci[0].id];
+          sc.selectedFoci = [...preset];
+          sc.activeFocusId = preset[0];
+        }
       }
 
       hideAllViews();
@@ -2956,7 +3285,9 @@
     }
 
     function recordScoutTap(kind) {
-      curScout().log.push(kind);
+      const sc = curScout();
+      const focusId = sc.selectedFoci.includes(sc.activeFocusId) ? sc.activeFocusId : sc.selectedFoci[0];
+      sc.log.push({ kind, focusId });
       save();
       renderScout();
     }
@@ -2970,14 +3301,41 @@
     }
 
     function resetScout() {
-      state.scout[state.sportId] = { player: "", focusIdx: 0, log: [], highlight: "" };
+      const sportId = state.sportId;
+      const prevFoci = [...curScout().selectedFoci];
+      state.scout[sportId] = {
+        ...defaultScoutState(sportId),
+        selectedFoci: prevFoci.length ? prevFoci : defaultScoutState(sportId).selectedFoci,
+        activeFocusId: prevFoci[0] || defaultScoutState(sportId).activeFocusId
+      };
       save();
-      goDetails(state.sportId);
+      goDetails(sportId);
+    }
+
+    function copyScoutFeedback() {
+      const sp = SPORTS[state.sportId];
+      const sc = curScout();
+      const playerName = sc.player.trim() || "Scout";
+      const lines = [
+        `SCOUT-FEEDBACK — ${sp.name.toUpperCase()} (${playerName})`,
+        ...sc.selectedFoci.map((id) => {
+          const f = getScoutFocusById(state.sportId, id);
+          const pos = sc.log.filter((x) => x.focusId === id && x.kind === "pos").length;
+          const neg = sc.log.filter((x) => x.focusId === id && x.kind === "neg").length;
+          return `- ${f.title} [${f.label}]: +${pos} / -${neg}`;
+        }),
+        `Einzelaktion: ${sc.highlight || "—"}`
+      ];
+      navigator.clipboard?.writeText(lines.join("\n")).catch(() => {});
     }
 
     function renderScout() {
       const sp = SPORTS[state.sportId];
       const sc = curScout();
+      const selectedIds = sc.selectedFoci.length ? sc.selectedFoci : [sp.scoutFoci[0].id];
+      const activeFocusId = selectedIds.includes(sc.activeFocusId) ? sc.activeFocusId : selectedIds[0];
+      sc.activeFocusId = activeFocusId;
+      const activeFocus = getScoutFocusById(state.sportId, activeFocusId);
       const playerName = sc.player.trim() || "Scout";
 
       document.getElementById("scoutHeaderTag").textContent = playerName;
@@ -2987,39 +3345,72 @@
 
       const strip = document.getElementById("scoutFocusStrip");
       strip.innerHTML = "";
-      sp.scoutFoci.forEach((f, idx) => {
+      selectedIds.forEach((id) => {
+        const f = getScoutFocusById(state.sportId, id);
+        const pos = sc.log.filter((x) => x.focusId === id && x.kind === "pos").length;
+        const neg = sc.log.filter((x) => x.focusId === id && x.kind === "neg").length;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "scout-focus-pill" + (sc.focusIdx === idx ? " active" : "");
-        btn.textContent = f.label;
+        btn.className = "scout-focus-pill" + (id === activeFocusId ? " active" : "");
+        btn.innerHTML = `<span>${f.label}</span><span class="scout-pill-score">+${pos}/–${neg}</span>`;
         btn.addEventListener("click", () => {
-          sc.focusIdx = idx;
+          sc.activeFocusId = id;
           save();
           renderScout();
         });
         strip.appendChild(btn);
       });
 
-      const posCount = sc.log.filter((x) => x === "pos").length;
-      const negCount = sc.log.filter((x) => x === "neg").length;
+      const posCount = sc.log.filter((x) => x.kind === "pos").length;
+      const negCount = sc.log.filter((x) => x.kind === "neg").length;
       document.getElementById("scoutPosCount").textContent = String(posCount);
       document.getElementById("scoutNegCount").textContent = String(negCount);
+      document.getElementById("scoutPosSub").textContent = `${activeFocus.label}: sauber gezeigt`;
+      document.getElementById("scoutNegSub").textContent = activeFocus.type === "avoid" ? "Trotzdem passiert" : "Passiv / zu hektisch";
       document.getElementById("scoutStarSub").textContent = sc.highlight ? `Notiert: «${sc.highlight}»` : "Antippen für 1-Satz-Notiz";
 
       const last = sc.log[sc.log.length - 1];
-      document.getElementById("scoutLastInfo").innerHTML = last
-        ? `Letzter Tap: <strong>${last === "pos" ? "Stark umgesetzt (+)" : "Chance verpasst (–)"}</strong>`
-        : "Fokus antippen und beobachten.";
+      if (last) {
+        const lf = getScoutFocusById(state.sportId, last.focusId);
+        document.getElementById("scoutLastInfo").innerHTML = `Letzter Tap: <strong>${lf.label} · ${last.kind === "pos" ? "Stark (+)" : "Verpasst (–)"}</strong>`;
+      } else {
+        document.getElementById("scoutLastInfo").textContent = `Fokus aktiv: ${activeFocus.title}`;
+      }
       document.getElementById("btnScoutUndo").disabled = sc.log.length === 0;
 
-      const activeFocus = sp.scoutFoci[sc.focusIdx] || sp.scoutFoci[0];
       document.getElementById("scoutFbPlayer").textContent = playerName;
-      document.getElementById("scoutFbFocus").textContent = `Fokus: ${activeFocus.label}`;
+      document.getElementById("scoutFbFocus").textContent = `${selectedIds.length} gewählte Kompetenzen`;
       document.getElementById("scoutFbRatio").textContent = `${posCount}× stark · ${negCount}× verpasst`;
+
+      const matrix = document.getElementById("scoutMatrix");
+      matrix.innerHTML = "";
+      let worstFocus = activeFocus;
+      let worstNeg = -1;
+
+      selectedIds.forEach((id) => {
+        const f = getScoutFocusById(state.sportId, id);
+        const pos = sc.log.filter((x) => x.focusId === id && x.kind === "pos").length;
+        const neg = sc.log.filter((x) => x.focusId === id && x.kind === "neg").length;
+        if (neg > worstNeg) {
+          worstNeg = neg;
+          worstFocus = f;
+        }
+        const row = document.createElement("div");
+        row.className = "scout-matrix-row";
+        row.innerHTML = `
+          <div>
+            <div class="scout-matrix-title">${f.title}</div>
+            <div class="scout-matrix-sub">${f.area} · ${f.typeLabel}</div>
+          </div>
+          <span class="tag">+${pos} · –${neg}</span>
+        `;
+        matrix.appendChild(row);
+      });
+
       document.getElementById("scoutFbHighlight").textContent = sc.highlight
         ? `«${sc.highlight}»`
-        : (posCount > 0 ? `${posCount}-mal den Fokus «${activeFocus.label}» stark umgesetzt.` : "Noch keine Einzelaktion notiert.");
-      document.getElementById("scoutFbTip").textContent = activeFocus.tip;
+        : (posCount > 0 ? `${posCount}-mal starke Umsetzungen im Fokus «${activeFocus.label}».` : "Noch keine Einzelaktion notiert.");
+      document.getElementById("scoutFbTip").textContent = `${worstFocus.label}: ${worstFocus.tip}`;
     }
 
     /* ================= EVENTS ================= */
@@ -3089,6 +3480,7 @@
     document.getElementById("btnScoutUndo").addEventListener("click", undoScoutTap);
     document.getElementById("btnScoutReset").addEventListener("click", resetScout);
     document.getElementById("btnScoutReset2").addEventListener("click", resetScout);
+    document.getElementById("btnScoutCopy").addEventListener("click", copyScoutFeedback);
     document.getElementById("btnScoutStar").addEventListener("click", () => {
       document.getElementById("scoutStarInput").value = curScout().highlight || "";
       document.getElementById("scoutModal").classList.remove("hidden");
