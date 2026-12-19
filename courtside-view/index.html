@@ -150,9 +150,13 @@
     }
 
     .btn-danger {
-      color: #fca5a5;
-      border-color: var(--miss-border);
-      background: var(--miss-bg);
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.58);
+      background: rgba(185, 28, 28, 0.34);
+    }
+
+    .btn-danger:active {
+      background: rgba(220, 38, 38, 0.5);
     }
 
     /* 1. Landing View (4 Pillars only) */
@@ -404,10 +408,16 @@
       overflow-y: auto;
     }
 
-    .start-cta {
-      width: 100%;
-      height: 44px;
+    .details-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
+    }
+
+    .start-cta {
+      flex: 1;
+      height: 44px;
       background: var(--accent);
       color: #fff;
       border: none;
@@ -420,6 +430,15 @@
 
     .start-cta:active {
       opacity: 0.88;
+    }
+
+    .details-reset-btn {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .top-sport-icon {
@@ -1305,7 +1324,10 @@
 
     <div class="details-screen">
       <div id="detailsBody" style="display:flex; flex-direction:column; gap:8px; flex:1;"></div>
-      <button type="button" class="start-cta" id="btnStartFromDetails">Starten</button>
+      <div class="details-footer">
+        <button type="button" class="start-cta" id="btnStartFromDetails">Starten</button>
+        <button type="button" class="btn btn-danger details-reset-btn" id="btnDetailsReset">Reset</button>
+      </div>
     </div>
   </div>
 
@@ -2019,7 +2041,7 @@
         const box1 = document.createElement("div");
         box1.className = "step-box";
         box1.innerHTML = `
-          <div class="step-label">Teamname / Gruppe</div>
+          <div class="step-label">Teamname</div>
           <input type="text" class="detail-input" id="detailCoachTeamInput" value="${escapeAttr(c.teamName)}" placeholder="z. B. Team Blau oder Klasse GIBS" />
         `;
         body.appendChild(box1);
@@ -2060,7 +2082,7 @@
         const box = document.createElement("div");
         box.className = "step-box";
         box.innerHTML = `
-          <div class="step-label">Spiel- / Matchtitel (optional)</div>
+          <div class="step-label">Matchtitel (optional)</div>
           <input type="text" class="detail-input" id="detailRepMatchInput" value="${escapeAttr(r.matchName)}" placeholder="z. B. Halbfinale · Halle 1" />
         `;
         body.appendChild(box);
@@ -2103,6 +2125,24 @@
           sg.appendChild(b);
         });
       }
+    }
+
+    function resetDetailsForCurrentMode() {
+      const sportId = state.sportId;
+      if (state.pillar === "analyse") {
+        state.teamCount = 2;
+        state.teamNames = { A: "", B: "", C: "", D: "" };
+        state.activeTeam = "A";
+        state.events[sportId] = [];
+      } else if (state.pillar === "coach") {
+        state.coach[sportId] = { teamName: "", foci: [], ampel: "", note: "" };
+      } else if (state.pillar === "reporter") {
+        state.reporter[sportId] = { matchName: "", entries: {}, mvpId: null };
+      } else if (state.pillar === "scout") {
+        state.scout[sportId] = { player: "", focusIdx: 0, log: [], highlight: "" };
+      }
+      save();
+      goDetails(sportId);
     }
 
     function launchPillarFromDetails() {
@@ -2646,6 +2686,7 @@
     document.querySelectorAll(".btnBackToSport").forEach((btn) => btn.addEventListener("click", () => goSportSelect(state.pillar)));
     document.querySelectorAll(".btnBackToDetails").forEach((btn) => btn.addEventListener("click", () => goDetails(state.sportId)));
     document.getElementById("btnStartFromDetails").addEventListener("click", launchPillarFromDetails);
+    document.getElementById("btnDetailsReset").addEventListener("click", resetDetailsForCurrentMode);
 
     // Analyst
     document.getElementById("tabRecord").addEventListener("click", () => setViewTab("record"));
