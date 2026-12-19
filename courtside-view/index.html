@@ -392,12 +392,43 @@
       border-color: rgba(239, 68, 68, 0.78);
     }
 
-    .coach-detail-grid {
+    .coach-groups-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .coach-group-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
       gap: 6px;
-      max-height: 300px;
-      overflow-y: auto;
+    }
+
+    .coach-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .coach-group-title.off {
+      color: #93c5fd;
+    }
+
+    .coach-group-title.def {
+      color: #6ee7b7;
+    }
+
+    .coach-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
     }
 
     .details-footer {
@@ -743,50 +774,100 @@
       margin: 0 auto;
     }
 
-    .coach-grid {
+    .coach-counters-grid {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px;
       overflow-y: auto;
+      align-content: start;
     }
 
-    .focus-card {
+    .coach-counter-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 9px;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
+      border-radius: 8px;
+      padding: 9px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 144px;
+    }
+
+    .coach-counter-head {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .focus-card.selected {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--hit);
-      color: #fff;
+    .coach-counter-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
     }
 
-    .focus-badge {
+    .coach-group-badge {
       font-size: 10px;
+      font-weight: 800;
       padding: 2px 6px;
       border-radius: 4px;
       background: var(--surface-2);
-      color: var(--muted);
+      border: 1px solid var(--border);
       flex-shrink: 0;
+      text-transform: uppercase;
     }
 
-    .focus-card.selected .focus-badge {
-      background: var(--hit);
-      color: #052e16;
+    .coach-group-badge.off {
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .coach-group-badge.def {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .coach-violation-tap {
+      width: 100%;
+      min-height: 62px;
+      border-radius: 7px;
+      border: 1.5px solid var(--miss-border);
+      background: var(--miss-bg);
+      color: #fca5a5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .coach-violation-tap:active {
+      transform: scale(0.985);
+    }
+
+    .coach-violation-num {
+      font-size: 28px;
       font-weight: 800;
+      color: #fff;
+    }
+
+    .coach-violation-cta {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .coach-counter-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .coach-plenum-box {
@@ -820,7 +901,11 @@
     .active-focus-item {
       font-size: 13px;
       font-weight: 700;
-      margin: 2px 0;
+      margin: 4px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .ampel-row {
@@ -1235,6 +1320,12 @@
       gap: 6px;
       margin-top: 2px;
     }
+
+    @media (max-width: 720px) {
+      .coach-groups-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1389,24 +1480,30 @@
         <span class="tag" id="coachTeamTag">Coach</span>
       </div>
       <div class="bar-group">
-        <button type="button" class="btn btn-active" id="tabCoachFocus">1. Team-Fokus</button>
+        <button type="button" class="btn btn-active" id="tabCoachRecord">1. Erfassen</button>
         <button type="button" class="btn" id="tabCoachPlenum">2. Pause &amp; Plenum</button>
       </div>
     </div>
 
     <div class="coach-screen">
-      <div id="coachFocusPane" style="flex:1; display:flex; flex-direction:column; gap:5px; min-height:0;">
-        <div class="step-box" style="display:flex; justify-content:space-between; align-items:center; flex-direction:row;">
-          <span class="step-label" style="margin:0;">Wähle 1 bis 2 einfache Team-Foki</span>
-          <span class="tag" id="coachFocusCountTag">0 / 2 gewählt</span>
+      <div id="coachRecordPane" style="flex:1; display:flex; flex-direction:column; gap:6px; min-height:0;">
+        <div class="step-box" style="display:flex; justify-content:space-between; align-items:center; flex-direction:row; padding:7px 10px;">
+          <span class="step-label" style="margin:0;">Verstösse gegen gewählte Taktikelemente (Tap = +1)</span>
+          <span class="tag" id="coachFocusCountTag">0 Elemente</span>
         </div>
-        <div class="coach-grid" id="coachFocusGrid"></div>
+        <div class="coach-counters-grid" id="coachCountersGrid"></div>
+        <div class="bottom-strip">
+          <span id="coachLastViolationInfo">Bereit zum Zählen.</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-danger" id="btnCoachCountersReset">Zähler Reset</button>
+          </div>
+        </div>
       </div>
 
       <div id="coachPlenumPane" class="coach-plenum-box hidden">
         <div class="active-focus-banner">
-          <h4>Unser aktiver Team-Fokus</h4>
-          <div id="coachActiveFociList">Noch kein Team-Fokus gewählt.</div>
+          <h4>Gewählte Taktikelemente &amp; Verstösse</h4>
+          <div id="coachActiveFociList">Noch keine Taktikelemente gewählt.</div>
         </div>
 
         <div>
@@ -1424,7 +1521,7 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-          <span style="font-size:11px; color:var(--muted);">Plenum: 1. Fokus nennen · 2. Sagen, was gut klappte · 3. Nächsten Schritt festhalten.</span>
+          <span style="font-size:11px; color:var(--muted);">Plenum: 1. Elemente nennen · 2. Verstösse einordnen · 3. Nächsten Schritt festhalten.</span>
           <button type="button" class="btn btn-danger" id="btnCoachReset">Reset</button>
         </div>
       </div>
@@ -1640,15 +1737,29 @@
           { id: "pass_quality", label: "Passqualität" },
           { id: "violation", label: "Regelverstoss" }
         ],
-        coachFoci: [
-          "Keine riskanten Pässe spielen!",
-          "Erst schauen, dann passen!",
-          "Näher zum Korb gehen statt Notwürfe!",
-          "Nach jedem Wurf gehen alle zum Rebound!",
-          "Alle bleiben in Bewegung und bieten sich an!",
-          "Nach Ballverlust rennen alle sofort zurück!",
-          "Auf den Füssen bleiben, nicht hochspringen!",
-          "Tempo rausnehmen, wenn es hektisch wird!"
+        coachGroups: [
+          {
+            key: "off",
+            label: "Offensive",
+            items: [
+              "Keine riskanten Pässe spielen!",
+              "Keine unnötigen Dribbelläufe mit Gegnerkontakt!",
+              "Keine Würfe von aussen!",
+              "Keine überhasteten Würfe ohne Balance!",
+              "Keine Bälle mit einer Hand annehmen!"
+            ]
+          },
+          {
+            key: "def",
+            label: "Defensive",
+            items: [
+              "Nach Ballverlust nicht vorne stehen bleiben!",
+              "Keine freien Würfe zulassen!",
+              "Keine Gegner ungedeckt lassen!",
+              "Keine Offensivrebounds des Gegners zulassen!",
+              "Kein Pressing über das ganze Feld!"
+            ]
+          }
         ],
         reporterAwards: [
           { id: "play", title: "Bester Spielzug", hint: "z. B. 3 direkte Pässe zum Korbleger" },
@@ -1841,7 +1952,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v6";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v8";
 
     const state = {
       pillar: "analyse",
@@ -1851,11 +1962,11 @@
       activeActionType: "shot",
       events: { basketball: [], frisbee: [], tchoukball: [], unihockey: [], volleyball: [] },
       coach: {
-        basketball: { color: "blue", foci: [], ampel: "", note: "" },
-        frisbee: { color: "blue", foci: [], ampel: "", note: "" },
-        tchoukball: { color: "blue", foci: [], ampel: "", note: "" },
-        unihockey: { color: "blue", foci: [], ampel: "", note: "" },
-        volleyball: { color: "blue", foci: [], ampel: "", note: "" }
+        basketball: { color: "blue", foci: [], violations: {}, ampel: "", note: "" },
+        frisbee: { color: "blue", foci: [], violations: {}, ampel: "", note: "" },
+        tchoukball: { color: "blue", foci: [], violations: {}, ampel: "", note: "" },
+        unihockey: { color: "blue", foci: [], violations: {}, ampel: "", note: "" },
+        volleyball: { color: "blue", foci: [], violations: {}, ampel: "", note: "" }
       },
       reporter: {
         basketball: { teams: ["blue", "red"], entries: {}, mvpId: null },
@@ -1921,7 +2032,9 @@
         if (d.coach) Object.keys(SPORTS).forEach((k) => {
           if (d.coach[k]) {
             const color = isValidColorId(d.coach[k].color) ? d.coach[k].color : "blue";
-            state.coach[k] = { ...state.coach[k], ...d.coach[k], color };
+            const violations = (d.coach[k].violations && typeof d.coach[k].violations === "object") ? d.coach[k].violations : {};
+            const foci = Array.isArray(d.coach[k].foci) ? d.coach[k].foci : [];
+            state.coach[k] = { ...state.coach[k], ...d.coach[k], color, foci, violations };
           }
         });
         if (d.reporter) Object.keys(SPORTS).forEach((k) => {
@@ -1965,7 +2078,10 @@
     }
 
     function curCoach() {
-      return state.coach[state.sportId];
+      const c = state.coach[state.sportId];
+      if (!c.violations || typeof c.violations !== "object") c.violations = {};
+      if (!Array.isArray(c.foci)) c.foci = [];
+      return c;
     }
 
     function curReporter() {
@@ -1974,6 +2090,16 @@
 
     function curScout() {
       return state.scout[state.sportId];
+    }
+
+    function getCoachGroupMeta(sportId, focusText) {
+      const sp = SPORTS[sportId];
+      if (Array.isArray(sp.coachGroups)) {
+        for (const grp of sp.coachGroups) {
+          if (grp.items.includes(focusText)) return { key: grp.key, label: grp.label };
+        }
+      }
+      return { key: "", label: "" };
     }
 
     function hideAllViews() {
@@ -1995,6 +2121,16 @@
         if (list.length > 1) list.splice(idx, 1);
       } else if (list.length < MAX_TEAM_COLORS) {
         list.push(colorId);
+      }
+    }
+
+    function toggleCoachFocusUnlimited(c, focusText) {
+      const idx = c.foci.indexOf(focusText);
+      if (idx >= 0) {
+        c.foci.splice(idx, 1);
+      } else {
+        c.foci.push(focusText);
+        if (typeof c.violations[focusText] !== "number") c.violations[focusText] = 0;
       }
     }
 
@@ -2112,30 +2248,62 @@
         const box2 = document.createElement("div");
         box2.className = "step-box";
         box2.innerHTML = `
-          <div class="step-label">Start-Fokus (max. 2 wählen)</div>
-          <div class="coach-detail-grid" id="detailCoachFociGrid"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="step-label">Taktikelemente für Verstoss-Zähler (beliebig viele)</span>
+            <span class="tag">${c.foci.length} gewählt</span>
+          </div>
+          <div id="detailCoachFociWrap"></div>
         `;
         body.appendChild(box2);
-        const fg = box2.querySelector("#detailCoachFociGrid");
-        sp.coachFoci.forEach((f) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "pick-btn" + (c.foci.includes(f) ? " active" : "");
-          b.style.justifyContent = "flex-start";
-          b.style.textAlign = "left";
-          b.textContent = f;
-          b.addEventListener("click", () => {
-            const idx = c.foci.indexOf(f);
-            if (idx >= 0) c.foci.splice(idx, 1);
-            else {
-              if (c.foci.length >= 2) c.foci.shift();
-              c.foci.push(f);
-            }
-            save();
-            goDetails(sportId);
+
+        const wrap = box2.querySelector("#detailCoachFociWrap");
+        if (Array.isArray(sp.coachGroups)) {
+          const groupsGrid = document.createElement("div");
+          groupsGrid.className = "coach-groups-grid";
+
+          sp.coachGroups.forEach((grp) => {
+            const card = document.createElement("div");
+            card.className = "coach-group-card";
+            card.innerHTML = `<div class="coach-group-title ${grp.key}">${grp.label}</div><div class="coach-detail-grid"></div>`;
+            const list = card.querySelector(".coach-detail-grid");
+
+            grp.items.forEach((f) => {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "pick-btn" + (c.foci.includes(f) ? " active" : "");
+              b.style.justifyContent = "flex-start";
+              b.style.textAlign = "left";
+              b.textContent = f;
+              b.addEventListener("click", () => {
+                toggleCoachFocusUnlimited(c, f);
+                save();
+                goDetails(sportId);
+              });
+              list.appendChild(b);
+            });
+            groupsGrid.appendChild(card);
           });
-          fg.appendChild(b);
-        });
+          wrap.appendChild(groupsGrid);
+        } else {
+          const list = document.createElement("div");
+          list.className = "coach-detail-grid";
+          list.style.gridTemplateColumns = "repeat(2, 1fr)";
+          (sp.coachFoci || []).forEach((f) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "pick-btn" + (c.foci.includes(f) ? " active" : "");
+            b.style.justifyContent = "flex-start";
+            b.style.textAlign = "left";
+            b.textContent = f;
+            b.addEventListener("click", () => {
+              toggleCoachFocusUnlimited(c, f);
+              save();
+              goDetails(sportId);
+            });
+            list.appendChild(b);
+          });
+          wrap.appendChild(list);
+        }
       } else if (state.pillar === "reporter") {
         const rep = curReporter();
         const selected = sanitizeColorList(rep.teams, ["blue", "red"]);
@@ -2186,7 +2354,7 @@
         box2.className = "step-box";
         box2.innerHTML = `
           <div class="step-label">Beobachtungs-Fokus</div>
-          <div class="coach-detail-grid" id="detailScoutFociGrid"></div>
+          <div class="coach-detail-grid" style="grid-template-columns:repeat(2,1fr);" id="detailScoutFociGrid"></div>
         `;
         body.appendChild(box2);
         const sg = box2.querySelector("#detailScoutFociGrid");
@@ -2213,7 +2381,7 @@
         state.activeTeam = "blue";
         state.events[sportId] = [];
       } else if (state.pillar === "coach") {
-        state.coach[sportId] = { color: "blue", foci: [], ampel: "", note: "" };
+        state.coach[sportId] = { color: "blue", foci: [], violations: {}, ampel: "", note: "" };
       } else if (state.pillar === "reporter") {
         state.reporter[sportId] = { teams: ["blue", "red"], entries: {}, mvpId: null };
       } else if (state.pillar === "scout") {
@@ -2244,7 +2412,7 @@
         const c = curCoach();
         document.getElementById("coachView").classList.remove("hidden");
         document.getElementById("coachTeamTag").innerHTML = `${colorDotHtml(c.color)}<span>${getTeamLabel(c.color)}</span>`;
-        setCoachTab("focus");
+        setCoachTab("record");
         renderCoach();
       } else if (state.pillar === "reporter") {
         const repTeams = sanitizeColorList(curReporter().teams, ["blue", "red"]);
@@ -2501,49 +2669,69 @@
 
     /* ================= COACH ================= */
     function setCoachTab(tab) {
-      const isFocus = tab === "focus";
-      document.getElementById("tabCoachFocus").classList.toggle("btn-active", isFocus);
-      document.getElementById("tabCoachPlenum").classList.toggle("btn-active", !isFocus);
-      document.getElementById("coachFocusPane").classList.toggle("hidden", !isFocus);
-      document.getElementById("coachPlenumPane").classList.toggle("hidden", isFocus);
+      const isRecord = tab === "record";
+      document.getElementById("tabCoachRecord").classList.toggle("btn-active", isRecord);
+      document.getElementById("tabCoachPlenum").classList.toggle("btn-active", !isRecord);
+      document.getElementById("coachRecordPane").classList.toggle("hidden", !isRecord);
+      document.getElementById("coachPlenumPane").classList.toggle("hidden", isRecord);
       renderCoach();
     }
 
-    function toggleCoachFocus(text) {
+    function addCoachViolation(focusText, delta) {
       const c = curCoach();
-      const idx = c.foci.indexOf(text);
-      if (idx >= 0) c.foci.splice(idx, 1);
-      else {
-        if (c.foci.length >= 2) c.foci.shift();
-        c.foci.push(text);
-      }
+      const curVal = Number(c.violations[focusText] || 0);
+      const nextVal = Math.max(0, curVal + delta);
+      c.violations[focusText] = nextVal;
       save();
       renderCoach();
+      document.getElementById("coachLastViolationInfo").innerHTML = delta > 0
+        ? `Verstoss gezählt: <strong>${focusText}</strong> (Total: ${nextVal})`
+        : `Korrigiert: <strong>${focusText}</strong> (Total: ${nextVal})`;
     }
 
     function renderCoach() {
-      const sp = SPORTS[state.sportId];
       const c = curCoach();
+      document.getElementById("coachFocusCountTag").textContent = `${c.foci.length} ${c.foci.length === 1 ? "Element" : "Elemente"}`;
 
-      document.getElementById("coachFocusCountTag").textContent = `${c.foci.length} / 2 gewählt`;
-      const grid = document.getElementById("coachFocusGrid");
+      const grid = document.getElementById("coachCountersGrid");
       grid.innerHTML = "";
 
-      sp.coachFoci.forEach((f) => {
-        const selIdx = c.foci.indexOf(f);
-        const isSel = selIdx >= 0;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "focus-card" + (isSel ? " selected" : "");
-        btn.innerHTML = `<span>${f}</span><span class="focus-badge">${isSel ? "Fokus " + (selIdx + 1) : "+"}</span>`;
-        btn.addEventListener("click", () => toggleCoachFocus(f));
-        grid.appendChild(btn);
-      });
+      if (!c.foci.length) {
+        grid.innerHTML = `<div class="summary-bar" style="grid-column:1/-1;">Keine Taktikelemente gewählt. Gehe auf «Zurück», um unter Details festlegen Elemente auszuwählen.</div>`;
+      } else {
+        c.foci.forEach((f) => {
+          const count = Number(c.violations[f] || 0);
+          const grp = getCoachGroupMeta(state.sportId, f);
+          const card = document.createElement("div");
+          card.className = "coach-counter-card";
+          card.innerHTML = `
+            <div class="coach-counter-head">
+              <div class="coach-counter-title">${f}</div>
+              ${grp.label ? `<span class="coach-group-badge ${grp.key}">${grp.label}</span>` : ""}
+            </div>
+            <button type="button" class="coach-violation-tap">
+              <span class="coach-violation-num">${count}</span>
+              <span class="coach-violation-cta">+1 Verstoss</span>
+            </button>
+            <div class="coach-counter-foot">
+              <span style="font-size:11px; color:var(--muted);">Tap auf Fläche zählt +1</span>
+              <button type="button" class="btn" ${count === 0 ? "disabled" : ""}>– 1</button>
+            </div>
+          `;
+          card.querySelector(".coach-violation-tap").addEventListener("click", () => addCoachViolation(f, 1));
+          card.querySelector(".coach-counter-foot button").addEventListener("click", () => addCoachViolation(f, -1));
+          grid.appendChild(card);
+        });
+      }
 
       const listEl = document.getElementById("coachActiveFociList");
       listEl.innerHTML = !c.foci.length
-        ? `<span style="color:var(--muted);">Noch kein Team-Fokus gewählt.</span>`
-        : c.foci.map((f, i) => `<div class="active-focus-item">${i + 1}. ${f}</div>`).join("");
+        ? `<span style="color:var(--muted);">Noch keine Taktikelemente gewählt.</span>`
+        : c.foci.map((f, i) => {
+          const cnt = Number(c.violations[f] || 0);
+          const grp = getCoachGroupMeta(state.sportId, f);
+          return `<div class="active-focus-item"><span>${i + 1}. ${f}${grp.label ? ` <em style="color:var(--muted);font-style:normal;font-size:11px;">(${grp.label})</em>` : ""}</span><span class="tag" style="color:#fca5a5; border-color:var(--miss-border);">${cnt} ${cnt === 1 ? "Verstoss" : "Verstösse"}</span></div>`;
+        }).join("");
 
       document.getElementById("ampelGreen").className = "ampel-btn" + (c.ampel === "green" ? " active-g" : "");
       document.getElementById("ampelYellow").className = "ampel-btn" + (c.ampel === "yellow" ? " active-y" : "");
@@ -2819,14 +3007,21 @@
     });
 
     // Coach
-    document.getElementById("tabCoachFocus").addEventListener("click", () => setCoachTab("focus"));
+    document.getElementById("tabCoachRecord").addEventListener("click", () => setCoachTab("record"));
     document.getElementById("tabCoachPlenum").addEventListener("click", () => setCoachTab("plenum"));
+    document.getElementById("btnCoachCountersReset").addEventListener("click", () => {
+      const c = curCoach();
+      c.foci.forEach((f) => { c.violations[f] = 0; });
+      save();
+      renderCoach();
+      document.getElementById("coachLastViolationInfo").textContent = "Alle Verstoss-Zähler auf 0 gesetzt.";
+    });
     document.getElementById("ampelGreen").addEventListener("click", () => { curCoach().ampel = "green"; save(); renderCoach(); });
     document.getElementById("ampelYellow").addEventListener("click", () => { curCoach().ampel = "yellow"; save(); renderCoach(); });
     document.getElementById("ampelRed").addEventListener("click", () => { curCoach().ampel = "red"; save(); renderCoach(); });
     document.getElementById("coachNoteInput").addEventListener("input", (e) => { curCoach().note = e.target.value; save(); });
     document.getElementById("btnCoachReset").addEventListener("click", () => {
-      state.coach[state.sportId] = { color: curCoach().color || "blue", foci: [], ampel: "", note: "" };
+      state.coach[state.sportId] = { color: curCoach().color || "blue", foci: [], violations: {}, ampel: "", note: "" };
       save();
       renderCoach();
     });
