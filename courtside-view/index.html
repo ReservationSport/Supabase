@@ -263,10 +263,48 @@
       padding: 10px;
     }
 
+    .sport-card-btn.mode-analyse {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.16), var(--surface));
+    }
+
+    .sport-card-btn.mode-coach {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), var(--surface));
+    }
+
+    .sport-card-btn.mode-reporter {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), var(--surface));
+    }
+
+    .sport-card-btn.mode-scout {
+      border-color: var(--scout-border);
+      background: linear-gradient(180deg, var(--scout-bg), var(--surface));
+    }
+
     .sport-card-btn:active {
       transform: scale(0.985);
+    }
+
+    .sport-card-btn.mode-analyse:active {
       border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.18);
+      background: rgba(59, 130, 246, 0.24);
+    }
+
+    .sport-card-btn.mode-coach:active {
+      border-color: var(--hit);
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    .sport-card-btn.mode-reporter:active {
+      border-color: var(--to);
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    .sport-card-btn.mode-scout:active {
+      border-color: var(--scout);
+      background: rgba(168, 85, 247, 0.24);
     }
 
     .sport-card-icon {
@@ -1891,7 +1929,7 @@
       Object.values(SPORTS).forEach((sp) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "sport-card-btn";
+        btn.className = `sport-card-btn mode-${pillar}`;
         btn.innerHTML = `${ICONS[sp.id] || ""}<span>${sp.name}</span>`;
         btn.addEventListener("click", () => goDetails(sp.id));
         grid.appendChild(btn);
