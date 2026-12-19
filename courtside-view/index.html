@@ -1822,7 +1822,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v3";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v4";
 
     const state = {
       pillar: "analyse",
@@ -1831,7 +1831,6 @@
       teamNames: { A: "", B: "", C: "", D: "" },
       activeTeam: "A",
       activeActionType: "shot",
-      matchLabel: "",
       events: { basketball: [], frisbee: [], tchoukball: [], unihockey: [], volleyball: [] },
       coach: {
         basketball: { teamName: "", foci: [], ampel: "", note: "" },
@@ -1879,7 +1878,6 @@
             if (typeof d.teamNames[k] === "string") state.teamNames[k] = d.teamNames[k];
           });
         }
-        if (typeof d.matchLabel === "string") state.matchLabel = d.matchLabel;
         if (d.events) Object.keys(SPORTS).forEach((k) => { if (Array.isArray(d.events[k])) state.events[k] = d.events[k]; });
         if (d.coach) Object.keys(SPORTS).forEach((k) => { if (d.coach[k]) state.coach[k] = { ...state.coach[k], ...d.coach[k] }; });
         if (d.reporter) Object.keys(SPORTS).forEach((k) => { if (d.reporter[k]) state.reporter[k] = { ...state.reporter[k], ...d.reporter[k] }; });
@@ -1894,7 +1892,6 @@
           sportId: state.sportId,
           teamCount: state.teamCount,
           teamNames: state.teamNames,
-          matchLabel: state.matchLabel,
           events: state.events,
           coach: state.coach,
           reporter: state.reporter,
@@ -2016,18 +2013,6 @@
             save();
           });
           namesGrid.appendChild(inp);
-        });
-
-        const nameBox = document.createElement("div");
-        nameBox.className = "step-box";
-        nameBox.innerHTML = `
-          <div class="step-label">Spiel- / Gruppenbezeichnung (optional)</div>
-          <input type="text" class="detail-input" id="detailMatchInput" value="${escapeAttr(state.matchLabel)}" placeholder="z. B. Gruppe A · Blockspiel" />
-        `;
-        body.appendChild(nameBox);
-        nameBox.querySelector("#detailMatchInput").addEventListener("input", (e) => {
-          state.matchLabel = e.target.value;
-          save();
         });
       } else if (state.pillar === "coach") {
         const c = curCoach();
@@ -2334,10 +2319,9 @@
 
       const metrics = keys.map((k) => metricsFor(k, getTeamName(k)));
       const hasAny = metrics.some((m) => m.total > 0);
-      const headerPrefix = state.matchLabel ? `${state.matchLabel} · ` : "";
       sum.textContent = !hasAny
-        ? `${headerPrefix}Noch keine Daten erfasst.`
-        : `${headerPrefix}${sp.name} · ` + metrics.map((m) => `${m.title}: ${m.shotPct}% ${m.shotMetricLabel} (${m.tosCount} TO)`).join(" · ");
+        ? "Noch keine Daten erfasst."
+        : `${sp.name} · ` + metrics.map((m) => `${m.title}: ${m.shotPct}% ${m.shotMetricLabel} (${m.tosCount} TO)`).join(" · ");
 
       metrics.forEach((m) => grid.appendChild(makeStatCard(m)));
     }
@@ -2370,7 +2354,7 @@
       ].join("\n");
 
       const body = keys.map((k) => fmt(metricsFor(k, getTeamName(k)))).join("\n\n");
-      const text = `COURTSIDE-VIEW — ${sp.name.toUpperCase()}${state.matchLabel ? " · " + state.matchLabel : ""}\n\n${body}`;
+      const text = `COURTSIDE-VIEW — ${sp.name.toUpperCase()}\n\n${body}`;
       navigator.clipboard?.writeText(text).catch(() => {});
     }
 
