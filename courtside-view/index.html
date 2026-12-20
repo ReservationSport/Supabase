@@ -1998,10 +1998,14 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Verrückter Winkel am Frame" }
         ],
         scoutFoci: [
-          { id: "tb_offer", area: "Angriff", title: "Frei anbieten", label: "Anbieten", plural: "Angebote", type: "pos", typeLabel: "Positiv", tip: "Rechtzeitig an den Zonenrand bewegen, damit der Passgeber eine freie Anspielstation hat." },
-          { id: "tb_shot", area: "Angriff", title: "Sauberer Abschluss", label: "Abschluss", plural: "Abschlüsse", type: "pos", typeLabel: "Positiv", tip: "Vor dem Wurf kurz schauen, wo die Abwehr offen steht, und gezielt aufs Netz werfen." },
-          { id: "tb_def", area: "Defensive", title: "Abwehrbereit stehen", label: "Abwehr", plural: "Abwehraktionen", type: "pos", typeLabel: "Positiv", tip: "Sobald der Gegner wirft, tief in die Knie gehen und den Raum abdecken." },
-          { id: "tb_call", area: "Spielkultur", title: "Laut kommunizieren", label: "Ansagen", plural: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Frühzeitig «Ich!» rufen, wenn der Abpraller in deine Zone kommt." }
+          { id: "tb_pass", area: "Angriff", title: "Passspiel — spielt flach, kontrolliert und im 3er-Rhythmus", label: "Passspiel", plural: "Pässe", type: "pos", typeLabel: "Positiv", tip: "Früh anspielen, damit der Ball nicht unnötig in engen Räumen klebt." },
+          { id: "tb_catch", area: "Technik", title: "Ballannahme — sichert den Ball sauber und regelkonform", label: "Ballannahme", plural: "Ballannahmen", type: "pos", typeLabel: "Positiv", tip: "Vor dem Fang kurz abbremsen und den Stand stabilisieren." },
+          { id: "tb_offer", area: "Taktik", title: "Freilaufen — bietet sich aktiv in freien Räumen an", label: "Freilaufen", plural: "Angebote", type: "pos", typeLabel: "Positiv", tip: "Nicht im Schatten des Gegners stehen, sondern aktiv in die Lücke starten." },
+          { id: "tb_shot", area: "Abschluss", title: "Abschluss — wählt Winkel gezielt und trifft ins Netz", label: "Abschluss", plural: "Abschlüsse", type: "pos", typeLabel: "Positiv", tip: "Nicht blind hart werfen – Lücke in der gegnerischen Abwehr suchen." },
+          { id: "tb_rules", area: "Regelwerk", title: "Zonendisziplin — vermeidet Zonen-, Schritt- und Rahmenfehler", label: "Zonendisziplin", plural: "Regelaktionen", type: "avoid", typeLabel: "Vermeiden", tip: "Vor dem Wurf kurz die Linie zur verbotenen Zone checken." },
+          { id: "tb_transition", area: "Umschalten", title: "Umschalten — wechselt nach dem Wurf sofort in die Abwehr", label: "Umschalten", plural: "Umschaltmomente", type: "pos", typeLabel: "Positiv", tip: "Den eigenen Wurf nicht «bewundern», sondern sofort in den Raum zurück." },
+          { id: "tb_def", area: "Defensive", title: "Abwehrverhalten — liest Abpraller und deckt Räume ab", label: "Abwehrverhalten", plural: "Abwehraktionen", type: "pos", typeLabel: "Positiv", tip: "Tief in die Knie gehen und die Schnittstellen zwischen den Mitspielenden schliessen." },
+          { id: "tb_call", area: "Kommunikation", title: "Kommunikation — ruft früh bei Pässen und Rebounds", label: "Kommunikation", plural: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Kurze Kommandos wie «Meiner», «Links» oder «Frame» verhindern Kollisionen." }
         ]
       },
       unihockey: {
@@ -2102,7 +2106,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v14";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v15";
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
