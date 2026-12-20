@@ -1277,34 +1277,101 @@
       align-items: center;
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .scout-matrix {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .scout-matrix-row {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 9px;
+      border-radius: 7px;
+      padding: 9px 11px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
       font-variant-numeric: tabular-nums;
     }
 
+    .scout-matrix-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .scout-matrix-title {
-      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .scout-matrix-headline {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .scout-pct-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .scout-pct-good {
+      background: var(--hit);
+      height: 100%;
+    }
+
+    .scout-pct-ok {
+      background: var(--to);
+      height: 100%;
+    }
+
+    .scout-pct-bad {
+      background: var(--miss);
+      height: 100%;
+    }
+
+    .scout-matrix-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 11px;
       font-weight: 700;
     }
 
-    .scout-matrix-sub {
-      font-size: 10.5px;
-      color: var(--muted);
+    .scout-pct-pill {
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .scout-pct-pill.good {
+      color: #6ee7b7;
+      border-color: var(--hit-border);
+      background: var(--hit-bg);
+    }
+
+    .scout-pct-pill.ok {
+      color: #fcd34d;
+      border-color: var(--to-border);
+      background: var(--to-bg);
+    }
+
+    .scout-pct-pill.bad {
+      color: #fca5a5;
+      border-color: var(--miss-border);
+      background: var(--miss-bg);
     }
 
     .scout-fb-box {
@@ -1686,7 +1753,7 @@
             <div style="font-size:11px; color:var(--muted);" id="scoutFbFocus">Fokus: —</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <span class="tag" id="scoutFbRatio">Gut 0 · OK 0 · Schwach 0</span>
+            <span class="tag" id="scoutFbRatio">0% Gut · 0% OK · 0% Schwach</span>
             <button type="button" class="btn" id="btnScoutCopy">Kopieren</button>
           </div>
         </div>
@@ -1831,19 +1898,19 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball tanzt auf dem Ring und fällt rein" }
         ],
         scoutFoci: [
-          { id: "bb_run", area: "Angriff", title: "Aktiv freilaufen & Lücken nutzen", label: "Freilaufen", type: "pos", typeLabel: "Positiv", tip: "Kurz mit der Hand anzeigen, wohin der Pass soll – dann sehen dich Mitspielende schneller." },
-          { id: "bb_pass", area: "Angriff", title: "Sichere Pässe ohne Risiko", label: "Passsicherheit", type: "pos", typeLabel: "Positiv", tip: "Kurz stoppen, freien Mitspieler ansehen und erst dann passen." },
-          { id: "bb_catch", area: "Angriff", title: "Zweihändige Ballannahme", label: "Ballannahme", type: "pos", typeLabel: "Positiv", tip: "Den Ball aktiv entgegennehmen und mit beiden Händen sichern." },
-          { id: "bb_balance", area: "Angriff", title: "Balance vor dem Wurf", label: "Wurfbalance", type: "pos", typeLabel: "Positiv", tip: "Erst abstoppen und ausrichten, dann werfen – nicht im Fallen." },
-          { id: "bb_no_dribble", area: "Angriff", title: "Unnötige Dribbelläufe vermeiden", label: "Kein Blind-Dribbling", type: "avoid", typeLabel: "Vermeiden", tip: "Kopf hoch: Wenn der erste Verteidiger steht, früh abspielen." },
-          { id: "bb_shot_select", area: "Angriff", title: "Überhastete Distanzwürfe vermeiden", label: "Wurfauswahl", type: "avoid", typeLabel: "Vermeiden", tip: "Bei engem Gegner lieber näher zum Korb ziehen oder weiterpassen." },
-          { id: "bb_switch", area: "Defensive", title: "Sofort zurück nach Ballverlust", label: "Umschalten", type: "pos", typeLabel: "Positiv", tip: "Nach dem Wurf oder Verlust direkt sprinten und den Raum schliessen." },
-          { id: "bb_man_def", area: "Defensive", title: "Gegenspieler nicht aus den Augen verlieren", label: "Mann-Verteidigung", type: "pos", typeLabel: "Positiv", tip: "Körper zwischen Ball und Gegenspieler halten, nicht nur den Ball fixieren." },
-          { id: "bb_boxout", area: "Defensive", title: "Ausboxen beim Rebound", label: "Ausboxen", type: "pos", typeLabel: "Positiv", tip: "Früh Kontakt aufnehmen und mit tiefem Schwerpunkt blocken." },
-          { id: "bb_closeout", area: "Defensive", title: "Keine freien Würfe zulassen", label: "Close-out", type: "pos", typeLabel: "Positiv", tip: "Den letzten Schritt kontrolliert abbremsen, damit kein Foul entsteht." },
-          { id: "bb_no_press", area: "Defensive", title: "Kein Pressing über das ganze Feld", label: "Kein Vollfeld-Druck", type: "avoid", typeLabel: "Vermeiden", tip: "Hinten geordnet formieren statt Kräfte im Alleingang zu verbrauchen." },
-          { id: "bb_call", area: "Spielkultur", title: "Laut & klar kommunizieren", label: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Kurze Kommandos geben («Switch», «Hilfe», «Frei!»), besonders bei Wechseln." },
-          { id: "bb_composure", area: "Spielkultur", title: "Ruhig bleiben nach Fehlern", label: "Fokus halten", type: "pos", typeLabel: "Positiv", tip: "Fehler abhaken, Blick nach vorn und direkt in die nächste Aktion gehen." }
+          { id: "bb_run", area: "Angriff", title: "Aktiv freilaufen & Lücken nutzen", label: "Freilaufen", plural: "Freiläufe", type: "pos", typeLabel: "Positiv", tip: "Kurz mit der Hand anzeigen, wohin der Pass soll – dann sehen dich Mitspielende schneller." },
+          { id: "bb_pass", area: "Angriff", title: "Sichere Pässe ohne Risiko", label: "Passsicherheit", plural: "Pässe", type: "pos", typeLabel: "Positiv", tip: "Kurz stoppen, freien Mitspieler ansehen und erst dann passen." },
+          { id: "bb_catch", area: "Angriff", title: "Zweihändige Ballannahme", label: "Ballannahme", plural: "Ballannahmen", type: "pos", typeLabel: "Positiv", tip: "Den Ball aktiv entgegennehmen und mit beiden Händen sichern." },
+          { id: "bb_balance", area: "Angriff", title: "Balance vor dem Wurf", label: "Wurfbalance", plural: "Würfe", type: "pos", typeLabel: "Positiv", tip: "Erst abstoppen und ausrichten, dann werfen – nicht im Fallen." },
+          { id: "bb_no_dribble", area: "Angriff", title: "Unnötige Dribbelläufe vermeiden", label: "Kein Blind-Dribbling", plural: "Dribblings", type: "avoid", typeLabel: "Vermeiden", tip: "Kopf hoch: Wenn der erste Verteidiger steht, früh abspielen." },
+          { id: "bb_shot_select", area: "Angriff", title: "Überhastete Distanzwürfe vermeiden", label: "Wurfauswahl", plural: "Abschlüsse", type: "avoid", typeLabel: "Vermeiden", tip: "Bei engem Gegner lieber näher zum Korb ziehen oder weiterpassen." },
+          { id: "bb_switch", area: "Defensive", title: "Sofort zurück nach Ballverlust", label: "Umschalten", plural: "Umschaltmomente", type: "pos", typeLabel: "Positiv", tip: "Nach dem Wurf oder Verlust direkt sprinten und den Raum schliessen." },
+          { id: "bb_man_def", area: "Defensive", title: "Gegenspieler nicht aus den Augen verlieren", label: "Mann-Verteidigung", plural: "Verteidigungen", type: "pos", typeLabel: "Positiv", tip: "Körper zwischen Ball und Gegenspieler halten, nicht nur den Ball fixieren." },
+          { id: "bb_boxout", area: "Defensive", title: "Ausboxen beim Rebound", label: "Ausboxen", plural: "Rebounds", type: "pos", typeLabel: "Positiv", tip: "Früh Kontakt aufnehmen und mit tiefem Schwerpunkt blocken." },
+          { id: "bb_closeout", area: "Defensive", title: "Keine freien Würfe zulassen", label: "Close-out", plural: "Close-outs", type: "pos", typeLabel: "Positiv", tip: "Den letzten Schritt kontrolliert abbremsen, damit kein Foul entsteht." },
+          { id: "bb_no_press", area: "Defensive", title: "Kein Pressing über das ganze Feld", label: "Kein Vollfeld-Druck", plural: "Pressing-Momente", type: "avoid", typeLabel: "Vermeiden", tip: "Hinten geordnet formieren statt Kräfte im Alleingang zu verbrauchen." },
+          { id: "bb_call", area: "Spielkultur", title: "Laut & klar kommunizieren", label: "Ansagen", plural: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Kurze Kommandos geben («Switch», «Hilfe», «Frei!»), besonders bei Wechseln." },
+          { id: "bb_composure", area: "Spielkultur", title: "Ruhig bleiben nach Fehlern", label: "Fokus halten", plural: "Reaktionen", type: "pos", typeLabel: "Positiv", tip: "Fehler abhaken, Blick nach vorn und direkt in die nächste Aktion gehen." }
         ]
       },
       frisbee: {
@@ -1883,10 +1950,10 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Scheibe im letzten Moment noch gefangen" }
         ],
         scoutFoci: [
-          { id: "uf_cut", area: "Angriff", title: "Aktiv freilaufen", label: "Freilaufen", type: "pos", typeLabel: "Positiv", tip: "Mit einem kurzen Antritt in die Lücke starten und klar anzeigen, wohin der Pass soll." },
-          { id: "uf_catch", area: "Angriff", title: "Sicher fangen", label: "Fangen", type: "pos", typeLabel: "Positiv", tip: "Immer entgegenlaufen und die Scheibe konsequent mit beiden Händen sichern." },
-          { id: "uf_short", area: "Angriff", title: "Kurze Pässe", label: "Kurze Pässe", type: "pos", typeLabel: "Positiv", tip: "Lieber den sicheren kurzen Pass zum freien Mitspieler wählen statt den Risiko-Pass." },
-          { id: "uf_def", area: "Defensive", title: "Eng verteidigen", label: "Verteidigen", type: "pos", typeLabel: "Positiv", tip: "Nach Scheibenverlust sofort nah an deinem Gegenspieler dranbleiben." }
+          { id: "uf_cut", area: "Angriff", title: "Aktiv freilaufen", label: "Freilaufen", plural: "Freiläufe", type: "pos", typeLabel: "Positiv", tip: "Mit einem kurzen Antritt in die Lücke starten und klar anzeigen, wohin der Pass soll." },
+          { id: "uf_catch", area: "Angriff", title: "Sicher fangen", label: "Fangen", plural: "Fänge", type: "pos", typeLabel: "Positiv", tip: "Immer entgegenlaufen und die Scheibe konsequent mit beiden Händen sichern." },
+          { id: "uf_short", area: "Angriff", title: "Kurze Pässe", label: "Kurze Pässe", plural: "Pässe", type: "pos", typeLabel: "Positiv", tip: "Lieber den sicheren kurzen Pass zum freien Mitspieler wählen statt den Risiko-Pass." },
+          { id: "uf_def", area: "Defensive", title: "Eng verteidigen", label: "Verteidigen", plural: "Verteidigungen", type: "pos", typeLabel: "Positiv", tip: "Nach Scheibenverlust sofort nah an deinem Gegenspieler dranbleiben." }
         ]
       },
       tchoukball: {
@@ -1926,10 +1993,10 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Verrückter Winkel am Frame" }
         ],
         scoutFoci: [
-          { id: "tb_offer", area: "Angriff", title: "Frei anbieten", label: "Anbieten", type: "pos", typeLabel: "Positiv", tip: "Rechtzeitig an den Zonenrand bewegen, damit der Passgeber eine freie Anspielstation hat." },
-          { id: "tb_shot", area: "Angriff", title: "Sauberer Abschluss", label: "Abschluss", type: "pos", typeLabel: "Positiv", tip: "Vor dem Wurf kurz schauen, wo die Abwehr offen steht, und gezielt aufs Netz werfen." },
-          { id: "tb_def", area: "Defensive", title: "Abwehrbereit stehen", label: "Abwehr", type: "pos", typeLabel: "Positiv", tip: "Sobald der Gegner wirft, tief in die Knie gehen und den Raum abdecken." },
-          { id: "tb_call", area: "Spielkultur", title: "Laut kommunizieren", label: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Frühzeitig «Ich!» rufen, wenn der Abpraller in deine Zone kommt." }
+          { id: "tb_offer", area: "Angriff", title: "Frei anbieten", label: "Anbieten", plural: "Angebote", type: "pos", typeLabel: "Positiv", tip: "Rechtzeitig an den Zonenrand bewegen, damit der Passgeber eine freie Anspielstation hat." },
+          { id: "tb_shot", area: "Angriff", title: "Sauberer Abschluss", label: "Abschluss", plural: "Abschlüsse", type: "pos", typeLabel: "Positiv", tip: "Vor dem Wurf kurz schauen, wo die Abwehr offen steht, und gezielt aufs Netz werfen." },
+          { id: "tb_def", area: "Defensive", title: "Abwehrbereit stehen", label: "Abwehr", plural: "Abwehraktionen", type: "pos", typeLabel: "Positiv", tip: "Sobald der Gegner wirft, tief in die Knie gehen und den Raum abdecken." },
+          { id: "tb_call", area: "Spielkultur", title: "Laut kommunizieren", label: "Ansagen", plural: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Frühzeitig «Ich!» rufen, wenn der Abpraller in deine Zone kommt." }
         ]
       },
       unihockey: {
@@ -1970,10 +2037,10 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball springt über die Bande zurück" }
         ],
         scoutFoci: [
-          { id: "uh_pass", area: "Angriff", title: "Früh abspielen", label: "Passspiel", type: "pos", typeLabel: "Positiv", tip: "Kopf hoch beim Dribbeln – sobald der erste Gegenspieler kommt, den flachen Pass spielen." },
-          { id: "uh_slot", area: "Angriff", title: "Vor dem Tor anbieten", label: "Slot-Lauf", type: "pos", typeLabel: "Positiv", tip: "Mutig in den freien Raum vor dem Tor laufen und die Schaufel bereit halten." },
-          { id: "uh_back", area: "Defensive", title: "Sofort zurückarbeiten", label: "Rückzug", type: "pos", typeLabel: "Positiv", tip: "Nach Ballverlust sofort hinter den Ball sprinten und den Passweg zustellen." },
-          { id: "uh_trap", area: "Angriff", title: "Saubere Ballannahme", label: "Annahme", type: "pos", typeLabel: "Positiv", tip: "Den Ball weich annehmen und sofort in Richtung freier Raum mitnehmen." }
+          { id: "uh_pass", area: "Angriff", title: "Früh abspielen", label: "Passspiel", plural: "Pässe", type: "pos", typeLabel: "Positiv", tip: "Kopf hoch beim Dribbeln – sobald der erste Gegenspieler kommt, den flachen Pass spielen." },
+          { id: "uh_slot", area: "Angriff", title: "Vor dem Tor anbieten", label: "Slot-Lauf", plural: "Slot-Läufe", type: "pos", typeLabel: "Positiv", tip: "Mutig in den freien Raum vor dem Tor laufen und die Schaufel bereit halten." },
+          { id: "uh_back", area: "Defensive", title: "Sofort zurückarbeiten", label: "Rückzug", plural: "Rückzüge", type: "pos", typeLabel: "Positiv", tip: "Nach Ballverlust sofort hinter den Ball sprinten und den Passweg zustellen." },
+          { id: "uh_trap", area: "Angriff", title: "Saubere Ballannahme", label: "Annahme", plural: "Ballannahmen", type: "pos", typeLabel: "Positiv", tip: "Den Ball weich annehmen und sofort in Richtung freier Raum mitnehmen." }
         ]
       },
       volleyball: {
@@ -2014,19 +2081,19 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Rettung mit dem Fuss oder über die Schulter" }
         ],
         scoutFoci: [
-          { id: "vb_serve", area: "Aufschlag", title: "Aufschlag — wird sicher ins Feld gespielt", label: "Aufschlag", type: "pos", typeLabel: "Positiv", tip: "Vor dem Aufschlag kurz durchatmen und den Ball kontrolliert ins Feld bringen." },
-          { id: "vb_manchette", area: "Technik", title: "Manchette — wird sauber und kontrolliert gespielt", label: "Manchette", type: "pos", typeLabel: "Positiv", tip: "Unterarme früh schliessen und ruhig vor dem Körper führen – nicht schlagen." },
-          { id: "vb_set", area: "Technik", title: "Oberes Zuspiel — wird sauber und kontrolliert gespielt", label: "Oberes Zuspiel", type: "pos", typeLabel: "Positiv", tip: "Ball hoch und ruhig zuspielen, damit der Angriff Zeit hat." },
-          { id: "vb_build", area: "Taktik", title: "Spielaufbau — Angriff wird gezielt aufgebaut (Annahme – Pass – Angriff)", label: "Spielaufbau", type: "pos", typeLabel: "Positiv", tip: "Den 3er-Aufbau nutzen statt den Ball zu früh hektisch über das Netz zu drücken." },
-          { id: "vb_effort", area: "Einsatz", title: "Einsatz — gibt keinen Ball vorzeitig auf", label: "Einsatz", type: "pos", typeLabel: "Positiv", tip: "Nach dem ersten Schritt dranbleiben – viele Bälle sind noch spielbar." },
-          { id: "vb_reaction", area: "Reaktion", title: "Reaktion — lässt sich nicht überraschen, kann schnell reagieren", label: "Reaktion", type: "pos", typeLabel: "Positiv", tip: "Nach dem eigenen Kontakt sofort wieder den Ball und Richtungswechsel lesen." },
-          { id: "vb_stance", area: "Bereitschaft", title: "Bereitschaft — hat eine tiefe Körperposition und ist wachsam", label: "Bereitschaft", type: "pos", typeLabel: "Positiv", tip: "Schon vor dem gegnerischen Schlag tief in den Knien stehen und wach bleiben." },
-          { id: "vb_call", area: "Kommunikation", title: "Kommunikation — ruft laut «Ja!», bevor der Ball gespielt wird", label: "Kommunikation", type: "pos", typeLabel: "Positiv", tip: "Früh und laut «Ja!» ansagen, damit keine Lücken oder Kollisionen entstehen." }
+          { id: "vb_serve", area: "Aufschlag", title: "Aufschlag — wird sicher ins Feld gespielt", label: "Aufschlag", plural: "Aufschläge", type: "pos", typeLabel: "Positiv", tip: "Vor dem Aufschlag kurz durchatmen und den Ball kontrolliert ins Feld bringen." },
+          { id: "vb_manchette", area: "Technik", title: "Manchette — wird sauber und kontrolliert gespielt", label: "Manchette", plural: "Manchetten", type: "pos", typeLabel: "Positiv", tip: "Unterarme früh schliessen und ruhig vor dem Körper führen – nicht schlagen." },
+          { id: "vb_set", area: "Technik", title: "Oberes Zuspiel — wird sauber und kontrolliert gespielt", label: "Oberes Zuspiel", plural: "Zuspiele", type: "pos", typeLabel: "Positiv", tip: "Ball hoch und ruhig zuspielen, damit der Angriff Zeit hat." },
+          { id: "vb_build", area: "Taktik", title: "Spielaufbau — Angriff wird gezielt aufgebaut (Annahme – Pass – Angriff)", label: "Spielaufbau", plural: "Spielaufbauten", type: "pos", typeLabel: "Positiv", tip: "Den 3er-Aufbau nutzen statt den Ball zu früh hektisch über das Netz zu drücken." },
+          { id: "vb_effort", area: "Einsatz", title: "Einsatz — gibt keinen Ball vorzeitig auf", label: "Einsatz", plural: "Einsätze", type: "pos", typeLabel: "Positiv", tip: "Nach dem ersten Schritt dranbleiben – viele Bälle sind noch spielbar." },
+          { id: "vb_reaction", area: "Reaktion", title: "Reaktion — lässt sich nicht überraschen, kann schnell reagieren", label: "Reaktion", plural: "Reaktionen", type: "pos", typeLabel: "Positiv", tip: "Nach dem eigenen Kontakt sofort wieder den Ball und Richtungswechsel lesen." },
+          { id: "vb_stance", area: "Bereitschaft", title: "Bereitschaft — hat eine tiefe Körperposition und ist wachsam", label: "Bereitschaft", plural: "Positionen", type: "pos", typeLabel: "Positiv", tip: "Schon vor dem gegnerischen Schlag tief in den Knien stehen und wach bleiben." },
+          { id: "vb_call", area: "Kommunikation", title: "Kommunikation — ruft laut «Ja!», bevor der Ball gespielt wird", label: "Kommunikation", plural: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Früh und laut «Ja!» ansagen, damit keine Lücken oder Kollisionen entstehen." }
         ]
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v12";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v13";
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
@@ -2245,6 +2312,42 @@
         }
       }
       return { key: "", label: "" };
+    }
+
+    function calcPercentages(good, ok, bad) {
+      const total = good + ok + bad;
+      if (!total) return { total: 0, goodPct: 0, okPct: 0, badPct: 0 };
+      const exact = [
+        { key: "good", raw: (good / total) * 100 },
+        { key: "ok", raw: (ok / total) * 100 },
+        { key: "bad", raw: (bad / total) * 100 }
+      ];
+      const floors = exact.map((x) => ({ key: x.key, val: Math.floor(x.raw), rem: x.raw - Math.floor(x.raw) }));
+      let diff = 100 - floors.reduce((s, x) => s + x.val, 0);
+      floors.sort((a, b) => b.rem - a.rem);
+      for (let i = 0; i < diff; i++) floors[i].val += 1;
+      const out = { total, goodPct: 0, okPct: 0, badPct: 0 };
+      floors.forEach((x) => {
+        if (x.key === "good") out.goodPct = x.val;
+        if (x.key === "ok") out.okPct = x.val;
+        if (x.key === "bad") out.badPct = x.val;
+      });
+      return out;
+    }
+
+    function buildScoutInsight(focus, good, ok, bad) {
+      const total = good + ok + bad;
+      if (!total) return "Noch keine Beobachtungen erfasst.";
+      const { goodPct, okPct, badPct } = calcPercentages(good, ok, bad);
+      const subject = (focus.plural || focus.label || "Aktionen").toLowerCase();
+
+      if (okPct >= goodPct && okPct >= badPct && ok > 0) {
+        return `${okPct}% der ${subject} waren OK`;
+      }
+      if (badPct > goodPct && badPct >= okPct && bad > 0) {
+        return `${badPct}% der ${subject} waren schwach`;
+      }
+      return `${goodPct}% der ${subject} waren gut`;
     }
 
     function hideAllViews() {
@@ -3141,7 +3244,9 @@
         ...sc.selectedFoci.map((id) => {
           const f = getScoutFocusById(state.sportId, id);
           const r = sc.ratings[id] || { good: 0, ok: 0, bad: 0 };
-          return `- ${f.title}: Gut ${r.good} · OK ${r.ok} · Schwach ${r.bad}`;
+          const p = calcPercentages(r.good, r.ok, r.bad);
+          if (!p.total) return `- ${f.label}: noch keine Daten`;
+          return `- ${buildScoutInsight(f, r.good, r.ok, r.bad)} (${p.goodPct}% gut · ${p.okPct}% OK · ${p.badPct}% schwach)`;
         }),
         `Einzelaktion: ${sc.highlight || "—"}`
       ];
@@ -3198,22 +3303,37 @@
       }
       document.getElementById("btnScoutUndo").disabled = sc.log.length === 0;
 
+      const overallPct = calcPercentages(totalGood, totalOk, totalBad);
       document.getElementById("scoutFbPlayer").textContent = playerName;
       document.getElementById("scoutFbFocus").textContent = `${selectedIds.length} gewählte Kriterien`;
-      document.getElementById("scoutFbRatio").textContent =
-        `Gut ${totalGood} · OK ${totalOk} · Schwach ${totalBad}`;
+      document.getElementById("scoutFbRatio").textContent = overallPct.total
+        ? `${overallPct.goodPct}% Gut · ${overallPct.okPct}% OK · ${overallPct.badPct}% Schwach`
+        : "0% Gut · 0% OK · 0% Schwach";
 
       const matrix = document.getElementById("scoutMatrix");
       matrix.innerHTML = "";
-      stats.forEach(({ f, good, ok, bad }) => {
+      stats.forEach(({ f, good, ok, bad, total }) => {
+        const p = calcPercentages(good, ok, bad);
+        const headline = buildScoutInsight(f, good, ok, bad);
         const row = document.createElement("div");
         row.className = "scout-matrix-row";
         row.innerHTML = `
-          <div>
-            <div class="scout-matrix-title">${f.title}</div>
-            <div class="scout-matrix-sub">${f.area}</div>
+          <div class="scout-matrix-top">
+            <span class="scout-matrix-title">${f.label}</span>
+            <span class="scout-matrix-headline">${headline}</span>
           </div>
-          <span class="tag">Gut ${good} · OK ${ok} · Schwach ${bad}</span>
+          ${total ? `
+            <div class="scout-pct-bar">
+              <div class="scout-pct-good" style="width:${p.goodPct}%"></div>
+              <div class="scout-pct-ok" style="width:${p.okPct}%"></div>
+              <div class="scout-pct-bad" style="width:${p.badPct}%"></div>
+            </div>
+            <div class="scout-matrix-pills">
+              <span class="scout-pct-pill good">${p.goodPct}% gut</span>
+              <span class="scout-pct-pill ok">${p.okPct}% OK</span>
+              <span class="scout-pct-pill bad">${p.badPct}% schwach</span>
+            </div>
+          ` : `<div class="scout-matrix-sub">Noch keine Taps für dieses Kriterium.</div>`}
         `;
         matrix.appendChild(row);
       });
@@ -3224,11 +3344,11 @@
       document.getElementById("scoutFbHighlight").textContent = sc.highlight
         ? `«${sc.highlight}»`
         : (totalGood > 0 && best
-            ? `Stärkstes Kriterium: ${best.f.title} (${best.good}× Gut).`
+            ? `${calcPercentages(best.good, best.ok, best.bad).goodPct}% stark bei ${best.f.label}.`
             : "Noch keine Einzelaktion notiert.");
 
       document.getElementById("scoutFbTip").textContent = nextFocus && nextFocus.total > 0
-        ? `${nextFocus.f.label}: ${nextFocus.f.tip}`
+        ? `${buildScoutInsight(nextFocus.f, nextFocus.good, nextFocus.ok, nextFocus.bad)} — ${nextFocus.f.tip}`
         : "Nach den ersten Taps erscheint hier der Fokus für den nächsten Einsatz.";
     }
 
