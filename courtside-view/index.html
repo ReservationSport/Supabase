@@ -2170,11 +2170,11 @@
           { id: "tech_foul", label: "Regel / 4x" }
         ],
         coachFoci: [
-          "Immer laut «Ich!» rufen bei der Annahme!",
+          "Immer laut «Ja!» rufen, bevor der Ball gespielt wird!",
           "Sauber zu dritt aufbauen (Annahme – Pass – Angriff)!",
           "Service sicher ins Feld bringen – keine Geschenke!",
           "In der Verteidigung tief stehen und wach bleiben!",
-          "Ball hoch in die Mitte spielen, wenn es eng wird!",
+          "Manchette und oberes Zuspiel sauber und kontrolliert spielen!",
           "Nach jedem Punkt kurz abklatschen und weitermachen!",
           "Nicht ins Netz greifen!",
           "Leere Lücken im gegnerischen Feld anspielen!"
@@ -2187,12 +2187,80 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Netzberührung ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Rettung mit dem Fuss oder über die Schulter" }
         ],
-        scoutDefaultPreset: ["vb_call", "vb_stance", "vb_set", "vb_serve"],
+        scoutDefaultPreset: ["vb_serve", "vb_manchette", "vb_set", "vb_build"],
         scoutFoci: [
-          { id: "vb_call", area: "Spielkultur", title: "Laut «Ich!» rufen", label: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Noch früher und deutlicher rufen, damit es keine Missverständnisse zwischen zwei Spielern gibt." },
-          { id: "vb_stance", area: "Defensive", title: "Tief & wach stehen", label: "Abwehrstand", type: "pos", typeLabel: "Positiv", tip: "Schon vor dem gegnerischen Schlag in die tiefe Grundstellung gehen und auf den Ball warten." },
-          { id: "vb_set", area: "Angriff", title: "Ball hoch zuspielen", label: "Zuspiel", type: "pos", typeLabel: "Positiv", tip: "Den zweiten Ball hoch und ruhig in die Mitte stellen, damit der Angreifer Zeit hat." },
-          { id: "vb_serve", area: "Angriff", title: "Sicherer Service", label: "Service", type: "pos", typeLabel: "Positiv", tip: "Vor dem Aufschlag kurz durchatmen und den Ball sicher ins Feld bringen." }
+          {
+            id: "vb_serve",
+            area: "Aufschlag",
+            title: "Aufschlag — wird sicher ins Feld gespielt",
+            label: "Aufschlag",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Vor dem Aufschlag kurz durchatmen und den Ball kontrolliert ins Feld bringen."
+          },
+          {
+            id: "vb_manchette",
+            area: "Technik",
+            title: "Manchette — wird sauber und kontrolliert gespielt",
+            label: "Manchette",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Unterarme früh schliessen und ruhig vor dem Körper führen – nicht schlagen."
+          },
+          {
+            id: "vb_set",
+            area: "Technik",
+            title: "Oberes Zuspiel — wird sauber und kontrolliert gespielt",
+            label: "Oberes Zuspiel",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Ball hoch und ruhig zuspielen, damit der Angriff Zeit hat."
+          },
+          {
+            id: "vb_build",
+            area: "Taktik",
+            title: "Spielaufbau — Angriff wird gezielt aufgebaut (Annahme – Pass – Angriff)",
+            label: "Spielaufbau",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Den 3er-Aufbau nutzen statt den Ball zu früh hektisch über das Netz zu drücken."
+          },
+          {
+            id: "vb_effort",
+            area: "Einsatz",
+            title: "Einsatz — gibt keinen Ball vorzeitig auf",
+            label: "Einsatz",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Nach dem ersten Schritt dranbleiben – viele Bälle sind noch spielbar."
+          },
+          {
+            id: "vb_reaction",
+            area: "Reaktion",
+            title: "Reaktion — lässt sich nicht überraschen, kann schnell reagieren",
+            label: "Reaktion",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Nach dem eigenen Kontakt sofort wieder den Ball und Richtungswechsel lesen."
+          },
+          {
+            id: "vb_stance",
+            area: "Bereitschaft",
+            title: "Bereitschaft — hat eine tiefe Körperposition und ist wachsam",
+            label: "Bereitschaft",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Schon vor dem gegnerischen Schlag tief in den Knien stehen und wach bleiben."
+          },
+          {
+            id: "vb_call",
+            area: "Kommunikation",
+            title: "Kommunikation — ruft laut «Ja!», bevor der Ball gespielt wird",
+            label: "Kommunikation",
+            type: "pos",
+            typeLabel: "Positiv",
+            tip: "Früh und laut «Ja!» ansagen, damit keine Lücken oder Kollisionen entstehen."
+          }
         ]
       }
     };
