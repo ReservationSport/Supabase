@@ -392,15 +392,6 @@
       color: var(--text);
     }
 
-    .scout-focus-meta {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      font-size: 10px;
-      color: var(--muted);
-    }
-
     .scout-type-pill {
       padding: 1px 6px;
       border-radius: 4px;
@@ -2705,11 +2696,6 @@
             <div class="scout-focus-card-top">
               <span class="scout-focus-card-title">${f.title}</span>
               ${showBadge ? `<span class="scout-type-pill ${f.type}">${f.typeLabel}</span>` : ""}
-            </div>
-            <div class="scout-focus-meta">
-              <span>${f.area}</span>
-              <span>·</span>
-              <span>Live-Tag: <strong>${f.label}</strong></span>
             </div>
           `;
           card.addEventListener("click", () => {
