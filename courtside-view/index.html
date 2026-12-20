@@ -1166,24 +1166,28 @@
     }
 
     .scout-top-row {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
     }
 
-    .scout-name-input {
-      width: 100%;
-      height: 38px;
-      background: var(--surface);
-      border: 1.5px solid var(--scout-border);
-      border-radius: 6px;
+    .scout-player-fixed {
+      font-size: 13px;
+      font-weight: 800;
       color: var(--text);
-      padding: 0 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      font-family: inherit;
-      user-select: text;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .scout-matrix-live {
@@ -1384,9 +1388,6 @@
 
     @media (max-width: 720px) {
       .coach-groups-grid {
-        grid-template-columns: 1fr;
-      }
-      .scout-top-row {
         grid-template-columns: 1fr;
       }
     }
@@ -1651,30 +1652,29 @@
           </svg>
           <span>Zurück</span>
         </button>
+        <span class="brand">Scout</span>
         <span class="topSportIconSlot"></span>
-        <span class="brand topSportName">Basketball</span>
-        <span class="tag" id="scoutHeaderTag">Scout</span>
       </div>
       <div class="bar-group">
-        <button type="button" class="btn btn-active" id="tabScoutLive">1. Beobachten</button>
-        <button type="button" class="btn" id="tabScoutFeedback">2. Wechsel-Feedback</button>
+        <button type="button" class="btn btn-active" id="tabScoutLive">Beobachten</button>
+        <button type="button" class="btn" id="tabScoutFeedback">Auswertung</button>
       </div>
     </div>
 
     <div class="scout-screen">
       <div id="scoutLivePane" style="flex:1; display:flex; flex-direction:column; gap:6px; min-height:0;">
         <div class="scout-top-row">
-          <input type="text" class="scout-name-input" id="scoutPlayerInput" placeholder="Name" />
+          <span class="scout-player-fixed" id="scoutPlayerFixed">—</span>
           <button type="button" class="btn" id="btnScoutStar">★ Einzelaktion notieren</button>
         </div>
 
         <div class="scout-matrix-live" id="scoutLiveMatrix"></div>
 
         <div class="bottom-strip">
-          <span id="scoutLastInfo">Kriterium rechts antippen: Gut, OK oder Schwach.</span>
+          <span id="scoutLastInfo"></span>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn" id="btnScoutUndo" disabled>Undo</button>
-            <button type="button" class="btn btn-danger" id="btnScoutZero">Alles auf 0</button>
+            <button type="button" class="btn btn-danger" id="btnScoutZero">Reset</button>
           </div>
         </div>
       </div>
@@ -1831,123 +1831,19 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball tanzt auf dem Ring und fällt rein" }
         ],
         scoutFoci: [
-          {
-            id: "bb_run",
-            area: "Angriff",
-            title: "Aktiv freilaufen & Lücken nutzen",
-            label: "Freilaufen",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Kurz mit der Hand anzeigen, wohin der Pass soll – dann sehen dich Mitspielende schneller."
-          },
-          {
-            id: "bb_pass",
-            area: "Angriff",
-            title: "Sichere Pässe ohne Risiko",
-            label: "Passsicherheit",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Kurz stoppen, freien Mitspieler ansehen und erst dann passen."
-          },
-          {
-            id: "bb_catch",
-            area: "Angriff",
-            title: "Zweihändige Ballannahme",
-            label: "Ballannahme",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Den Ball aktiv entgegennehmen und mit beiden Händen sichern."
-          },
-          {
-            id: "bb_balance",
-            area: "Angriff",
-            title: "Balance vor dem Wurf",
-            label: "Wurfbalance",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Erst abstoppen und ausrichten, dann werfen – nicht im Fallen."
-          },
-          {
-            id: "bb_no_dribble",
-            area: "Angriff",
-            title: "Unnötige Dribbelläufe vermeiden",
-            label: "Kein Blind-Dribbling",
-            type: "avoid",
-            typeLabel: "Vermeiden",
-            tip: "Kopf hoch: Wenn der erste Verteidiger steht, früh abspielen."
-          },
-          {
-            id: "bb_shot_select",
-            area: "Angriff",
-            title: "Überhastete Distanzwürfe vermeiden",
-            label: "Wurfauswahl",
-            type: "avoid",
-            typeLabel: "Vermeiden",
-            tip: "Bei engem Gegner lieber näher zum Korb ziehen oder weiterpassen."
-          },
-          {
-            id: "bb_switch",
-            area: "Defensive",
-            title: "Sofort zurück nach Ballverlust",
-            label: "Umschalten",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Nach dem Wurf oder Verlust direkt sprinten und den Raum schliessen."
-          },
-          {
-            id: "bb_man_def",
-            area: "Defensive",
-            title: "Gegenspieler nicht aus den Augen verlieren",
-            label: "Mann-Verteidigung",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Körper zwischen Ball und Gegenspieler halten, nicht nur den Ball fixieren."
-          },
-          {
-            id: "bb_boxout",
-            area: "Defensive",
-            title: "Ausboxen beim Rebound",
-            label: "Ausboxen",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Früh Kontakt aufnehmen und mit tiefem Schwerpunkt blocken."
-          },
-          {
-            id: "bb_closeout",
-            area: "Defensive",
-            title: "Keine freien Würfe zulassen",
-            label: "Close-out",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Den letzten Schritt kontrolliert abbremsen, damit kein Foul entsteht."
-          },
-          {
-            id: "bb_no_press",
-            area: "Defensive",
-            title: "Kein Pressing über das ganze Feld",
-            label: "Kein Vollfeld-Druck",
-            type: "avoid",
-            typeLabel: "Vermeiden",
-            tip: "Hinten geordnet formieren statt Kräfte im Alleingang zu verbrauchen."
-          },
-          {
-            id: "bb_call",
-            area: "Spielkultur",
-            title: "Laut & klar kommunizieren",
-            label: "Ansagen",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Kurze Kommandos geben («Switch», «Hilfe», «Frei!»), besonders bei Wechseln."
-          },
-          {
-            id: "bb_composure",
-            area: "Spielkultur",
-            title: "Ruhig bleiben nach Fehlern",
-            label: "Fokus halten",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Fehler abhaken, Blick nach vorn und direkt in die nächste Aktion gehen."
-          }
+          { id: "bb_run", area: "Angriff", title: "Aktiv freilaufen & Lücken nutzen", label: "Freilaufen", type: "pos", typeLabel: "Positiv", tip: "Kurz mit der Hand anzeigen, wohin der Pass soll – dann sehen dich Mitspielende schneller." },
+          { id: "bb_pass", area: "Angriff", title: "Sichere Pässe ohne Risiko", label: "Passsicherheit", type: "pos", typeLabel: "Positiv", tip: "Kurz stoppen, freien Mitspieler ansehen und erst dann passen." },
+          { id: "bb_catch", area: "Angriff", title: "Zweihändige Ballannahme", label: "Ballannahme", type: "pos", typeLabel: "Positiv", tip: "Den Ball aktiv entgegennehmen und mit beiden Händen sichern." },
+          { id: "bb_balance", area: "Angriff", title: "Balance vor dem Wurf", label: "Wurfbalance", type: "pos", typeLabel: "Positiv", tip: "Erst abstoppen und ausrichten, dann werfen – nicht im Fallen." },
+          { id: "bb_no_dribble", area: "Angriff", title: "Unnötige Dribbelläufe vermeiden", label: "Kein Blind-Dribbling", type: "avoid", typeLabel: "Vermeiden", tip: "Kopf hoch: Wenn der erste Verteidiger steht, früh abspielen." },
+          { id: "bb_shot_select", area: "Angriff", title: "Überhastete Distanzwürfe vermeiden", label: "Wurfauswahl", type: "avoid", typeLabel: "Vermeiden", tip: "Bei engem Gegner lieber näher zum Korb ziehen oder weiterpassen." },
+          { id: "bb_switch", area: "Defensive", title: "Sofort zurück nach Ballverlust", label: "Umschalten", type: "pos", typeLabel: "Positiv", tip: "Nach dem Wurf oder Verlust direkt sprinten und den Raum schliessen." },
+          { id: "bb_man_def", area: "Defensive", title: "Gegenspieler nicht aus den Augen verlieren", label: "Mann-Verteidigung", type: "pos", typeLabel: "Positiv", tip: "Körper zwischen Ball und Gegenspieler halten, nicht nur den Ball fixieren." },
+          { id: "bb_boxout", area: "Defensive", title: "Ausboxen beim Rebound", label: "Ausboxen", type: "pos", typeLabel: "Positiv", tip: "Früh Kontakt aufnehmen und mit tiefem Schwerpunkt blocken." },
+          { id: "bb_closeout", area: "Defensive", title: "Keine freien Würfe zulassen", label: "Close-out", type: "pos", typeLabel: "Positiv", tip: "Den letzten Schritt kontrolliert abbremsen, damit kein Foul entsteht." },
+          { id: "bb_no_press", area: "Defensive", title: "Kein Pressing über das ganze Feld", label: "Kein Vollfeld-Druck", type: "avoid", typeLabel: "Vermeiden", tip: "Hinten geordnet formieren statt Kräfte im Alleingang zu verbrauchen." },
+          { id: "bb_call", area: "Spielkultur", title: "Laut & klar kommunizieren", label: "Ansagen", type: "pos", typeLabel: "Positiv", tip: "Kurze Kommandos geben («Switch», «Hilfe», «Frei!»), besonders bei Wechseln." },
+          { id: "bb_composure", area: "Spielkultur", title: "Ruhig bleiben nach Fehlern", label: "Fokus halten", type: "pos", typeLabel: "Positiv", tip: "Fehler abhaken, Blick nach vorn und direkt in die nächste Aktion gehen." }
         ]
       },
       frisbee: {
@@ -2118,83 +2014,19 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Rettung mit dem Fuss oder über die Schulter" }
         ],
         scoutFoci: [
-          {
-            id: "vb_serve",
-            area: "Aufschlag",
-            title: "Aufschlag — wird sicher ins Feld gespielt",
-            label: "Aufschlag",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Vor dem Aufschlag kurz durchatmen und den Ball kontrolliert ins Feld bringen."
-          },
-          {
-            id: "vb_manchette",
-            area: "Technik",
-            title: "Manchette — wird sauber und kontrolliert gespielt",
-            label: "Manchette",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Unterarme früh schliessen und ruhig vor dem Körper führen – nicht schlagen."
-          },
-          {
-            id: "vb_set",
-            area: "Technik",
-            title: "Oberes Zuspiel — wird sauber und kontrolliert gespielt",
-            label: "Oberes Zuspiel",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Ball hoch und ruhig zuspielen, damit der Angriff Zeit hat."
-          },
-          {
-            id: "vb_build",
-            area: "Taktik",
-            title: "Spielaufbau — Angriff wird gezielt aufgebaut (Annahme – Pass – Angriff)",
-            label: "Spielaufbau",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Den 3er-Aufbau nutzen statt den Ball zu früh hektisch über das Netz zu drücken."
-          },
-          {
-            id: "vb_effort",
-            area: "Einsatz",
-            title: "Einsatz — gibt keinen Ball vorzeitig auf",
-            label: "Einsatz",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Nach dem ersten Schritt dranbleiben – viele Bälle sind noch spielbar."
-          },
-          {
-            id: "vb_reaction",
-            area: "Reaktion",
-            title: "Reaktion — lässt sich nicht überraschen, kann schnell reagieren",
-            label: "Reaktion",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Nach dem eigenen Kontakt sofort wieder den Ball und Richtungswechsel lesen."
-          },
-          {
-            id: "vb_stance",
-            area: "Bereitschaft",
-            title: "Bereitschaft — hat eine tiefe Körperposition und ist wachsam",
-            label: "Bereitschaft",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Schon vor dem gegnerischen Schlag tief in den Knien stehen und wach bleiben."
-          },
-          {
-            id: "vb_call",
-            area: "Kommunikation",
-            title: "Kommunikation — ruft laut «Ja!», bevor der Ball gespielt wird",
-            label: "Kommunikation",
-            type: "pos",
-            typeLabel: "Positiv",
-            tip: "Früh und laut «Ja!» ansagen, damit keine Lücken oder Kollisionen entstehen."
-          }
+          { id: "vb_serve", area: "Aufschlag", title: "Aufschlag — wird sicher ins Feld gespielt", label: "Aufschlag", type: "pos", typeLabel: "Positiv", tip: "Vor dem Aufschlag kurz durchatmen und den Ball kontrolliert ins Feld bringen." },
+          { id: "vb_manchette", area: "Technik", title: "Manchette — wird sauber und kontrolliert gespielt", label: "Manchette", type: "pos", typeLabel: "Positiv", tip: "Unterarme früh schliessen und ruhig vor dem Körper führen – nicht schlagen." },
+          { id: "vb_set", area: "Technik", title: "Oberes Zuspiel — wird sauber und kontrolliert gespielt", label: "Oberes Zuspiel", type: "pos", typeLabel: "Positiv", tip: "Ball hoch und ruhig zuspielen, damit der Angriff Zeit hat." },
+          { id: "vb_build", area: "Taktik", title: "Spielaufbau — Angriff wird gezielt aufgebaut (Annahme – Pass – Angriff)", label: "Spielaufbau", type: "pos", typeLabel: "Positiv", tip: "Den 3er-Aufbau nutzen statt den Ball zu früh hektisch über das Netz zu drücken." },
+          { id: "vb_effort", area: "Einsatz", title: "Einsatz — gibt keinen Ball vorzeitig auf", label: "Einsatz", type: "pos", typeLabel: "Positiv", tip: "Nach dem ersten Schritt dranbleiben – viele Bälle sind noch spielbar." },
+          { id: "vb_reaction", area: "Reaktion", title: "Reaktion — lässt sich nicht überraschen, kann schnell reagieren", label: "Reaktion", type: "pos", typeLabel: "Positiv", tip: "Nach dem eigenen Kontakt sofort wieder den Ball und Richtungswechsel lesen." },
+          { id: "vb_stance", area: "Bereitschaft", title: "Bereitschaft — hat eine tiefe Körperposition und ist wachsam", label: "Bereitschaft", type: "pos", typeLabel: "Positiv", tip: "Schon vor dem gegnerischen Schlag tief in den Knien stehen und wach bleiben." },
+          { id: "vb_call", area: "Kommunikation", title: "Kommunikation — ruft laut «Ja!», bevor der Ball gespielt wird", label: "Kommunikation", type: "pos", typeLabel: "Positiv", tip: "Früh und laut «Ja!» ansagen, damit keine Lücken oder Kollisionen entstehen." }
         ]
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v11";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v12";
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
@@ -2428,6 +2260,16 @@
       document.querySelectorAll(".topModeTag").forEach((el) => { el.textContent = `${count} ${count === 1 ? "Team" : "Teams"}`; });
     }
 
+    function syncScoutStartButton() {
+      const btn = document.getElementById("btnStartFromDetails");
+      if (state.pillar !== "scout") {
+        btn.disabled = false;
+        return;
+      }
+      const sc = curScout();
+      btn.disabled = !(sc.player || "").trim();
+    }
+
     function toggleMultiColor(list, colorId) {
       const idx = list.indexOf(colorId);
       if (idx >= 0) {
@@ -2483,7 +2325,7 @@
       const body = document.getElementById("detailsBody");
       const sp = SPORTS[state.sportId];
       body.innerHTML = "";
-      document.getElementById("btnStartFromDetails").disabled = false;
+      syncScoutStartButton();
 
       if (state.pillar === "analyse") {
         const selected = activeAnalystColors();
@@ -2644,15 +2486,13 @@
         box1.querySelector("#detailScoutPlayerInput").addEventListener("input", (e) => {
           sc.player = e.target.value;
           save();
+          syncScoutStartButton();
         });
 
         const box2 = document.createElement("div");
         box2.className = "step-box";
         box2.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="step-label">Kompetenzen / Fokus-Elemente (Mehrfachauswahl)</span>
-            <span class="tag">${sc.selectedFoci.length} gewählt</span>
-          </div>
+          <div class="step-label">Kompetenzen / Fokus-Elemente (Mehrfachauswahl)</div>
           <div class="coach-groups-grid" id="detailScoutFociGrid"></div>
         `;
         body.appendChild(box2);
@@ -2709,6 +2549,10 @@
     function launchPillarFromDetails() {
       if (state.pillar === "scout") {
         const sc = curScout();
+        if (!(sc.player || "").trim()) {
+          document.getElementById("detailScoutPlayerInput")?.focus();
+          return;
+        }
         if (!sc.selectedFoci.length) {
           sc.selectedFoci = [SPORTS[state.sportId].scoutFoci[0].id];
           sc.activeFocusId = sc.selectedFoci[0];
@@ -3291,7 +3135,7 @@
       const sp = SPORTS[state.sportId];
       const sc = curScout();
       ensureScoutRatings(sc);
-      const playerName = sc.player.trim() || "Scout";
+      const playerName = (sc.player || "").trim() || "—";
       const lines = [
         `SCOUT-FEEDBACK — ${sp.name.toUpperCase()} (${playerName})`,
         ...sc.selectedFoci.map((id) => {
@@ -3309,12 +3153,9 @@
       const sc = curScout();
       ensureScoutRatings(sc);
       const selectedIds = sc.selectedFoci.length ? sc.selectedFoci : [sp.scoutFoci[0].id];
-      const playerName = sc.player.trim() || "Scout";
+      const playerName = (sc.player || "").trim() || "—";
 
-      document.getElementById("scoutHeaderTag").textContent = playerName;
-
-      const pInput = document.getElementById("scoutPlayerInput");
-      if (document.activeElement !== pInput) pInput.value = sc.player || "";
+      document.getElementById("scoutPlayerFixed").textContent = playerName;
 
       const liveMatrix = document.getElementById("scoutLiveMatrix");
       liveMatrix.innerHTML = "";
@@ -3353,7 +3194,7 @@
         document.getElementById("scoutLastInfo").innerHTML =
           `Letzter Tap: <strong>${lf.label} · ${ratingLabel(last.rating)} (+1)</strong>`;
       } else {
-        document.getElementById("scoutLastInfo").textContent = "Kriterium rechts antippen: Gut, OK oder Schwach.";
+        document.getElementById("scoutLastInfo").textContent = "";
       }
       document.getElementById("btnScoutUndo").disabled = sc.log.length === 0;
 
@@ -3452,7 +3293,6 @@
     // Scout
     document.getElementById("tabScoutLive").addEventListener("click", () => setScoutTab("live"));
     document.getElementById("tabScoutFeedback").addEventListener("click", () => setScoutTab("feedback"));
-    document.getElementById("scoutPlayerInput").addEventListener("input", (e) => { curScout().player = e.target.value; save(); renderScout(); });
     document.getElementById("btnScoutUndo").addEventListener("click", undoScoutTap);
     document.getElementById("btnScoutZero").addEventListener("click", zeroScoutRatings);
     document.getElementById("btnScoutReset2").addEventListener("click", () => {
