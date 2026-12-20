@@ -1317,6 +1317,11 @@
       color: var(--text);
     }
 
+    .scout-matrix-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
     .scout-pct-bar {
       height: 8px;
       border-radius: 4px;
@@ -2037,10 +2042,14 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball springt über die Bande zurück" }
         ],
         scoutFoci: [
-          { id: "uh_pass", area: "Angriff", title: "Früh abspielen", label: "Passspiel", plural: "Pässe", type: "pos", typeLabel: "Positiv", tip: "Kopf hoch beim Dribbeln – sobald der erste Gegenspieler kommt, den flachen Pass spielen." },
-          { id: "uh_slot", area: "Angriff", title: "Vor dem Tor anbieten", label: "Slot-Lauf", plural: "Slot-Läufe", type: "pos", typeLabel: "Positiv", tip: "Mutig in den freien Raum vor dem Tor laufen und die Schaufel bereit halten." },
-          { id: "uh_back", area: "Defensive", title: "Sofort zurückarbeiten", label: "Rückzug", plural: "Rückzüge", type: "pos", typeLabel: "Positiv", tip: "Nach Ballverlust sofort hinter den Ball sprinten und den Passweg zustellen." },
-          { id: "uh_trap", area: "Angriff", title: "Saubere Ballannahme", label: "Annahme", plural: "Ballannahmen", type: "pos", typeLabel: "Positiv", tip: "Den Ball weich annehmen und sofort in Richtung freier Raum mitnehmen." }
+          { id: "uh_pass", area: "Technik", title: "Passspiel — spielt flach, präzise und im richtigen Moment", label: "Passspiel", plural: "Pässe", type: "pos", typeLabel: "Positiv", tip: "Vor dem Abspiel kurz den Kopf heben und den Schläger flach halten." },
+          { id: "uh_trap", area: "Technik", title: "Ballannahme — dämpft den Ball weich und kontrolliert", label: "Ballannahme", plural: "Ballannahmen", type: "pos", typeLabel: "Positiv", tip: "Dem Ball leicht entgegengehen und ihn direkt spielfähig mitnehmen." },
+          { id: "uh_shot", area: "Abschluss", title: "Abschluss — schiesst gezielt mit klarer Körperausrichtung", label: "Abschluss", plural: "Abschlüsse", type: "pos", typeLabel: "Positiv", tip: "Vor dem Schuss kurz schauen, wo Lücken sind – nicht blind aufs Tor." },
+          { id: "uh_cut", area: "Taktik", title: "Freilaufen — sucht aktiv Räume und bietet sich an", label: "Freilaufen", plural: "Freiläufe", type: "pos", typeLabel: "Positiv", tip: "Mit kurzem Antritt in die Lücke starten statt im Deckungsschatten zu stehen." },
+          { id: "uh_transition", area: "Umschalten", title: "Umschaltverhalten — schaltet nach Ballgewinn und -verlust sofort um", label: "Umschaltverhalten", plural: "Umschaltmomente", type: "pos", typeLabel: "Positiv", tip: "Die ersten Schritte entscheiden: nach Verlust zuerst Raum schliessen, nach Gewinn Tempo aufnehmen." },
+          { id: "uh_shield", area: "Ballsicherung", title: "Ballsicherung — schirmt den Ball mit Körper und Stock ab", label: "Ballsicherung", plural: "Ballsicherungen", type: "pos", typeLabel: "Positiv", tip: "Körper zwischen Gegner und Ball halten und den Stock tief sichern." },
+          { id: "uh_dribble", area: "Technik", title: "Ballführung — führt den Ball eng und blickorientiert", label: "Ballführung", plural: "Ballführungen", type: "pos", typeLabel: "Positiv", tip: "Mit kleinen Kontakten führen, damit der Kopf für Mitspielende frei bleibt." },
+          { id: "uh_defense", area: "Defensive", title: "Verteidigungsverhalten — stellt Passwege zu und bleibt fair am Gegner", label: "Verteidigungsverhalten", plural: "Verteidigungen", type: "pos", typeLabel: "Positiv", tip: "Zwischen Gegenspieler und Tor bleiben, tief stehen und Stockschläge vermeiden." }
         ]
       },
       volleyball: {
@@ -2093,7 +2102,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v13";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v14";
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
