@@ -328,12 +328,6 @@
       letter-spacing: 0.04em;
     }
 
-    .step-error {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #fca5a5;
-    }
-
     .pick-btn {
       background: var(--bg);
       color: var(--text);
@@ -416,11 +410,6 @@
       background: var(--surface-2);
     }
 
-    .scout-type-pill.pos {
-      color: #6ee7b7;
-      border-color: var(--hit-border);
-    }
-
     .scout-type-pill.avoid {
       color: #fcd34d;
       border-color: var(--to-border);
@@ -467,10 +456,6 @@
       font-size: 13px;
       font-family: inherit;
       user-select: text;
-    }
-
-    .detail-input.invalid {
-      border-color: rgba(239, 68, 68, 0.78);
     }
 
     .coach-groups-grid {
@@ -1712,7 +1697,7 @@
     <div class="scout-screen">
       <div id="scoutLivePane" style="flex:1; display:flex; flex-direction:column; gap:6px; min-height:0;">
         <div class="scout-top-row">
-          <input type="text" class="scout-name-input" id="scoutPlayerInput" placeholder="Name / Trikot (Pflicht)" />
+          <input type="text" class="scout-name-input" id="scoutPlayerInput" placeholder="Name" />
           <div class="scout-focus-strip" id="scoutFocusStrip"></div>
         </div>
 
@@ -1896,7 +1881,6 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Ausball ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball tanzt auf dem Ring und fällt rein" }
         ],
-        scoutDefaultPreset: ["bb_run", "bb_pass", "bb_switch", "bb_call"],
         scoutFoci: [
           {
             id: "bb_run",
@@ -2053,7 +2037,6 @@
           { id: "fairplay", title: "Spirit / Fairplay-Moment", hint: "z. B. Faire Einigung ohne Diskussion" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Scheibe im letzten Moment noch gefangen" }
         ],
-        scoutDefaultPreset: ["uf_cut", "uf_catch", "uf_short", "uf_def"],
         scoutFoci: [
           { id: "uf_cut", area: "Angriff", title: "Aktiv freilaufen", label: "Freilaufen", type: "pos", typeLabel: "Positiv", tip: "Mit einem kurzen Antritt in die Lücke starten und klar anzeigen, wohin der Pass soll." },
           { id: "uf_catch", area: "Angriff", title: "Sicher fangen", label: "Fangen", type: "pos", typeLabel: "Positiv", tip: "Immer entgegenlaufen und die Scheibe konsequent mit beiden Händen sichern." },
@@ -2097,7 +2080,6 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Zonenfehler selbst angezeigt" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Verrückter Winkel am Frame" }
         ],
-        scoutDefaultPreset: ["tb_offer", "tb_shot", "tb_def", "tb_call"],
         scoutFoci: [
           { id: "tb_offer", area: "Angriff", title: "Frei anbieten", label: "Anbieten", type: "pos", typeLabel: "Positiv", tip: "Rechtzeitig an den Zonenrand bewegen, damit der Passgeber eine freie Anspielstation hat." },
           { id: "tb_shot", area: "Angriff", title: "Sauberer Abschluss", label: "Abschluss", type: "pos", typeLabel: "Positiv", tip: "Vor dem Wurf kurz schauen, wo die Abwehr offen steht, und gezielt aufs Netz werfen." },
@@ -2142,7 +2124,6 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Hohen Stock ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball springt über die Bande zurück" }
         ],
-        scoutDefaultPreset: ["uh_pass", "uh_slot", "uh_back", "uh_trap"],
         scoutFoci: [
           { id: "uh_pass", area: "Angriff", title: "Früh abspielen", label: "Passspiel", type: "pos", typeLabel: "Positiv", tip: "Kopf hoch beim Dribbeln – sobald der erste Gegenspieler kommt, den flachen Pass spielen." },
           { id: "uh_slot", area: "Angriff", title: "Vor dem Tor anbieten", label: "Slot-Lauf", type: "pos", typeLabel: "Positiv", tip: "Mutig in den freien Raum vor dem Tor laufen und die Schaufel bereit halten." },
@@ -2187,7 +2168,6 @@
           { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Netzberührung ehrlich zugegeben" },
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Rettung mit dem Fuss oder über die Schulter" }
         ],
-        scoutDefaultPreset: ["vb_serve", "vb_manchette", "vb_set", "vb_build"],
         scoutFoci: [
           {
             id: "vb_serve",
@@ -2269,13 +2249,11 @@
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
-      const preset = Array.isArray(sp.scoutDefaultPreset) && sp.scoutDefaultPreset.length
-        ? [...sp.scoutDefaultPreset]
-        : sp.scoutFoci.slice(0, 4).map((f) => f.id);
+      const firstId = sp.scoutFoci[0].id;
       return {
         player: "",
-        selectedFoci: preset,
-        activeFocusId: preset[0],
+        selectedFoci: [firstId],
+        activeFocusId: firstId,
         log: [],
         highlight: ""
       };
@@ -2312,7 +2290,6 @@
     };
 
     let modalContext = { awardId: null, team: "Neutral" };
-    let scoutValidationShown = false;
 
     function escapeAttr(val) {
       return String(val || "")
@@ -2507,26 +2484,6 @@
       }
     }
 
-    function syncScoutStartButton() {
-      const startBtn = document.getElementById("btnStartFromDetails");
-      if (state.pillar !== "scout") {
-        startBtn.disabled = false;
-        return;
-      }
-      const sc = curScout();
-      const hasName = sc.player.trim().length > 0;
-      const hasFocus = Array.isArray(sc.selectedFoci) && sc.selectedFoci.length > 0;
-      startBtn.disabled = !hasName || !hasFocus;
-      const errEl = document.getElementById("detailScoutNameError");
-      const inputEl = document.getElementById("detailScoutPlayerInput");
-      if (errEl) {
-        errEl.classList.toggle("hidden", hasName || !scoutValidationShown);
-      }
-      if (inputEl) {
-        inputEl.classList.toggle("invalid", !hasName && scoutValidationShown);
-      }
-    }
-
     /* Navigation Steps */
     function goLanding() {
       hideAllViews();
@@ -2554,7 +2511,6 @@
 
     function goDetails(sportId) {
       state.sportId = sportId;
-      scoutValidationShown = false;
       save();
       syncTopHeaders();
       hideAllViews();
@@ -2718,15 +2674,13 @@
         const box1 = document.createElement("div");
         box1.className = "step-box";
         box1.innerHTML = `
-          <div class="step-label">Name des Lernenden / Trikot (Pflicht)</div>
-          <input type="text" class="detail-input" id="detailScoutPlayerInput" value="${escapeAttr(sc.player)}" placeholder="z. B. Noah oder #7" />
-          <div class="step-error hidden" id="detailScoutNameError">Bitte zuerst einen Namen oder ein Trikot erfassen.</div>
+          <div class="step-label">Wer wird beobachtet?</div>
+          <input type="text" class="detail-input" id="detailScoutPlayerInput" value="${escapeAttr(sc.player)}" placeholder="Name" />
         `;
         body.appendChild(box1);
         box1.querySelector("#detailScoutPlayerInput").addEventListener("input", (e) => {
           sc.player = e.target.value;
           save();
-          syncScoutStartButton();
         });
 
         const box2 = document.createElement("div");
@@ -2734,35 +2688,23 @@
         box2.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="step-label">Kompetenzen / Fokus-Elemente (Mehrfachauswahl)</span>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <span class="tag">${sc.selectedFoci.length} gewählt</span>
-              <button type="button" class="btn" id="btnScoutPreset">Standard-Set</button>
-            </div>
+            <span class="tag">${sc.selectedFoci.length} gewählt</span>
           </div>
           <div class="coach-groups-grid" id="detailScoutFociGrid"></div>
         `;
         body.appendChild(box2);
 
-        box2.querySelector("#btnScoutPreset").addEventListener("click", () => {
-          const preset = Array.isArray(sp.scoutDefaultPreset) && sp.scoutDefaultPreset.length
-            ? [...sp.scoutDefaultPreset]
-            : sp.scoutFoci.slice(0, 4).map((f) => f.id);
-          sc.selectedFoci = preset;
-          sc.activeFocusId = preset[0];
-          save();
-          goDetails(sportId);
-        });
-
         const sg = box2.querySelector("#detailScoutFociGrid");
         sp.scoutFoci.forEach((f) => {
           const isSel = sc.selectedFoci.includes(f.id);
+          const showBadge = f.type === "avoid";
           const card = document.createElement("button");
           card.type = "button";
           card.className = "scout-focus-card" + (isSel ? " active" : "");
           card.innerHTML = `
             <div class="scout-focus-card-top">
               <span class="scout-focus-card-title">${f.title}</span>
-              <span class="scout-type-pill ${f.type}">${f.typeLabel}</span>
+              ${showBadge ? `<span class="scout-type-pill ${f.type}">${f.typeLabel}</span>` : ""}
             </div>
             <div class="scout-focus-meta">
               <span>${f.area}</span>
@@ -2786,7 +2728,6 @@
           });
           sg.appendChild(card);
         });
-        syncScoutStartButton();
       }
     }
 
@@ -2810,16 +2751,9 @@
     function launchPillarFromDetails() {
       if (state.pillar === "scout") {
         const sc = curScout();
-        if (!sc.player.trim()) {
-          scoutValidationShown = true;
-          syncScoutStartButton();
-          document.getElementById("detailScoutPlayerInput")?.focus();
-          return;
-        }
         if (!sc.selectedFoci.length) {
-          const preset = SPORTS[state.sportId].scoutDefaultPreset || [SPORTS[state.sportId].scoutFoci[0].id];
-          sc.selectedFoci = [...preset];
-          sc.activeFocusId = preset[0];
+          sc.selectedFoci = [SPORTS[state.sportId].scoutFoci[0].id];
+          sc.activeFocusId = sc.selectedFoci[0];
         }
       }
 
@@ -3468,7 +3402,7 @@
         row.innerHTML = `
           <div>
             <div class="scout-matrix-title">${f.title}</div>
-            <div class="scout-matrix-sub">${f.area} · ${f.typeLabel}</div>
+            <div class="scout-matrix-sub">${f.area}${f.type === "avoid" ? ` · ${f.typeLabel}` : ""}</div>
           </div>
           <span class="tag">+${pos} · –${neg}</span>
         `;
