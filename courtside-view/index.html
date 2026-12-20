@@ -350,12 +350,6 @@
       color: #fff;
     }
 
-    .pick-btn.scout-focus-pick.active {
-      background: var(--scout-bg);
-      border-color: var(--scout);
-      color: #f3e8ff;
-    }
-
     .pick-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
@@ -1192,101 +1186,73 @@
       user-select: text;
     }
 
-    .scout-focus-strip {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      padding-bottom: 1px;
-    }
-
-    .scout-focus-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .scout-focus-pill.active {
-      background: var(--scout-bg);
-      border-color: var(--scout);
-      color: #f3e8ff;
-    }
-
-    .scout-pill-score {
-      font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .scout-tap-grid {
+    .scout-matrix-live {
       flex: 1;
       min-height: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-
-    .scout-big-btn {
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      padding: 10px;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
       gap: 6px;
-      text-align: center;
+      overflow-y: auto;
+    }
+
+    .scout-row {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      display: grid;
+      grid-template-columns: minmax(150px, 1.35fr) repeat(3, minmax(76px, 1fr));
+      gap: 6px;
+      align-items: center;
+      min-height: 54px;
+    }
+
+    .scout-row.is-active {
+      border-color: var(--scout);
+    }
+
+    .scout-row-label {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding-right: 4px;
+    }
+
+    .scout-rate-btn {
+      height: 100%;
+      min-height: 42px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
-    .scout-big-btn:active {
-      transform: scale(0.985);
+    .scout-rate-btn:active {
+      transform: scale(0.98);
     }
 
-    .scout-big-btn.s-pos {
+    .scout-rate-btn.r-good {
       background: var(--hit-bg);
       border-color: var(--hit-border);
       color: #6ee7b7;
     }
 
-    .scout-big-btn.s-neg {
+    .scout-rate-btn.r-ok {
+      background: var(--to-bg);
+      border-color: var(--to-border);
+      color: #fcd34d;
+    }
+
+    .scout-rate-btn.r-bad {
       background: var(--miss-bg);
       border-color: var(--miss-border);
       color: #fca5a5;
-    }
-
-    .scout-big-btn.s-star {
-      background: var(--scout-bg);
-      border-color: var(--scout-border);
-      color: #e9d5ff;
-    }
-
-    .scout-count {
-      font-size: 28px;
-      font-weight: 800;
-    }
-
-    .scout-btn-title {
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .scout-btn-sub {
-      font-size: 10.5px;
-      opacity: 0.85;
     }
 
     .scout-feedback-card {
@@ -1422,6 +1388,16 @@
       }
       .scout-top-row {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .scout-row {
+        grid-template-columns: 1fr repeat(3, 1fr);
+      }
+      .scout-row-label {
+        grid-column: 1 / -1;
+        padding-right: 0;
       }
     }
   </style>
@@ -1689,34 +1665,16 @@
       <div id="scoutLivePane" style="flex:1; display:flex; flex-direction:column; gap:6px; min-height:0;">
         <div class="scout-top-row">
           <input type="text" class="scout-name-input" id="scoutPlayerInput" placeholder="Name" />
-          <div class="scout-focus-strip" id="scoutFocusStrip"></div>
+          <button type="button" class="btn" id="btnScoutStar">★ Einzelaktion notieren</button>
         </div>
 
-        <div class="scout-tap-grid">
-          <button type="button" class="scout-big-btn s-pos" id="btnScoutPos">
-            <span class="scout-count" id="scoutPosCount">0</span>
-            <span class="scout-btn-title">Stark umgesetzt (+)</span>
-            <span class="scout-btn-sub" id="scoutPosSub">Fokus sauber gezeigt</span>
-          </button>
-
-          <button type="button" class="scout-big-btn s-neg" id="btnScoutNeg">
-            <span class="scout-count" id="scoutNegCount">0</span>
-            <span class="scout-btn-title">Chance verpasst (–)</span>
-            <span class="scout-btn-sub" id="scoutNegSub">Passiv / zu hektisch</span>
-          </button>
-
-          <button type="button" class="scout-big-btn s-star" id="btnScoutStar">
-            <span class="scout-count">★</span>
-            <span class="scout-btn-title">Starke Einzelaktion</span>
-            <span class="scout-btn-sub" id="scoutStarSub">Antippen für 1-Satz-Notiz</span>
-          </button>
-        </div>
+        <div class="scout-matrix-live" id="scoutLiveMatrix"></div>
 
         <div class="bottom-strip">
-          <span id="scoutLastInfo">Fokus antippen und beobachten.</span>
+          <span id="scoutLastInfo">Kriterium rechts antippen: Gut, OK oder Schwach.</span>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn" id="btnScoutUndo" disabled>Undo</button>
-            <button type="button" class="btn btn-danger" id="btnScoutReset">Neuer Spieler</button>
+            <button type="button" class="btn btn-danger" id="btnScoutZero">Alles auf 0</button>
           </div>
         </div>
       </div>
@@ -1728,7 +1686,7 @@
             <div style="font-size:11px; color:var(--muted);" id="scoutFbFocus">Fokus: —</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <span class="tag" id="scoutFbRatio">0× stark · 0× verpasst</span>
+            <span class="tag" id="scoutFbRatio">Gut 0 · OK 0 · Schwach 0</span>
             <button type="button" class="btn" id="btnScoutCopy">Kopieren</button>
           </div>
         </div>
@@ -1742,7 +1700,7 @@
 
         <div class="scout-fb-box">
           <div class="scout-fb-label">2. Tipp für den nächsten Einsatz</div>
-          <div style="font-size:12.5px; font-weight:600;" id="scoutFbTip">Wähle einen Beobachtungs-Fokus aus.</div>
+          <div style="font-size:12.5px; font-weight:600;" id="scoutFbTip">Nach den ersten Taps erscheint hier der Fokus für den nächsten Einsatz.</div>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2236,7 +2194,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v10";
+    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v11";
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
@@ -2245,6 +2203,7 @@
         player: "",
         selectedFoci: [firstId],
         activeFocusId: firstId,
+        ratings: {},
         log: [],
         highlight: ""
       };
@@ -2336,18 +2295,31 @@
         ? raw.activeFocusId
         : selected[0];
 
+      const ratings = {};
+      selected.forEach((id) => {
+        const src = raw.ratings && typeof raw.ratings === "object" ? raw.ratings[id] : null;
+        ratings[id] = {
+          good: Math.max(0, Number(src && src.good) || 0),
+          ok: Math.max(0, Number(src && src.ok) || 0),
+          bad: Math.max(0, Number(src && src.bad) || 0)
+        };
+      });
+
       const log = Array.isArray(raw.log)
-        ? raw.log.filter((item) => item && typeof item === "object" && (item.kind === "pos" || item.kind === "neg"))
-            .map((item) => ({
-              kind: item.kind,
-              focusId: validIds.has(item.focusId) ? item.focusId : activeFocusId
-            }))
+        ? raw.log
+            .filter((item) => item && typeof item === "object" && validIds.has(item.focusId))
+            .map((item) => {
+              const rating = item.rating || (item.kind === "pos" ? "good" : item.kind === "neg" ? "bad" : null);
+              return rating ? { focusId: item.focusId, rating } : null;
+            })
+            .filter(Boolean)
         : [];
 
       return {
         player: typeof raw.player === "string" ? raw.player : "",
         selectedFoci: selected,
         activeFocusId,
+        ratings,
         log,
         highlight: typeof raw.highlight === "string" ? raw.highlight : ""
       };
@@ -3272,45 +3244,60 @@
       renderScout();
     }
 
-    function recordScoutTap(kind) {
+    function ensureScoutRatings(sc) {
+      if (!sc.ratings || typeof sc.ratings !== "object") sc.ratings = {};
+      sc.selectedFoci.forEach((id) => {
+        if (!sc.ratings[id]) sc.ratings[id] = { good: 0, ok: 0, bad: 0 };
+      });
+    }
+
+    function recordScoutRating(focusId, rating) {
       const sc = curScout();
-      const focusId = sc.selectedFoci.includes(sc.activeFocusId) ? sc.activeFocusId : sc.selectedFoci[0];
-      sc.log.push({ kind, focusId });
+      ensureScoutRatings(sc);
+      sc.activeFocusId = focusId;
+      sc.ratings[focusId][rating] = Number(sc.ratings[focusId][rating] || 0) + 1;
+      sc.log.push({ focusId, rating });
       save();
       renderScout();
     }
 
     function undoScoutTap() {
       const sc = curScout();
-      if (!sc.log.length) return;
-      sc.log.pop();
+      ensureScoutRatings(sc);
+      const last = sc.log.pop();
+      if (!last) return;
+      const r = sc.ratings[last.focusId];
+      if (r && r[last.rating] > 0) r[last.rating] -= 1;
       save();
       renderScout();
     }
 
-    function resetScout() {
-      const sportId = state.sportId;
-      const prevFoci = [...curScout().selectedFoci];
-      state.scout[sportId] = {
-        ...defaultScoutState(sportId),
-        selectedFoci: prevFoci.length ? prevFoci : defaultScoutState(sportId).selectedFoci,
-        activeFocusId: prevFoci[0] || defaultScoutState(sportId).activeFocusId
-      };
+    function zeroScoutRatings() {
+      const sc = curScout();
+      sc.ratings = {};
+      sc.log = [];
+      ensureScoutRatings(sc);
       save();
-      goDetails(sportId);
+      renderScout();
+    }
+
+    function ratingLabel(rating) {
+      if (rating === "good") return "Gut";
+      if (rating === "ok") return "OK";
+      return "Schwach";
     }
 
     function copyScoutFeedback() {
       const sp = SPORTS[state.sportId];
       const sc = curScout();
+      ensureScoutRatings(sc);
       const playerName = sc.player.trim() || "Scout";
       const lines = [
         `SCOUT-FEEDBACK — ${sp.name.toUpperCase()} (${playerName})`,
         ...sc.selectedFoci.map((id) => {
           const f = getScoutFocusById(state.sportId, id);
-          const pos = sc.log.filter((x) => x.focusId === id && x.kind === "pos").length;
-          const neg = sc.log.filter((x) => x.focusId === id && x.kind === "neg").length;
-          return `- ${f.title} [${f.label}]: +${pos} / -${neg}`;
+          const r = sc.ratings[id] || { good: 0, ok: 0, bad: 0 };
+          return `- ${f.title}: Gut ${r.good} · OK ${r.ok} · Schwach ${r.bad}`;
         }),
         `Einzelaktion: ${sc.highlight || "—"}`
       ];
@@ -3320,10 +3307,8 @@
     function renderScout() {
       const sp = SPORTS[state.sportId];
       const sc = curScout();
+      ensureScoutRatings(sc);
       const selectedIds = sc.selectedFoci.length ? sc.selectedFoci : [sp.scoutFoci[0].id];
-      const activeFocusId = selectedIds.includes(sc.activeFocusId) ? sc.activeFocusId : selectedIds[0];
-      sc.activeFocusId = activeFocusId;
-      const activeFocus = getScoutFocusById(state.sportId, activeFocusId);
       const playerName = sc.player.trim() || "Scout";
 
       document.getElementById("scoutHeaderTag").textContent = playerName;
@@ -3331,74 +3316,79 @@
       const pInput = document.getElementById("scoutPlayerInput");
       if (document.activeElement !== pInput) pInput.value = sc.player || "";
 
-      const strip = document.getElementById("scoutFocusStrip");
-      strip.innerHTML = "";
-      selectedIds.forEach((id) => {
-        const f = getScoutFocusById(state.sportId, id);
-        const pos = sc.log.filter((x) => x.focusId === id && x.kind === "pos").length;
-        const neg = sc.log.filter((x) => x.focusId === id && x.kind === "neg").length;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "scout-focus-pill" + (id === activeFocusId ? " active" : "");
-        btn.innerHTML = `<span>${f.label}</span><span class="scout-pill-score">+${pos}/–${neg}</span>`;
-        btn.addEventListener("click", () => {
-          sc.activeFocusId = id;
-          save();
-          renderScout();
-        });
-        strip.appendChild(btn);
-      });
+      const liveMatrix = document.getElementById("scoutLiveMatrix");
+      liveMatrix.innerHTML = "";
 
-      const posCount = sc.log.filter((x) => x.kind === "pos").length;
-      const negCount = sc.log.filter((x) => x.kind === "neg").length;
-      document.getElementById("scoutPosCount").textContent = String(posCount);
-      document.getElementById("scoutNegCount").textContent = String(negCount);
-      document.getElementById("scoutPosSub").textContent = `${activeFocus.label}: sauber gezeigt`;
-      document.getElementById("scoutNegSub").textContent = activeFocus.type === "avoid" ? "Trotzdem passiert" : "Passiv / zu hektisch";
-      document.getElementById("scoutStarSub").textContent = sc.highlight ? `Notiert: «${sc.highlight}»` : "Antippen für 1-Satz-Notiz";
+      let totalGood = 0;
+      let totalOk = 0;
+      let totalBad = 0;
+
+      const stats = selectedIds.map((id) => {
+        const f = getScoutFocusById(state.sportId, id);
+        const r = sc.ratings[id] || { good: 0, ok: 0, bad: 0 };
+        totalGood += r.good;
+        totalOk += r.ok;
+        totalBad += r.bad;
+
+        const row = document.createElement("div");
+        row.className = "scout-row" + (id === sc.activeFocusId ? " is-active" : "");
+        row.innerHTML = `
+          <div class="scout-row-label">${f.title}</div>
+          <button type="button" class="scout-rate-btn r-good"><span>Gut</span><span>${r.good}</span></button>
+          <button type="button" class="scout-rate-btn r-ok"><span>OK</span><span>${r.ok}</span></button>
+          <button type="button" class="scout-rate-btn r-bad"><span>Schwach</span><span>${r.bad}</span></button>
+        `;
+        const [bGood, bOk, bBad] = row.querySelectorAll("button");
+        bGood.addEventListener("click", () => recordScoutRating(id, "good"));
+        bOk.addEventListener("click", () => recordScoutRating(id, "ok"));
+        bBad.addEventListener("click", () => recordScoutRating(id, "bad"));
+        liveMatrix.appendChild(row);
+
+        return { f, good: r.good, ok: r.ok, bad: r.bad, total: r.good + r.ok + r.bad };
+      });
 
       const last = sc.log[sc.log.length - 1];
       if (last) {
         const lf = getScoutFocusById(state.sportId, last.focusId);
-        document.getElementById("scoutLastInfo").innerHTML = `Letzter Tap: <strong>${lf.label} · ${last.kind === "pos" ? "Stark (+)" : "Verpasst (–)"}</strong>`;
+        document.getElementById("scoutLastInfo").innerHTML =
+          `Letzter Tap: <strong>${lf.label} · ${ratingLabel(last.rating)} (+1)</strong>`;
       } else {
-        document.getElementById("scoutLastInfo").textContent = `Fokus aktiv: ${activeFocus.title}`;
+        document.getElementById("scoutLastInfo").textContent = "Kriterium rechts antippen: Gut, OK oder Schwach.";
       }
       document.getElementById("btnScoutUndo").disabled = sc.log.length === 0;
 
       document.getElementById("scoutFbPlayer").textContent = playerName;
-      document.getElementById("scoutFbFocus").textContent = `${selectedIds.length} gewählte Kompetenzen`;
-      document.getElementById("scoutFbRatio").textContent = `${posCount}× stark · ${negCount}× verpasst`;
+      document.getElementById("scoutFbFocus").textContent = `${selectedIds.length} gewählte Kriterien`;
+      document.getElementById("scoutFbRatio").textContent =
+        `Gut ${totalGood} · OK ${totalOk} · Schwach ${totalBad}`;
 
       const matrix = document.getElementById("scoutMatrix");
       matrix.innerHTML = "";
-      let worstFocus = activeFocus;
-      let worstNeg = -1;
-
-      selectedIds.forEach((id) => {
-        const f = getScoutFocusById(state.sportId, id);
-        const pos = sc.log.filter((x) => x.focusId === id && x.kind === "pos").length;
-        const neg = sc.log.filter((x) => x.focusId === id && x.kind === "neg").length;
-        if (neg > worstNeg) {
-          worstNeg = neg;
-          worstFocus = f;
-        }
+      stats.forEach(({ f, good, ok, bad }) => {
         const row = document.createElement("div");
         row.className = "scout-matrix-row";
         row.innerHTML = `
           <div>
             <div class="scout-matrix-title">${f.title}</div>
-            <div class="scout-matrix-sub">${f.area}${f.type === "avoid" ? ` · ${f.typeLabel}` : ""}</div>
+            <div class="scout-matrix-sub">${f.area}</div>
           </div>
-          <span class="tag">+${pos} · –${neg}</span>
+          <span class="tag">Gut ${good} · OK ${ok} · Schwach ${bad}</span>
         `;
         matrix.appendChild(row);
       });
 
+      const best = [...stats].sort((a, b) => (b.good - b.bad) - (a.good - a.bad))[0];
+      const nextFocus = [...stats].sort((a, b) => (b.bad * 2 + b.ok) - (a.bad * 2 + a.ok))[0];
+
       document.getElementById("scoutFbHighlight").textContent = sc.highlight
         ? `«${sc.highlight}»`
-        : (posCount > 0 ? `${posCount}-mal starke Umsetzungen im Fokus «${activeFocus.label}».` : "Noch keine Einzelaktion notiert.");
-      document.getElementById("scoutFbTip").textContent = `${worstFocus.label}: ${worstFocus.tip}`;
+        : (totalGood > 0 && best
+            ? `Stärkstes Kriterium: ${best.f.title} (${best.good}× Gut).`
+            : "Noch keine Einzelaktion notiert.");
+
+      document.getElementById("scoutFbTip").textContent = nextFocus && nextFocus.total > 0
+        ? `${nextFocus.f.label}: ${nextFocus.f.tip}`
+        : "Nach den ersten Taps erscheint hier der Fokus für den nächsten Einsatz.";
     }
 
     /* ================= EVENTS ================= */
@@ -3463,11 +3453,19 @@
     document.getElementById("tabScoutLive").addEventListener("click", () => setScoutTab("live"));
     document.getElementById("tabScoutFeedback").addEventListener("click", () => setScoutTab("feedback"));
     document.getElementById("scoutPlayerInput").addEventListener("input", (e) => { curScout().player = e.target.value; save(); renderScout(); });
-    document.getElementById("btnScoutPos").addEventListener("click", () => recordScoutTap("pos"));
-    document.getElementById("btnScoutNeg").addEventListener("click", () => recordScoutTap("neg"));
     document.getElementById("btnScoutUndo").addEventListener("click", undoScoutTap);
-    document.getElementById("btnScoutReset").addEventListener("click", resetScout);
-    document.getElementById("btnScoutReset2").addEventListener("click", resetScout);
+    document.getElementById("btnScoutZero").addEventListener("click", zeroScoutRatings);
+    document.getElementById("btnScoutReset2").addEventListener("click", () => {
+      const sportId = state.sportId;
+      const prevFoci = [...curScout().selectedFoci];
+      state.scout[sportId] = {
+        ...defaultScoutState(sportId),
+        selectedFoci: prevFoci.length ? prevFoci : defaultScoutState(sportId).selectedFoci,
+        activeFocusId: prevFoci[0] || defaultScoutState(sportId).activeFocusId
+      };
+      save();
+      goDetails(sportId);
+    });
     document.getElementById("btnScoutCopy").addEventListener("click", copyScoutFeedback);
     document.getElementById("btnScoutStar").addEventListener("click", () => {
       document.getElementById("scoutStarInput").value = curScout().highlight || "";
