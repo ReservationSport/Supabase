@@ -1480,7 +1480,7 @@
   <div id="landingView">
     <div class="bar">
       <div class="bar-group">
-        <img src="logo.jpeg" alt="Courtside-View Logo" class="brand-logo" />
+        <img src="logo.jpeg" alt="Courtside-View" class="brand-logo" />
         <span class="brand">Courtside-View</span>
       </div>
       <span class="bar-hint">Modus wählen</span>
@@ -1955,10 +1955,14 @@
           { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Scheibe im letzten Moment noch gefangen" }
         ],
         scoutFoci: [
-          { id: "uf_cut", area: "Angriff", title: "Aktiv freilaufen", label: "Freilaufen", plural: "Freiläufe", type: "pos", typeLabel: "Positiv", tip: "Mit einem kurzen Antritt in die Lücke starten und klar anzeigen, wohin der Pass soll." },
-          { id: "uf_catch", area: "Angriff", title: "Sicher fangen", label: "Fangen", plural: "Fänge", type: "pos", typeLabel: "Positiv", tip: "Immer entgegenlaufen und die Scheibe konsequent mit beiden Händen sichern." },
-          { id: "uf_short", area: "Angriff", title: "Kurze Pässe", label: "Kurze Pässe", plural: "Pässe", type: "pos", typeLabel: "Positiv", tip: "Lieber den sicheren kurzen Pass zum freien Mitspieler wählen statt den Risiko-Pass." },
-          { id: "uf_def", area: "Defensive", title: "Eng verteidigen", label: "Verteidigen", plural: "Verteidigungen", type: "pos", typeLabel: "Positiv", tip: "Nach Scheibenverlust sofort nah an deinem Gegenspieler dranbleiben." }
+          { id: "uf_pass", area: "Angriff", title: "Passspiel — spielt präzise und kontrolliert", label: "Passspiel", plural: "Pässe", type: "pos", typeLabel: "Positiv", tip: "Kurz stoppen, freien Mitspieler ansehen und sauber in den Lauf spielen." },
+          { id: "uf_catch", area: "Technik", title: "Fangen — fängt die Scheibe sicher", label: "Fangen", plural: "Fänge", type: "pos", typeLabel: "Positiv", tip: "Der Scheibe aktiv entgegenlaufen und mit beiden Händen konsequent sichern." },
+          { id: "uf_cut", area: "Taktik", title: "Freilaufen — startet aktiv in Lücken und bietet sich an", label: "Freilaufen", plural: "Freiläufe", type: "pos", typeLabel: "Positiv", tip: "Mit klarem Richtungswechsel in den freien Raum starten statt zu warten." },
+          { id: "uf_tactics", area: "Spielaufbau", title: "Taktik — erkennt Spielsituation und passt im richtigen Moment", label: "Taktik", plural: "Situationen", type: "pos", typeLabel: "Positiv", tip: "Früh den freien Raum lesen und den Ball vor dem Druckaufbau weiterleiten." },
+          { id: "uf_throws", area: "Technik", title: "Wurfauswahl — wählt passende Würfe (Vorhand, Rückhand, Überkopf) je nach Situation", label: "Wurfauswahl", plural: "Würfe", type: "pos", typeLabel: "Positiv", tip: "Den Wurf an Wind, Winkel und Verteidigung anpassen statt auf einen Lieblingstyp zu beharren." },
+          { id: "uf_transition", area: "Umschalten", title: "Umschaltverhalten — schaltet nach Scheibenverlust und -gewinn sofort um", label: "Umschalten", plural: "Umschaltmomente", type: "pos", typeLabel: "Positiv", tip: "Nach dem Turnover sofort den nächsten Gegenspieler aufnehmen, nach Gewinn Tempo aufbauen." },
+          { id: "uf_def", area: "Defensive", title: "Verteidigung — bleibt eng am Gegner und stellt Passwege zu", label: "Verteidigung", plural: "Verteidigungen", type: "pos", typeLabel: "Positiv", tip: "Körperausrichtung halten, aktiv mit den Armen arbeiten und Fouls vermeiden." },
+          { id: "uf_spirit", area: "Spielkultur", title: "Fairness — lebt den Ehrenkodex \"spirit of the game\"", label: "Fairness", plural: "Momente", type: "pos", typeLabel: "Positiv", tip: "Kurze Kommandos geben, Calls ruhig klären und faires Spiel vorleben." }
         ]
       },
       tchoukball: {
@@ -2106,7 +2110,7 @@
       }
     };
 
-    const STORAGE_KEY = "sportdesk_bbzo_courtside_view_v16";
+    const STORAGE_KEY = "courtside_view_v18";
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
@@ -3253,7 +3257,7 @@
       ensureScoutRatings(sc);
       const playerName = (sc.player || "").trim() || "—";
       const lines = [
-        `SCOUT-FEEDBACK — ${sp.name.toUpperCase()} (${playerName})`,
+        `COURTSIDE-VIEW SCOUT — ${sp.name.toUpperCase()} (${playerName})`,
         ...sc.selectedFoci.map((id) => {
           const f = getScoutFocusById(state.sportId, id);
           const r = sc.ratings[id] || { good: 0, ok: 0, bad: 0 };
