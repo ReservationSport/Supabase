@@ -360,7 +360,7 @@
 
     .cat-pick-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 6px;
     }
 
@@ -656,6 +656,10 @@
       min-height: 0;
     }
 
+    .shot-line.no-zone {
+      grid-template-columns: 1fr 1fr;
+    }
+
     .shot-label {
       display: flex;
       flex-direction: column;
@@ -701,6 +705,12 @@
       background: var(--miss-bg);
       border-color: var(--miss-border);
       color: #fca5a5;
+    }
+
+    .tap-neutral {
+      background: var(--to-bg);
+      border-color: var(--to-border);
+      color: #fcd34d;
     }
 
     .to-pane {
@@ -1877,12 +1887,6 @@
       { id: "white", label: "Weiss", hex: "#f8fafc", bg: "rgba(248, 250, 252, 0.16)", text: "#f8fafc" }
     ];
 
-    const ANALYST_CATEGORIES = [
-      { id: "shot", label: "Würfe" },
-      { id: "to", label: "Ballverluste (Turnovers)" },
-      { id: "reb", label: "Rebounds" }
-    ];
-
     const ICONS = {
       basketball: `<img src="basket.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`,
       frisbee: `<img src="frisbee.jpeg" alt="" class="sport-card-icon" aria-hidden="true" />`,
@@ -1910,10 +1914,18 @@
       basketball: {
         id: "basketball",
         name: "Basketball",
+        analystCategories: [
+          { id: "shot", label: "Würfe" },
+          { id: "to", label: "Ballverluste (Turnovers)" },
+          { id: "reb", label: "Rebounds" }
+        ],
         actionTabLabel: "Würfe",
+        toTabLabel: "Ballverluste",
         shotMetricLabel: "Würfe",
+        toMetricLabel: "Ballverluste",
         hit: "Treffer",
         miss: "Fehlwurf",
+        missTone: "miss",
         toCols: 3,
         zones: [
           { id: "near", label: "Nahe", sub: "Korbleger / unter dem Korb" },
@@ -1971,10 +1983,17 @@
       frisbee: {
         id: "frisbee",
         name: "Ultimate Frisbee",
-        actionTabLabel: "Abschlussversuche",
-        shotMetricLabel: "Abschlussversuche",
+        analystCategories: [
+          { id: "shot", label: "Punkte" },
+          { id: "to", label: "Turnovers (Scheibenverluste)" }
+        ],
+        actionTabLabel: "Punkte",
+        toTabLabel: "Turnovers",
+        shotMetricLabel: "Punkte-Versuche",
+        toMetricLabel: "Turnovers",
         hit: "Punkt",
         miss: "Kein Punkt",
+        missTone: "miss",
         toCols: 2,
         zones: [
           { id: "short_ez", label: "Endzone kurz", sub: "Bis ca. 10 m" },
@@ -2018,10 +2037,17 @@
       tchoukball: {
         id: "tchoukball",
         name: "Tchoukball",
-        actionTabLabel: "Abschlussversuche",
-        shotMetricLabel: "Abschlussversuche",
+        analystCategories: [
+          { id: "to", label: "Ballverluste / Fehler" },
+          { id: "shot", label: "Würfe auf das Frame" }
+        ],
+        actionTabLabel: "Würfe auf das Frame",
+        toTabLabel: "Ballverluste / Fehler",
+        shotMetricLabel: "Würfe auf das Frame",
+        toMetricLabel: "Ballverluste / Fehler",
         hit: "Punkt",
         miss: "Abgewehrt",
+        missTone: "miss",
         toCols: 2,
         zones: [
           { id: "close_frame", label: "Nahwurf", sub: "Zonenrand" },
@@ -2031,7 +2057,7 @@
           { id: "pass_err", label: "Fehlpass" },
           { id: "steps", label: "Schritt / >3 Pässe" },
           { id: "zone_err", label: "Zonenfehler" },
-          { id: "frame_err", label: "Frame / Aus" }
+          { id: "frame_err", label: "Rahmen / Aus" }
         ],
         coachFoci: [
           "Pässe mitzählen (maximal 3 Pässe)!",
@@ -2065,10 +2091,17 @@
       unihockey: {
         id: "unihockey",
         name: "Unihockey",
-        actionTabLabel: "Abschlussversuche",
-        shotMetricLabel: "Abschlussversuche",
+        analystCategories: [
+          { id: "shot", label: "Abschlüsse" },
+          { id: "to", label: "Ballverluste" }
+        ],
+        actionTabLabel: "Abschlüsse",
+        toTabLabel: "Ballverluste",
+        shotMetricLabel: "Abschlüsse",
+        toMetricLabel: "Ballverluste",
         hit: "Tor",
         miss: "Kein Tor",
+        missTone: "miss",
         toCols: 2,
         zones: [
           { id: "slot", label: "Slot", sub: "Torraum / Nah" },
@@ -2113,16 +2146,19 @@
       volleyball: {
         id: "volleyball",
         name: "Volleyball",
-        actionTabLabel: "Abschlussversuche",
-        shotMetricLabel: "Abschlussversuche",
-        hit: "Punkt",
-        miss: "Im Spiel",
-        toCols: 2,
-        zones: [
-          { id: "spike", label: "Schmetterschlag", sub: "Angriff" },
-          { id: "tip", label: "Lob / Finte", sub: "Gelegt" },
-          { id: "serve", label: "Service", sub: "Aufschlag-Punkt" }
+        analystCategories: [
+          { id: "to", label: "Fehler (Punkte für den Gegner)" },
+          { id: "shot", label: "Spielaufbau vs. Gratis-Ball" }
         ],
+        actionTabLabel: "Spielaufbau vs. Gratis-Ball",
+        toTabLabel: "Fehler (Gegner-Punkte)",
+        shotMetricLabel: "Rückgaben übers Netz",
+        toMetricLabel: "Eigenfehler",
+        hit: "Spielaufbau",
+        miss: "Gratis-Ball",
+        missTone: "neutral",
+        toCols: 2,
+        zones: [],
         turnovers: [
           { id: "net_out", label: "Netz / Aus" },
           { id: "receive_err", label: "Annahme / Zuspiel" },
@@ -2160,7 +2196,7 @@
       }
     };
 
-    const STORAGE_KEY = "courtside_view_v19";
+    const STORAGE_KEY = "courtside_view_v20";
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
@@ -2189,10 +2225,10 @@
       sportId: "basketball",
       analystConfig: {
         basketball: defaultAnalystConfig(),
-        frisbee: { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" },
-        tchoukball: { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" },
-        unihockey: { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" },
-        volleyball: { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" }
+        frisbee: defaultAnalystConfig(),
+        tchoukball: defaultAnalystConfig(),
+        unihockey: defaultAnalystConfig(),
+        volleyball: defaultAnalystConfig()
       },
       events: { basketball: [], frisbee: [], tchoukball: [], unihockey: [], volleyball: [] },
       coach: {
@@ -2336,26 +2372,15 @@
           Object.keys(SPORTS).forEach((k) => {
             const cfg = d.analystConfig[k];
             if (!cfg) return;
-            if (k === "basketball") {
-              const teams = sanitizeColorListAllowEmpty(cfg.teams);
-              const categories = sanitizeCategoriesAllowEmpty(cfg.categories, ["shot", "to", "reb"]);
-              state.analystConfig.basketball = {
-                teams,
-                categories,
-                activeTeam: teams.includes(cfg.activeTeam) ? cfg.activeTeam : (teams[0] || null),
-                activeCategory: categories.includes(cfg.activeCategory) ? cfg.activeCategory : (categories[0] || null)
-              };
-            } else {
-              const teams = sanitizeColorList(cfg.teams, ["blue", "red"]);
-              const categories = sanitizeCategoriesAllowEmpty(cfg.categories, ["shot", "to"]);
-              const cats = categories.length ? categories : ["shot", "to"];
-              state.analystConfig[k] = {
-                teams,
-                categories: cats,
-                activeTeam: teams.includes(cfg.activeTeam) ? cfg.activeTeam : teams[0],
-                activeCategory: cats.includes(cfg.activeCategory) ? cfg.activeCategory : cats[0]
-              };
-            }
+            const validCatIds = SPORTS[k].analystCategories.map((c) => c.id);
+            const teams = sanitizeColorListAllowEmpty(cfg.teams);
+            const categories = sanitizeCategoriesAllowEmpty(cfg.categories, validCatIds);
+            state.analystConfig[k] = {
+              teams,
+              categories,
+              activeTeam: teams.includes(cfg.activeTeam) ? cfg.activeTeam : (teams[0] || null),
+              activeCategory: categories.includes(cfg.activeCategory) ? cfg.activeCategory : (categories[0] || null)
+            };
           });
         }
 
@@ -2406,11 +2431,9 @@
     }
 
     function activeAnalystCategories() {
-      const cfg = curAnalystConfig();
-      if (state.sportId === "basketball") {
-        return (cfg.categories || []).filter((id) => ["shot", "to", "reb"].includes(id));
-      }
-      return (cfg.categories || []).filter((id) => ["shot", "to"].includes(id));
+      const sp = SPORTS[state.sportId];
+      const validIds = sp.analystCategories.map((c) => c.id);
+      return (curAnalystConfig().categories || []).filter((id) => validIds.includes(id));
     }
 
     function getTeamLabel(colorId) {
@@ -2507,7 +2530,7 @@
         btn.disabled = !(sc.player || "").trim();
         return;
       }
-      if (state.pillar === "analyse" && state.sportId === "basketball") {
+      if (state.pillar === "analyse") {
         const cfg = curAnalystConfig();
         const hasTeam = Array.isArray(cfg.teams) && cfg.teams.length > 0;
         const hasCat = Array.isArray(cfg.categories) && cfg.categories.length > 0;
@@ -2585,14 +2608,13 @@
 
       if (state.pillar === "analyse") {
         const cfg = curAnalystConfig();
-        const isBasketball = sportId === "basketball";
         const selectedTeams = cfg.teams || [];
         const selectedCats = cfg.categories || [];
 
         const box1 = document.createElement("div");
         box1.className = "step-box";
         box1.innerHTML = `
-          <div class="step-label">Beteiligte Teams (Farben antippen, max. 4${isBasketball ? ", min. 1" : ""})</div>
+          <div class="step-label">Beteiligte Teams (Farben antippen, min. 1, max. 4)</div>
           <div class="color-palette-grid" id="detailAnalystColorsGrid"></div>
           <div class="step-label" style="margin-top:2px;">Aktiv (${selectedTeams.length}/${MAX_TEAM_COLORS}): ${selectedTeams.length ? selectedTeams.map((id) => getTeamLabel(id)).join(" · ") : "Keine gewählt"}</div>
         `;
@@ -2609,11 +2631,7 @@
           b.textContent = col.label;
           applyColorButtonStyle(b, col.id, isSelected);
           b.addEventListener("click", () => {
-            if (isBasketball) {
-              toggleMultiColorAllowEmpty(cfg.teams, col.id);
-            } else {
-              toggleMultiColorKeepMinOne(cfg.teams, col.id);
-            }
+            toggleMultiColorAllowEmpty(cfg.teams, col.id);
             if (!cfg.teams.includes(cfg.activeTeam)) {
               cfg.activeTeam = cfg.teams[0] || null;
             }
@@ -2623,35 +2641,33 @@
           palette.appendChild(b);
         });
 
-        if (isBasketball) {
-          const box2 = document.createElement("div");
-          box2.className = "step-box";
-          box2.innerHTML = `
-            <div class="step-label">Was soll analysiert werden? (Mehrfachauswahl, min. 1)</div>
-            <div class="cat-pick-grid" id="detailAnalystCatsGrid"></div>
-          `;
-          body.appendChild(box2);
+        const box2 = document.createElement("div");
+        box2.className = "step-box";
+        box2.innerHTML = `
+          <div class="step-label">Was soll analysiert werden? (Mehrfachauswahl, min. 1)</div>
+          <div class="cat-pick-grid" id="detailAnalystCatsGrid"></div>
+        `;
+        body.appendChild(box2);
 
-          const catsGrid = box2.querySelector("#detailAnalystCatsGrid");
-          ANALYST_CATEGORIES.forEach((cat) => {
-            const isSel = selectedCats.includes(cat.id);
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "pick-btn" + (isSel ? " active" : "");
-            b.textContent = cat.label;
-            b.addEventListener("click", () => {
-              const idx = cfg.categories.indexOf(cat.id);
-              if (idx >= 0) cfg.categories.splice(idx, 1);
-              else cfg.categories.push(cat.id);
-              if (!cfg.categories.includes(cfg.activeCategory)) {
-                cfg.activeCategory = cfg.categories[0] || null;
-              }
-              save();
-              goDetails(sportId);
-            });
-            catsGrid.appendChild(b);
+        const catsGrid = box2.querySelector("#detailAnalystCatsGrid");
+        sp.analystCategories.forEach((cat) => {
+          const isSel = selectedCats.includes(cat.id);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "pick-btn" + (isSel ? " active" : "");
+          b.textContent = cat.label;
+          b.addEventListener("click", () => {
+            const idx = cfg.categories.indexOf(cat.id);
+            if (idx >= 0) cfg.categories.splice(idx, 1);
+            else cfg.categories.push(cat.id);
+            if (!cfg.categories.includes(cfg.activeCategory)) {
+              cfg.activeCategory = cfg.categories[0] || null;
+            }
+            save();
+            goDetails(sportId);
           });
-        }
+          catsGrid.appendChild(b);
+        });
       } else if (state.pillar === "coach") {
         const c = curCoach();
         const box1 = document.createElement("div");
@@ -2826,11 +2842,7 @@
     function resetDetailsForCurrentMode() {
       const sportId = state.sportId;
       if (state.pillar === "analyse") {
-        if (sportId === "basketball") {
-          state.analystConfig.basketball = defaultAnalystConfig();
-        } else {
-          state.analystConfig[sportId] = { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" };
-        }
+        state.analystConfig[sportId] = defaultAnalystConfig();
         state.events[sportId] = [];
       } else if (state.pillar === "coach") {
         state.coach[sportId] = { color: "blue", foci: [], violations: {}, ampel: "", note: "" };
@@ -2844,7 +2856,7 @@
     }
 
     function launchPillarFromDetails() {
-      if (state.pillar === "analyse" && state.sportId === "basketball") {
+      if (state.pillar === "analyse") {
         const cfg = curAnalystConfig();
         if (!(cfg.teams && cfg.teams.length && cfg.categories && cfg.categories.length)) return;
         if (!cfg.teams.includes(cfg.activeTeam)) cfg.activeTeam = cfg.teams[0];
@@ -2916,13 +2928,14 @@
       const colors = activeAnalystColors();
       const cfg = curAnalystConfig();
       const team = colors.length === 1 ? colors[0] : (colors.includes(cfg.activeTeam) ? cfg.activeTeam : colors[0]);
+      const outcomeText = made ? sp.hit : sp.miss;
       curEvents().push({
         id: Date.now() + Math.random(),
         team,
         type: "shot",
-        zoneId,
+        zoneId: z ? z.id : "general",
         made,
-        text: `${z ? z.label : zoneId}: ${made ? sp.hit : sp.miss}`
+        text: z ? `${z.label}: ${outcomeText}` : outcomeText
       });
       save();
       renderAnalysis();
@@ -2939,7 +2952,7 @@
         team,
         type: "to",
         toId,
-        text: `TO: ${t ? t.label : toId}`
+        text: `${t ? t.label : toId}`
       });
       save();
       renderAnalysis();
@@ -2979,6 +2992,7 @@
       const targetTeam = isSingle ? colors[0] : (colors.includes(cfg.activeTeam) ? cfg.activeTeam : colors[0]);
       const targetCat = categories.includes(cfg.activeCategory) ? cfg.activeCategory : categories[0];
       const teamEv = ev.filter((e) => e.team === targetTeam);
+      const hasReb = sp.analystCategories.some((c) => c.id === "reb");
 
       document.getElementById("topTotalTag").textContent = `${ev.length} Ereignisse`;
 
@@ -3004,9 +3018,10 @@
             btn.style.background = cMeta.bg;
             btn.style.borderColor = cMeta.hex;
           }
+          const summaryMini = hasReb ? `${sh} · ${to} · ${reb}` : `${sh} · ${to}`;
           btn.innerHTML = `
             <span class="team-switch-left"><span>${cMeta.label}${isAct ? " *" : ""}</span></span>
-            <span>${sh} · ${to} TO · ${reb} REB</span>
+            <span>${summaryMini}</span>
           `;
           btn.addEventListener("click", () => {
             cfg.activeTeam = colorId;
@@ -3022,14 +3037,13 @@
       catRow.innerHTML = "";
 
       categories.forEach((catId) => {
-        const meta = ANALYST_CATEGORIES.find((c) => c.id === catId) || { id: catId, label: catId };
-        const label = catId === "shot" ? sp.actionTabLabel : meta.label;
+        const meta = sp.analystCategories.find((c) => c.id === catId) || { id: catId, label: catId };
         const cnt = teamEv.filter((e) => e.type === catId).length;
         const isAct = targetCat === catId;
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "type-switch-btn" + (isAct ? (catId === "shot" ? " active-shot" : catId === "to" ? " active-to" : " active-reb") : "");
-        btn.innerHTML = `<span>${label}</span><span>${cnt}</span>`;
+        btn.innerHTML = `<span>${meta.label}</span><span>${cnt}</span>`;
         btn.addEventListener("click", () => setAnalystCategory(catId));
         catRow.appendChild(btn);
       });
@@ -3043,25 +3057,48 @@
 
       if (targetCat === "shot") {
         shotsPane.innerHTML = "";
-        sp.zones.forEach((z) => {
-          const hits = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && e.made).length;
-          const misses = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && !e.made).length;
+        const missClass = sp.missTone === "neutral" ? "tap-neutral" : "tap-miss";
 
+        if (!sp.zones || !sp.zones.length) {
+          const hits = teamEv.filter((e) => e.type === "shot" && e.made).length;
+          const misses = teamEv.filter((e) => e.type === "shot" && !e.made).length;
           const line = document.createElement("div");
-          line.className = "shot-line";
+          line.className = "shot-line no-zone";
           line.innerHTML = `
-            <div class="shot-label">
-              <span class="shot-zone-title">${z.label}</span>
-              <span class="shot-zone-sub">${z.sub}</span>
-            </div>
-            <button type="button" class="big-tap tap-hit"><span>${sp.hit}</span><span>${hits}</span></button>
-            <button type="button" class="big-tap tap-miss"><span>${sp.miss}</span><span>${misses}</span></button>
+            <button type="button" class="big-tap tap-hit" style="flex-direction:column; justify-content:center; gap:6px; font-size:14px;">
+              <span>${sp.hit}</span>
+              <span class="reb-num">${hits}</span>
+            </button>
+            <button type="button" class="big-tap ${missClass}" style="flex-direction:column; justify-content:center; gap:6px; font-size:14px;">
+              <span>${sp.miss}</span>
+              <span class="reb-num">${misses}</span>
+            </button>
           `;
           const btns = line.querySelectorAll("button");
-          btns[0].addEventListener("click", () => recordShot(z.id, true));
-          btns[1].addEventListener("click", () => recordShot(z.id, false));
+          btns[0].addEventListener("click", () => recordShot("general", true));
+          btns[1].addEventListener("click", () => recordShot("general", false));
           shotsPane.appendChild(line);
-        });
+        } else {
+          sp.zones.forEach((z) => {
+            const hits = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && e.made).length;
+            const misses = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && !e.made).length;
+
+            const line = document.createElement("div");
+            line.className = "shot-line";
+            line.innerHTML = `
+              <div class="shot-label">
+                <span class="shot-zone-title">${z.label}</span>
+                <span class="shot-zone-sub">${z.sub}</span>
+              </div>
+              <button type="button" class="big-tap tap-hit"><span>${sp.hit}</span><span>${hits}</span></button>
+              <button type="button" class="big-tap ${missClass}"><span>${sp.miss}</span><span>${misses}</span></button>
+            `;
+            const btns = line.querySelectorAll("button");
+            btns[0].addEventListener("click", () => recordShot(z.id, true));
+            btns[1].addEventListener("click", () => recordShot(z.id, false));
+            shotsPane.appendChild(line);
+          });
+        }
       } else if (targetCat === "to") {
         toPane.classList.toggle("cols-2", sp.toCols === 2);
         toPane.innerHTML = "";
@@ -3096,6 +3133,7 @@
       const list = curEvents().filter((e) => e.team === colorId);
       const shots = list.filter((e) => e.type === "shot");
       const hits = shots.filter((e) => e.made);
+      const misses = shots.filter((e) => !e.made);
       const tos = list.filter((e) => e.type === "to");
       const rebOff = list.filter((e) => e.type === "reb" && e.rebKind === "off").length;
       const rebDef = list.filter((e) => e.type === "reb" && e.rebKind === "def").length;
@@ -3106,28 +3144,52 @@
       const toPct = total ? 100 - shotPct : 0;
       const hitPct = shots.length ? Math.round((hits.length / shots.length) * 100) : 0;
 
+      const toBreakdown = sp.turnovers.map((t) => ({
+        label: t.label,
+        count: tos.filter((e) => e.toId === t.id).length
+      }));
+
       let topTo = "—";
       if (tos.length) {
-        const map = {};
-        tos.forEach((e) => { map[e.toId] = (map[e.toId] || 0) + 1; });
-        const bestId = Object.keys(map).sort((a, b) => map[b] - map[a])[0];
-        const found = sp.turnovers.find((t) => t.id === bestId);
-        topTo = `${found ? found.label : bestId} (${map[bestId]})`;
+        const sorted = [...toBreakdown].sort((a, b) => b.count - a.count);
+        if (sorted[0].count > 0) topTo = `${sorted[0].label} (${sorted[0].count})`;
       }
 
-      const zones = sp.zones.map((z) => {
+      const zones = (sp.zones || []).map((z) => {
         const zs = shots.filter((e) => e.zoneId === z.id);
         const zh = zs.filter((e) => e.made);
         const pct = zs.length ? Math.round((zh.length / zs.length) * 100) : 0;
         return { label: z.label, made: zh.length, att: zs.length, pct };
       });
 
-      return { title, colorId, shotMetricLabel: sp.shotMetricLabel, total, shotsCount: shots.length, hitsCount: hits.length, tosCount: tos.length, rebOff, rebDef, rebTotal, shotPct, toPct, hitPct, topTo, zones };
+      return {
+        title,
+        colorId,
+        shotMetricLabel: sp.shotMetricLabel,
+        toMetricLabel: sp.toMetricLabel,
+        hitLabel: sp.hit,
+        missLabel: sp.miss,
+        total,
+        shotsCount: shots.length,
+        hitsCount: hits.length,
+        missesCount: misses.length,
+        tosCount: tos.length,
+        rebOff,
+        rebDef,
+        rebTotal,
+        shotPct,
+        toPct,
+        hitPct,
+        topTo,
+        toBreakdown,
+        zones
+      };
     }
 
     function renderStats() {
       const sp = SPORTS[state.sportId];
       const colors = activeAnalystColors();
+      const cats = activeAnalystCategories();
       const grid = document.getElementById("statsGrid");
       const sum = document.getElementById("summaryBar");
       grid.classList.toggle("one-col", colors.length === 1);
@@ -3137,28 +3199,54 @@
       const hasAny = metrics.some((m) => m.total > 0 || m.rebTotal > 0);
       sum.textContent = !hasAny
         ? "Noch keine Daten erfasst."
-        : `${sp.name} · ` + metrics.map((m) => `${m.title}: ${m.shotPct}% ${m.shotMetricLabel} (${m.tosCount} TO, ${m.rebOff} OR/${m.rebDef} DR)`).join(" · ");
+        : `${sp.name} · ` + metrics.map((m) => {
+            const parts = [];
+            if (cats.includes("shot")) parts.push(`${m.shotMetricLabel}: ${m.hitsCount}/${m.shotsCount} (${m.hitPct}%)`);
+            if (cats.includes("to")) parts.push(`${m.toMetricLabel}: ${m.tosCount}`);
+            if (cats.includes("reb")) parts.push(`Rebounds: ${m.rebOff} OR / ${m.rebDef} DR`);
+            return `${m.title} (${parts.join(" · ")})`;
+          }).join(" | ");
 
-      metrics.forEach((m) => grid.appendChild(makeStatCard(m)));
+      metrics.forEach((m) => grid.appendChild(makeStatCard(m, cats)));
     }
 
-    function makeStatCard(m) {
+    function makeStatCard(m, cats) {
       const cMeta = getColorMeta(m.colorId);
-      const zRows = m.zones.map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`).join("");
+      const showShot = cats.includes("shot");
+      const showTo = cats.includes("to");
+      const showReb = cats.includes("reb");
+
+      const zRows = showShot && m.zones.length
+        ? `<div style="margin-top:4px;">${m.zones.map((z) => `<div class="kv"><span>${z.label}</span><span>${z.made}/${z.att} (${z.pct}%)</span></div>`).join("")}</div>`
+        : "";
+
+      const toRows = showTo
+        ? `<div style="margin-top:4px;">${m.toBreakdown.map((t) => `<div class="kv"><span>${t.label}</span><span>${t.count}</span></div>`).join("")}</div>`
+        : "";
+
       const div = document.createElement("div");
       div.className = "stat-panel";
       div.innerHTML = `
-        <div class="stat-head"><span style="color:${cMeta.text};">${m.title}</span><span>${m.total} Abschlüsse/TO</span></div>
-        <div class="ratio-track">
-          <div class="ratio-s" style="width:${m.shotPct}%"></div>
-          <div class="ratio-t" style="width:${m.toPct}%"></div>
-        </div>
-        <div class="kv"><span>${m.shotMetricLabel}</span><span>${m.shotsCount} (${m.shotPct}%)</span></div>
-        <div class="kv"><span>Ballverluste</span><span>${m.tosCount} (${m.toPct}%)</span></div>
-        <div class="kv"><span>Trefferquote</span><span>${m.hitsCount}/${m.shotsCount} (${m.hitPct}%)</span></div>
-        <div class="kv"><span>Rebounds (Off / Def)</span><span>${m.rebTotal} (${m.rebOff} / ${m.rebDef})</span></div>
-        <div class="kv"><span>Häufigster Ballverlust</span><span>${m.topTo}</span></div>
-        <div style="margin-top:4px;">${zRows}</div>
+        <div class="stat-head"><span style="color:${cMeta.text};">${m.title}</span><span>${m.total + m.rebTotal} Einträge</span></div>
+        ${(showShot && showTo) ? `
+          <div class="ratio-track">
+            <div class="ratio-s" style="width:${m.shotPct}%"></div>
+            <div class="ratio-t" style="width:${m.toPct}%"></div>
+          </div>
+        ` : ""}
+        ${showShot ? `
+          <div class="kv"><span>${m.shotMetricLabel}</span><span>${m.shotsCount}${showTo ? ` (${m.shotPct}%)` : ""}</span></div>
+          <div class="kv"><span>${m.hitLabel} / ${m.missLabel}</span><span>${m.hitsCount} / ${m.missesCount} (${m.hitPct}%)</span></div>
+        ` : ""}
+        ${showTo ? `
+          <div class="kv"><span>${m.toMetricLabel}</span><span>${m.tosCount}${showShot ? ` (${m.toPct}%)` : ""}</span></div>
+          <div class="kv"><span>Häufigster Fehler</span><span>${m.topTo}</span></div>
+        ` : ""}
+        ${showReb ? `
+          <div class="kv"><span>Rebounds (Off / Def)</span><span>${m.rebTotal} (${m.rebOff} / ${m.rebDef})</span></div>
+        ` : ""}
+        ${zRows}
+        ${toRows}
       `;
       return div;
     }
@@ -3166,10 +3254,22 @@
     function copyReport() {
       const sp = SPORTS[state.sportId];
       const colors = activeAnalystColors();
-      const fmt = (m) => [
-        `${m.title} (${m.total} Abschlüsse/TO): ${m.shotMetricLabel} ${m.shotsCount} (${m.shotPct}%), TO ${m.tosCount} (${m.toPct}%), Quote ${m.hitsCount}/${m.shotsCount} (${m.hitPct}%), Rebounds ${m.rebTotal} (Off ${m.rebOff} / Def ${m.rebDef}), Top-TO: ${m.topTo}`,
-        ...m.zones.map((z) => `  - ${z.label}: ${z.made}/${z.att} (${z.pct}%)`)
-      ].join("\n");
+      const cats = activeAnalystCategories();
+      const fmt = (m) => {
+        const lines = [`${m.title}:`];
+        if (cats.includes("shot")) {
+          lines.push(`  - ${m.shotMetricLabel}: ${m.shotsCount} (${m.hitLabel}: ${m.hitsCount}, ${m.missLabel}: ${m.missesCount}, Quote: ${m.hitPct}%)`);
+          m.zones.forEach((z) => lines.push(`    · ${z.label}: ${z.made}/${z.att} (${z.pct}%)`));
+        }
+        if (cats.includes("to")) {
+          lines.push(`  - ${m.toMetricLabel}: ${m.tosCount} (Top: ${m.topTo})`);
+          m.toBreakdown.forEach((t) => lines.push(`    · ${t.label}: ${t.count}`));
+        }
+        if (cats.includes("reb")) {
+          lines.push(`  - Rebounds: ${m.rebTotal} (Offensiv: ${m.rebOff}, Defensiv: ${m.rebDef})`);
+        }
+        return lines.join("\n");
+      };
 
       const body = colors.map((colorId) => fmt(metricsFor(colorId))).join("\n\n");
       const text = `COURTSIDE-VIEW — ${sp.name.toUpperCase()}\n\n${body}`;
