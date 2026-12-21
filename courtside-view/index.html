@@ -22,6 +22,9 @@
       --to: #f59e0b;
       --to-bg: rgba(245, 158, 11, 0.14);
       --to-border: rgba(245, 158, 11, 0.42);
+      --reb: #38bdf8;
+      --reb-bg: rgba(56, 189, 248, 0.14);
+      --reb-border: rgba(56, 189, 248, 0.42);
       --scout: #a855f7;
       --scout-bg: rgba(168, 85, 247, 0.16);
       --scout-border: rgba(168, 85, 247, 0.5);
@@ -231,7 +234,7 @@
       max-width: 280px;
     }
 
-    /* 2. Sport Selection View (nur Sportart) */
+    /* 2. Sport Selection View */
     .sport-screen {
       height: calc(100dvh - 40px);
       padding: 8px;
@@ -297,7 +300,7 @@
       border-radius: 4px;
     }
 
-    /* 3. Mode Details View (je nach Modus) */
+    /* 3. Mode Details View */
     .details-screen {
       height: calc(100dvh - 40px);
       padding: 8px;
@@ -353,6 +356,12 @@
     .pick-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
+    }
+
+    .cat-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .scout-focus-card {
@@ -544,9 +553,8 @@
       flex-shrink: 0;
     }
 
-    .switch-row-2 {
+    .switch-row-cats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 6px;
       flex-shrink: 0;
     }
@@ -612,6 +620,12 @@
       background: rgba(245, 158, 11, 0.16);
       border-color: var(--to);
       color: #fcd34d;
+    }
+
+    .type-switch-btn.active-reb {
+      background: var(--reb-bg);
+      border-color: var(--reb);
+      color: #7dd3fc;
     }
 
     .action-stage {
@@ -706,6 +720,40 @@
       background: var(--to-bg);
       border-color: var(--to-border);
       color: #fcd34d;
+    }
+
+    .reb-pane {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      height: 100%;
+    }
+
+    .tap-reb-off {
+      background: var(--reb-bg);
+      border-color: var(--reb-border);
+      color: #7dd3fc;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .tap-reb-def {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--hit-border);
+      color: #6ee7b7;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .reb-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
     }
 
     .bottom-strip {
@@ -1459,7 +1507,8 @@
     }
 
     @media (max-width: 720px) {
-      .coach-groups-grid {
+      .coach-groups-grid,
+      .cat-pick-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1568,8 +1617,8 @@
         </button>
         <span class="topSportIconSlot"></span>
         <span class="brand topSportName">Basketball</span>
-        <span class="tag topModeTag">2 Teams</span>
-        <span class="tag" id="topTotalTag">0 Angriffe</span>
+        <span class="tag topModeTag">0 Teams</span>
+        <span class="tag" id="topTotalTag">0 Ereignisse</span>
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabRecord">Analyst</button>
@@ -1579,21 +1628,21 @@
 
     <div id="recordView" class="analysis-screen">
       <div class="switch-row-teams" id="teamSwitchRow"></div>
-
-      <div class="switch-row-2">
-        <button type="button" class="type-switch-btn active-shot" id="switchTypeShot">
-          <span id="labelActionShot">Würfe</span>
-          <span id="badgeShotCount">0</span>
-        </button>
-        <button type="button" class="type-switch-btn" id="switchTypeTo">
-          <span>Ballverluste</span>
-          <span id="badgeToCount">0</span>
-        </button>
-      </div>
+      <div class="switch-row-cats" id="categorySwitchRow"></div>
 
       <div class="action-stage">
         <div class="shots-list" id="shotsPane"></div>
         <div class="to-pane hidden" id="toPane"></div>
+        <div class="reb-pane hidden" id="rebPane">
+          <button type="button" class="big-tap tap-reb-off" id="btnRebOff">
+            <span>Offensiv-Rebound</span>
+            <span class="reb-num" id="badgeRebOff">0</span>
+          </button>
+          <button type="button" class="big-tap tap-reb-def" id="btnRebDef">
+            <span>Defensiv-Rebound</span>
+            <span class="reb-num" id="badgeRebDef">0</span>
+          </button>
+        </div>
       </div>
 
       <div class="bottom-strip">
@@ -1826,6 +1875,12 @@
       { id: "orange", label: "Orange", hex: "#f97316", bg: "rgba(249, 115, 22, 0.22)", text: "#fdba74" },
       { id: "black", label: "Schwarz", hex: "#1f2937", bg: "rgba(31, 41, 55, 0.65)", text: "#cbd5e1" },
       { id: "white", label: "Weiss", hex: "#f8fafc", bg: "rgba(248, 250, 252, 0.16)", text: "#f8fafc" }
+    ];
+
+    const ANALYST_CATEGORIES = [
+      { id: "shot", label: "Würfe" },
+      { id: "to", label: "Ballverluste (Turnovers)" },
+      { id: "reb", label: "Rebounds" }
     ];
 
     const ICONS = {
@@ -2105,7 +2160,7 @@
       }
     };
 
-    const STORAGE_KEY = "courtside_view_v18";
+    const STORAGE_KEY = "courtside_view_v19";
 
     function defaultScoutState(sportId) {
       const sp = SPORTS[sportId];
@@ -2120,12 +2175,25 @@
       };
     }
 
+    function defaultAnalystConfig() {
+      return {
+        teams: [],
+        categories: [],
+        activeTeam: null,
+        activeCategory: null
+      };
+    }
+
     const state = {
       pillar: "analyse",
       sportId: "basketball",
-      analystTeams: ["blue", "red"],
-      activeTeam: "blue",
-      activeActionType: "shot",
+      analystConfig: {
+        basketball: defaultAnalystConfig(),
+        frisbee: { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" },
+        tchoukball: { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" },
+        unihockey: { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" },
+        volleyball: { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" }
+      },
       events: { basketball: [], frisbee: [], tchoukball: [], unihockey: [], volleyball: [] },
       coach: {
         basketball: { color: "blue", foci: [], violations: {}, ampel: "", note: "" },
@@ -2191,6 +2259,26 @@
       return unique.length ? unique : [...fallback];
     }
 
+    function sanitizeColorListAllowEmpty(list) {
+      if (!Array.isArray(list)) return [];
+      const unique = [];
+      list.forEach((id) => {
+        if (isValidColorId(id) && !unique.includes(id) && unique.length < MAX_TEAM_COLORS) {
+          unique.push(id);
+        }
+      });
+      return unique;
+    }
+
+    function sanitizeCategoriesAllowEmpty(list, validIds) {
+      if (!Array.isArray(list)) return [];
+      const unique = [];
+      list.forEach((id) => {
+        if (validIds.includes(id) && !unique.includes(id)) unique.push(id);
+      });
+      return unique;
+    }
+
     function normalizeScoutState(sportId, raw) {
       const sp = SPORTS[sportId];
       const validIds = new Set(sp.scoutFoci.map((f) => f.id));
@@ -2243,8 +2331,34 @@
         const d = JSON.parse(raw);
         if (d.pillar && PILLAR_NAMES[d.pillar]) state.pillar = d.pillar;
         if (d.sportId && SPORTS[d.sportId]) state.sportId = d.sportId;
-        state.analystTeams = sanitizeColorList(d.analystTeams, ["blue", "red"]);
-        state.activeTeam = state.analystTeams.includes(d.activeTeam) ? d.activeTeam : state.analystTeams[0];
+
+        if (d.analystConfig) {
+          Object.keys(SPORTS).forEach((k) => {
+            const cfg = d.analystConfig[k];
+            if (!cfg) return;
+            if (k === "basketball") {
+              const teams = sanitizeColorListAllowEmpty(cfg.teams);
+              const categories = sanitizeCategoriesAllowEmpty(cfg.categories, ["shot", "to", "reb"]);
+              state.analystConfig.basketball = {
+                teams,
+                categories,
+                activeTeam: teams.includes(cfg.activeTeam) ? cfg.activeTeam : (teams[0] || null),
+                activeCategory: categories.includes(cfg.activeCategory) ? cfg.activeCategory : (categories[0] || null)
+              };
+            } else {
+              const teams = sanitizeColorList(cfg.teams, ["blue", "red"]);
+              const categories = sanitizeCategoriesAllowEmpty(cfg.categories, ["shot", "to"]);
+              const cats = categories.length ? categories : ["shot", "to"];
+              state.analystConfig[k] = {
+                teams,
+                categories: cats,
+                activeTeam: teams.includes(cfg.activeTeam) ? cfg.activeTeam : teams[0],
+                activeCategory: cats.includes(cfg.activeCategory) ? cfg.activeCategory : cats[0]
+              };
+            }
+          });
+        }
+
         if (d.events) Object.keys(SPORTS).forEach((k) => { if (Array.isArray(d.events[k])) state.events[k] = d.events[k]; });
         if (d.coach) Object.keys(SPORTS).forEach((k) => {
           if (d.coach[k]) {
@@ -2274,8 +2388,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           pillar: state.pillar,
           sportId: state.sportId,
-          analystTeams: state.analystTeams,
-          activeTeam: state.activeTeam,
+          analystConfig: state.analystConfig,
           events: state.events,
           coach: state.coach,
           reporter: state.reporter,
@@ -2284,8 +2397,20 @@
       } catch (_) {}
     }
 
+    function curAnalystConfig() {
+      return state.analystConfig[state.sportId];
+    }
+
     function activeAnalystColors() {
-      return state.analystTeams.slice(0, MAX_TEAM_COLORS);
+      return (curAnalystConfig().teams || []).slice(0, MAX_TEAM_COLORS);
+    }
+
+    function activeAnalystCategories() {
+      const cfg = curAnalystConfig();
+      if (state.sportId === "basketball") {
+        return (cfg.categories || []).filter((id) => ["shot", "to", "reb"].includes(id));
+      }
+      return (cfg.categories || []).filter((id) => ["shot", "to"].includes(id));
     }
 
     function getTeamLabel(colorId) {
@@ -2375,17 +2500,33 @@
       document.querySelectorAll(".topModeTag").forEach((el) => { el.textContent = `${count} ${count === 1 ? "Team" : "Teams"}`; });
     }
 
-    function syncScoutStartButton() {
+    function syncStartButtonState() {
       const btn = document.getElementById("btnStartFromDetails");
-      if (state.pillar !== "scout") {
-        btn.disabled = false;
+      if (state.pillar === "scout") {
+        const sc = curScout();
+        btn.disabled = !(sc.player || "").trim();
         return;
       }
-      const sc = curScout();
-      btn.disabled = !(sc.player || "").trim();
+      if (state.pillar === "analyse" && state.sportId === "basketball") {
+        const cfg = curAnalystConfig();
+        const hasTeam = Array.isArray(cfg.teams) && cfg.teams.length > 0;
+        const hasCat = Array.isArray(cfg.categories) && cfg.categories.length > 0;
+        btn.disabled = !(hasTeam && hasCat);
+        return;
+      }
+      btn.disabled = false;
     }
 
-    function toggleMultiColor(list, colorId) {
+    function toggleMultiColorAllowEmpty(list, colorId) {
+      const idx = list.indexOf(colorId);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else if (list.length < MAX_TEAM_COLORS) {
+        list.push(colorId);
+      }
+    }
+
+    function toggleMultiColorKeepMinOne(list, colorId) {
       const idx = list.indexOf(colorId);
       if (idx >= 0) {
         if (list.length > 1) list.splice(idx, 1);
@@ -2440,23 +2581,27 @@
       const body = document.getElementById("detailsBody");
       const sp = SPORTS[state.sportId];
       body.innerHTML = "";
-      syncScoutStartButton();
+      syncStartButtonState();
 
       if (state.pillar === "analyse") {
-        const selected = activeAnalystColors();
-        const box = document.createElement("div");
-        box.className = "step-box";
-        box.innerHTML = `
-          <div class="step-label">Beteiligte Teams (Farben antippen, max. 4)</div>
-          <div class="color-palette-grid" id="detailAnalystColorsGrid"></div>
-          <div class="step-label" style="margin-top:2px;">Aktiv (${selected.length}/${MAX_TEAM_COLORS}): ${selected.map((id) => getTeamLabel(id)).join(" · ")}</div>
-        `;
-        body.appendChild(box);
+        const cfg = curAnalystConfig();
+        const isBasketball = sportId === "basketball";
+        const selectedTeams = cfg.teams || [];
+        const selectedCats = cfg.categories || [];
 
-        const palette = box.querySelector("#detailAnalystColorsGrid");
+        const box1 = document.createElement("div");
+        box1.className = "step-box";
+        box1.innerHTML = `
+          <div class="step-label">Beteiligte Teams (Farben antippen, max. 4${isBasketball ? ", min. 1" : ""})</div>
+          <div class="color-palette-grid" id="detailAnalystColorsGrid"></div>
+          <div class="step-label" style="margin-top:2px;">Aktiv (${selectedTeams.length}/${MAX_TEAM_COLORS}): ${selectedTeams.length ? selectedTeams.map((id) => getTeamLabel(id)).join(" · ") : "Keine gewählt"}</div>
+        `;
+        body.appendChild(box1);
+
+        const palette = box1.querySelector("#detailAnalystColorsGrid");
         TEAM_COLORS.forEach((col) => {
-          const isSelected = selected.includes(col.id);
-          const atLimit = !isSelected && selected.length >= MAX_TEAM_COLORS;
+          const isSelected = selectedTeams.includes(col.id);
+          const atLimit = !isSelected && selectedTeams.length >= MAX_TEAM_COLORS;
           const b = document.createElement("button");
           b.type = "button";
           b.className = "color-pick-btn" + (isSelected ? " active" : "");
@@ -2464,15 +2609,49 @@
           b.textContent = col.label;
           applyColorButtonStyle(b, col.id, isSelected);
           b.addEventListener("click", () => {
-            toggleMultiColor(state.analystTeams, col.id);
-            if (!state.analystTeams.includes(state.activeTeam)) {
-              state.activeTeam = state.analystTeams[0];
+            if (isBasketball) {
+              toggleMultiColorAllowEmpty(cfg.teams, col.id);
+            } else {
+              toggleMultiColorKeepMinOne(cfg.teams, col.id);
+            }
+            if (!cfg.teams.includes(cfg.activeTeam)) {
+              cfg.activeTeam = cfg.teams[0] || null;
             }
             save();
             goDetails(sportId);
           });
           palette.appendChild(b);
         });
+
+        if (isBasketball) {
+          const box2 = document.createElement("div");
+          box2.className = "step-box";
+          box2.innerHTML = `
+            <div class="step-label">Was soll analysiert werden? (Mehrfachauswahl, min. 1)</div>
+            <div class="cat-pick-grid" id="detailAnalystCatsGrid"></div>
+          `;
+          body.appendChild(box2);
+
+          const catsGrid = box2.querySelector("#detailAnalystCatsGrid");
+          ANALYST_CATEGORIES.forEach((cat) => {
+            const isSel = selectedCats.includes(cat.id);
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "pick-btn" + (isSel ? " active" : "");
+            b.textContent = cat.label;
+            b.addEventListener("click", () => {
+              const idx = cfg.categories.indexOf(cat.id);
+              if (idx >= 0) cfg.categories.splice(idx, 1);
+              else cfg.categories.push(cat.id);
+              if (!cfg.categories.includes(cfg.activeCategory)) {
+                cfg.activeCategory = cfg.categories[0] || null;
+              }
+              save();
+              goDetails(sportId);
+            });
+            catsGrid.appendChild(b);
+          });
+        }
       } else if (state.pillar === "coach") {
         const c = curCoach();
         const box1 = document.createElement("div");
@@ -2583,7 +2762,7 @@
           b.textContent = col.label;
           applyColorButtonStyle(b, col.id, isSelected);
           b.addEventListener("click", () => {
-            toggleMultiColor(rep.teams, col.id);
+            toggleMultiColorKeepMinOne(rep.teams, col.id);
             save();
             goDetails(sportId);
           });
@@ -2601,7 +2780,7 @@
         box1.querySelector("#detailScoutPlayerInput").addEventListener("input", (e) => {
           sc.player = e.target.value;
           save();
-          syncScoutStartButton();
+          syncStartButtonState();
         });
 
         const box2 = document.createElement("div");
@@ -2647,8 +2826,11 @@
     function resetDetailsForCurrentMode() {
       const sportId = state.sportId;
       if (state.pillar === "analyse") {
-        state.analystTeams = ["blue", "red"];
-        state.activeTeam = "blue";
+        if (sportId === "basketball") {
+          state.analystConfig.basketball = defaultAnalystConfig();
+        } else {
+          state.analystConfig[sportId] = { teams: ["blue", "red"], categories: ["shot", "to"], activeTeam: "blue", activeCategory: "shot" };
+        }
         state.events[sportId] = [];
       } else if (state.pillar === "coach") {
         state.coach[sportId] = { color: "blue", foci: [], violations: {}, ampel: "", note: "" };
@@ -2662,6 +2844,13 @@
     }
 
     function launchPillarFromDetails() {
+      if (state.pillar === "analyse" && state.sportId === "basketball") {
+        const cfg = curAnalystConfig();
+        if (!(cfg.teams && cfg.teams.length && cfg.categories && cfg.categories.length)) return;
+        if (!cfg.teams.includes(cfg.activeTeam)) cfg.activeTeam = cfg.teams[0];
+        if (!cfg.categories.includes(cfg.activeCategory)) cfg.activeCategory = cfg.categories[0];
+      }
+
       if (state.pillar === "scout") {
         const sc = curScout();
         if (!(sc.player || "").trim()) {
@@ -2678,8 +2867,6 @@
       syncTopHeaders();
 
       if (state.pillar === "analyse") {
-        const colors = activeAnalystColors();
-        if (!colors.includes(state.activeTeam)) state.activeTeam = colors[0];
         document.getElementById("gameView").classList.remove("hidden");
         setViewTab("record");
         renderAnalysis();
@@ -2716,8 +2903,10 @@
       if (!isRecord) renderStats();
     }
 
-    function setActionType(type) {
-      state.activeActionType = type;
+    function setAnalystCategory(catId) {
+      const cfg = curAnalystConfig();
+      cfg.activeCategory = catId;
+      save();
       renderAnalysis();
     }
 
@@ -2725,7 +2914,8 @@
       const sp = SPORTS[state.sportId];
       const z = sp.zones.find((x) => x.id === zoneId);
       const colors = activeAnalystColors();
-      const team = colors.length === 1 ? colors[0] : (colors.includes(state.activeTeam) ? state.activeTeam : colors[0]);
+      const cfg = curAnalystConfig();
+      const team = colors.length === 1 ? colors[0] : (colors.includes(cfg.activeTeam) ? cfg.activeTeam : colors[0]);
       curEvents().push({
         id: Date.now() + Math.random(),
         team,
@@ -2742,13 +2932,30 @@
       const sp = SPORTS[state.sportId];
       const t = sp.turnovers.find((x) => x.id === toId);
       const colors = activeAnalystColors();
-      const team = colors.length === 1 ? colors[0] : (colors.includes(state.activeTeam) ? state.activeTeam : colors[0]);
+      const cfg = curAnalystConfig();
+      const team = colors.length === 1 ? colors[0] : (colors.includes(cfg.activeTeam) ? cfg.activeTeam : colors[0]);
       curEvents().push({
         id: Date.now() + Math.random(),
         team,
         type: "to",
         toId,
         text: `TO: ${t ? t.label : toId}`
+      });
+      save();
+      renderAnalysis();
+    }
+
+    function recordRebound(kind) {
+      const colors = activeAnalystColors();
+      const cfg = curAnalystConfig();
+      const team = colors.length === 1 ? colors[0] : (colors.includes(cfg.activeTeam) ? cfg.activeTeam : colors[0]);
+      const isOff = kind === "off";
+      curEvents().push({
+        id: Date.now() + Math.random(),
+        team,
+        type: "reb",
+        rebKind: isOff ? "off" : "def",
+        text: isOff ? "Offensiv-Rebound" : "Defensiv-Rebound"
       });
       save();
       renderAnalysis();
@@ -2765,17 +2972,19 @@
     function renderAnalysis() {
       const sp = SPORTS[state.sportId];
       const ev = curEvents();
+      const cfg = curAnalystConfig();
       const colors = activeAnalystColors();
+      const categories = activeAnalystCategories();
       const isSingle = colors.length === 1;
-      const targetTeam = isSingle ? colors[0] : (colors.includes(state.activeTeam) ? state.activeTeam : colors[0]);
+      const targetTeam = isSingle ? colors[0] : (colors.includes(cfg.activeTeam) ? cfg.activeTeam : colors[0]);
+      const targetCat = categories.includes(cfg.activeCategory) ? cfg.activeCategory : categories[0];
       const teamEv = ev.filter((e) => e.team === targetTeam);
 
-      document.getElementById("topTotalTag").textContent = `${ev.length} Angriffe`;
-      document.getElementById("labelActionShot").textContent = sp.actionTabLabel;
+      document.getElementById("topTotalTag").textContent = `${ev.length} Ereignisse`;
 
       const teamRow = document.getElementById("teamSwitchRow");
       teamRow.classList.toggle("hidden", isSingle);
-      teamRow.style.gridTemplateColumns = `repeat(${colors.length}, 1fr)`;
+      teamRow.style.gridTemplateColumns = `repeat(${colors.length || 1}, 1fr)`;
       teamRow.innerHTML = "";
 
       if (!isSingle) {
@@ -2783,6 +2992,7 @@
           const te = ev.filter((e) => e.team === colorId);
           const sh = te.filter((e) => e.type === "shot").length;
           const to = te.filter((e) => e.type === "to").length;
+          const reb = te.filter((e) => e.type === "reb").length;
           const isAct = targetTeam === colorId;
           const cMeta = getColorMeta(colorId);
 
@@ -2796,10 +3006,10 @@
           }
           btn.innerHTML = `
             <span class="team-switch-left"><span>${cMeta.label}${isAct ? " *" : ""}</span></span>
-            <span>${sh} · ${to} TO</span>
+            <span>${sh} · ${to} TO · ${reb} REB</span>
           `;
           btn.addEventListener("click", () => {
-            state.activeTeam = colorId;
+            cfg.activeTeam = colorId;
             save();
             renderAnalysis();
           });
@@ -2807,21 +3017,31 @@
         });
       }
 
-      const isShot = state.activeActionType === "shot";
-      document.getElementById("switchTypeShot").className = "type-switch-btn" + (isShot ? " active-shot" : "");
-      document.getElementById("switchTypeTo").className = "type-switch-btn" + (!isShot ? " active-to" : "");
+      const catRow = document.getElementById("categorySwitchRow");
+      catRow.style.gridTemplateColumns = `repeat(${categories.length || 1}, 1fr)`;
+      catRow.innerHTML = "";
 
-      const shotTotal = teamEv.filter((e) => e.type === "shot").length;
-      const toTotal = teamEv.filter((e) => e.type === "to").length;
-      document.getElementById("badgeShotCount").textContent = String(shotTotal);
-      document.getElementById("badgeToCount").textContent = String(toTotal);
+      categories.forEach((catId) => {
+        const meta = ANALYST_CATEGORIES.find((c) => c.id === catId) || { id: catId, label: catId };
+        const label = catId === "shot" ? sp.actionTabLabel : meta.label;
+        const cnt = teamEv.filter((e) => e.type === catId).length;
+        const isAct = targetCat === catId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "type-switch-btn" + (isAct ? (catId === "shot" ? " active-shot" : catId === "to" ? " active-to" : " active-reb") : "");
+        btn.innerHTML = `<span>${label}</span><span>${cnt}</span>`;
+        btn.addEventListener("click", () => setAnalystCategory(catId));
+        catRow.appendChild(btn);
+      });
 
       const shotsPane = document.getElementById("shotsPane");
       const toPane = document.getElementById("toPane");
-      shotsPane.classList.toggle("hidden", !isShot);
-      toPane.classList.toggle("hidden", isShot);
+      const rebPane = document.getElementById("rebPane");
+      shotsPane.classList.toggle("hidden", targetCat !== "shot");
+      toPane.classList.toggle("hidden", targetCat !== "to");
+      rebPane.classList.toggle("hidden", targetCat !== "reb");
 
-      if (isShot) {
+      if (targetCat === "shot") {
         shotsPane.innerHTML = "";
         sp.zones.forEach((z) => {
           const hits = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && e.made).length;
@@ -2842,7 +3062,7 @@
           btns[1].addEventListener("click", () => recordShot(z.id, false));
           shotsPane.appendChild(line);
         });
-      } else {
+      } else if (targetCat === "to") {
         toPane.classList.toggle("cols-2", sp.toCols === 2);
         toPane.innerHTML = "";
         sp.turnovers.forEach((t) => {
@@ -2854,6 +3074,11 @@
           btn.addEventListener("click", () => recordTurnover(t.id));
           toPane.appendChild(btn);
         });
+      } else if (targetCat === "reb") {
+        const rebOff = teamEv.filter((e) => e.type === "reb" && e.rebKind === "off").length;
+        const rebDef = teamEv.filter((e) => e.type === "reb" && e.rebKind === "def").length;
+        document.getElementById("badgeRebOff").textContent = String(rebOff);
+        document.getElementById("badgeRebDef").textContent = String(rebDef);
       }
 
       const last = ev[ev.length - 1];
@@ -2872,7 +3097,10 @@
       const shots = list.filter((e) => e.type === "shot");
       const hits = shots.filter((e) => e.made);
       const tos = list.filter((e) => e.type === "to");
-      const total = list.length;
+      const rebOff = list.filter((e) => e.type === "reb" && e.rebKind === "off").length;
+      const rebDef = list.filter((e) => e.type === "reb" && e.rebKind === "def").length;
+      const rebTotal = rebOff + rebDef;
+      const total = shots.length + tos.length;
 
       const shotPct = total ? Math.round((shots.length / total) * 100) : 0;
       const toPct = total ? 100 - shotPct : 0;
@@ -2894,7 +3122,7 @@
         return { label: z.label, made: zh.length, att: zs.length, pct };
       });
 
-      return { title, colorId, shotMetricLabel: sp.shotMetricLabel, total, shotsCount: shots.length, hitsCount: hits.length, tosCount: tos.length, shotPct, toPct, hitPct, topTo, zones };
+      return { title, colorId, shotMetricLabel: sp.shotMetricLabel, total, shotsCount: shots.length, hitsCount: hits.length, tosCount: tos.length, rebOff, rebDef, rebTotal, shotPct, toPct, hitPct, topTo, zones };
     }
 
     function renderStats() {
@@ -2906,10 +3134,10 @@
       grid.innerHTML = "";
 
       const metrics = colors.map((colorId) => metricsFor(colorId));
-      const hasAny = metrics.some((m) => m.total > 0);
+      const hasAny = metrics.some((m) => m.total > 0 || m.rebTotal > 0);
       sum.textContent = !hasAny
         ? "Noch keine Daten erfasst."
-        : `${sp.name} · ` + metrics.map((m) => `${m.title}: ${m.shotPct}% ${m.shotMetricLabel} (${m.tosCount} TO)`).join(" · ");
+        : `${sp.name} · ` + metrics.map((m) => `${m.title}: ${m.shotPct}% ${m.shotMetricLabel} (${m.tosCount} TO, ${m.rebOff} OR/${m.rebDef} DR)`).join(" · ");
 
       metrics.forEach((m) => grid.appendChild(makeStatCard(m)));
     }
@@ -2920,7 +3148,7 @@
       const div = document.createElement("div");
       div.className = "stat-panel";
       div.innerHTML = `
-        <div class="stat-head"><span style="color:${cMeta.text};">${m.title}</span><span>${m.total} Angriffe</span></div>
+        <div class="stat-head"><span style="color:${cMeta.text};">${m.title}</span><span>${m.total} Abschlüsse/TO</span></div>
         <div class="ratio-track">
           <div class="ratio-s" style="width:${m.shotPct}%"></div>
           <div class="ratio-t" style="width:${m.toPct}%"></div>
@@ -2928,6 +3156,7 @@
         <div class="kv"><span>${m.shotMetricLabel}</span><span>${m.shotsCount} (${m.shotPct}%)</span></div>
         <div class="kv"><span>Ballverluste</span><span>${m.tosCount} (${m.toPct}%)</span></div>
         <div class="kv"><span>Trefferquote</span><span>${m.hitsCount}/${m.shotsCount} (${m.hitPct}%)</span></div>
+        <div class="kv"><span>Rebounds (Off / Def)</span><span>${m.rebTotal} (${m.rebOff} / ${m.rebDef})</span></div>
         <div class="kv"><span>Häufigster Ballverlust</span><span>${m.topTo}</span></div>
         <div style="margin-top:4px;">${zRows}</div>
       `;
@@ -2938,7 +3167,7 @@
       const sp = SPORTS[state.sportId];
       const colors = activeAnalystColors();
       const fmt = (m) => [
-        `${m.title} (${m.total} Angriffe): ${m.shotMetricLabel} ${m.shotsCount} (${m.shotPct}%), TO ${m.tosCount} (${m.toPct}%), Quote ${m.hitsCount}/${m.shotsCount} (${m.hitPct}%), Top-TO: ${m.topTo}`,
+        `${m.title} (${m.total} Abschlüsse/TO): ${m.shotMetricLabel} ${m.shotsCount} (${m.shotPct}%), TO ${m.tosCount} (${m.toPct}%), Quote ${m.hitsCount}/${m.shotsCount} (${m.hitPct}%), Rebounds ${m.rebTotal} (Off ${m.rebOff} / Def ${m.rebDef}), Top-TO: ${m.topTo}`,
         ...m.zones.map((z) => `  - ${z.label}: ${z.made}/${z.att} (${z.pct}%)`)
       ].join("\n");
 
@@ -3378,8 +3607,8 @@
     // Analyst
     document.getElementById("tabRecord").addEventListener("click", () => setViewTab("record"));
     document.getElementById("tabStats").addEventListener("click", () => setViewTab("stats"));
-    document.getElementById("switchTypeShot").addEventListener("click", () => setActionType("shot"));
-    document.getElementById("switchTypeTo").addEventListener("click", () => setActionType("to"));
+    document.getElementById("btnRebOff").addEventListener("click", () => recordRebound("off"));
+    document.getElementById("btnRebDef").addEventListener("click", () => recordRebound("def"));
     document.getElementById("btnUndo").addEventListener("click", undo);
     document.getElementById("btnCopy").addEventListener("click", copyReport);
     document.getElementById("btnReset").addEventListener("click", () => {
