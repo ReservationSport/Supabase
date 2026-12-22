@@ -169,6 +169,11 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       transition: background 140ms ease, border-color 140ms ease, opacity 140ms ease;
     }
 
@@ -199,6 +204,17 @@
       background: rgba(59, 130, 246, 0.2);
       border-color: rgba(59, 130, 246, 0.6);
       color: #fff;
+    }
+
+    .btn-forms {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.52);
+      color: #a7f3d0;
+    }
+
+    .btn-forms:hover {
+      background: rgba(16, 185, 129, 0.26);
+      border-color: rgba(16, 185, 129, 0.72);
     }
 
     .btn-danger {
@@ -441,6 +457,46 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 8px;
+    }
+
+    .rep-cat-btn {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 13px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .rep-cat-btn.active {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+
+    .rep-cat-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .rep-cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .rep-cat-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
     }
 
     .coach-groups {
@@ -737,6 +793,30 @@
       color: var(--muted);
     }
 
+    .forms-callout {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--panel));
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .forms-callout strong {
+      display: block;
+      font-size: 12.5px;
+      color: #a7f3d0;
+    }
+
+    .forms-callout span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -851,9 +931,10 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 10px;
+      overflow-y: auto;
+      align-content: stretch;
     }
 
     .award-card {
@@ -868,6 +949,7 @@
       justify-content: space-between;
       text-align: left;
       overflow: hidden;
+      min-height: 112px;
     }
 
     .award-card.filled {
@@ -1036,7 +1118,6 @@
       .bento, .sport-grid, .coach-groups, .stats-grid, .award-grid {
         grid-template-columns: 1fr;
       }
-      .award-grid { grid-template-rows: none; }
       .scout-row { grid-template-columns: 1fr repeat(3, 1fr); }
       .scout-row > div:first-child { grid-column: 1 / -1; }
     }
@@ -1066,7 +1147,7 @@
           <div class="mode-top"><span class="mode-dot"></span></div>
           <div>
             <div class="mode-title">Analyst</div>
-            <p class="mode-desc">Spielstatistiken erfassen</p>
+            <p class="mode-desc">Spielstatistiken erfassen &amp; Check-out abgeben</p>
           </div>
           <span class="mode-cta">Auswählen →</span>
         </button>
@@ -1074,7 +1155,7 @@
           <div class="mode-top"><span class="mode-dot"></span></div>
           <div>
             <div class="mode-title">Coach</div>
-            <p class="mode-desc">Team lenken</p>
+            <p class="mode-desc">Team lenken &amp; Check-out abgeben</p>
           </div>
           <span class="mode-cta">Auswählen →</span>
         </button>
@@ -1082,7 +1163,7 @@
           <div class="mode-top"><span class="mode-dot"></span></div>
           <div>
             <div class="mode-title">Reporter</div>
-            <p class="mode-desc">Highlights festhalten</p>
+            <p class="mode-desc">Highlights sammeln &amp; 60s-Finale moderieren</p>
           </div>
           <span class="mode-cta">Auswählen →</span>
         </button>
@@ -1090,7 +1171,7 @@
           <div class="mode-top"><span class="mode-dot"></span></div>
           <div>
             <div class="mode-title">Scout</div>
-            <p class="mode-desc">Gezielt beobachten</p>
+            <p class="mode-desc">Gezielt beobachten &amp; Check-out abgeben</p>
           </div>
           <span class="mode-cta">Auswählen →</span>
         </button>
@@ -1192,6 +1273,7 @@
     <div id="statsView" class="stats-scroll hidden">
       <div class="summary-bar" id="summaryBar">Noch keine Daten erfasst.</div>
       <div class="stats-grid" id="statsGrid"></div>
+      <div class="forms-callout" id="analystFormsCallout"></div>
       <div style="margin-top:10px; display:flex; justify-content:flex-end; gap:8px;">
         <button type="button" class="btn" id="btnCopy">Text kopieren</button>
         <button type="button" class="btn btn-danger" id="btnReset">Reset</button>
@@ -1242,6 +1324,7 @@
           </div>
         </div>
         <input type="text" class="detail-input" id="coachNoteInput" placeholder="Notiz für Pause oder Schlussplenum..." />
+        <div class="forms-callout" id="coachFormsCallout"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <span style="font-size:11px; color:var(--muted);">Plenum: 1. Elemente nennen · 2. Verstösse einordnen · 3. Nächsten Schritt festhalten.</span>
           <button type="button" class="btn btn-danger" id="btnCoachReset">Reset</button>
@@ -1260,23 +1343,23 @@
         </button>
         <span class="topSportIconSlot"></span>
         <span class="brand">Reporter</span>
-        <span class="status-label" id="repMatchTag">Reporter</span>
+        <span class="status-label" id="repMatchTag">Lektions-Finale</span>
       </div>
       <div class="bar-group">
-        <button type="button" class="btn btn-active" id="tabRepCollect">1. Top-6 sammeln</button>
-        <button type="button" class="btn" id="tabRepPlenum">2. Plenum &amp; Aktion des Spiels</button>
+        <button type="button" class="btn btn-active" id="tabRepCollect">1. Highlights sammeln</button>
+        <button type="button" class="btn" id="tabRepPlenum">2. 60s-Finale &amp; MVP</button>
       </div>
     </header>
     <div class="live-shell">
       <div id="repCollectPane" style="flex:1; display:flex; flex-direction:column; gap:8px; min-height:0;">
         <div class="award-grid" id="awardGrid"></div>
         <div class="bottom-strip">
-          <span>Kategorie antippen für Notiz · Spätere bessere Aktionen überschreiben den Eintrag.</span>
+          <span>Kategorie antippen für Notiz · Kein Forms-Check-out (Moderation am Schluss).</span>
           <button type="button" class="btn btn-danger" id="btnRepReset">Reset</button>
         </div>
       </div>
       <div id="repPlenumPane" class="plenum-box hidden">
-        <div class="summary-bar" style="border-color:rgba(251,191,36,0.55); color:var(--text);" id="mvpSpotlightText">Wähle unten die Aktion des Spiels aus.</div>
+        <div class="summary-bar" style="border-color:rgba(251,191,36,0.55); color:var(--text);" id="mvpSpotlightText">Wähle unten den MVP / die Aktion der Lektion aus.</div>
         <div id="repPlenumList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;"></div>
       </div>
     </div>
@@ -1327,6 +1410,7 @@
         <div id="scoutMatrix" style="display:flex; flex-direction:column; gap:8px;"></div>
         <div class="summary-bar" id="scoutFbHighlight">Noch keine Einzelaktion notiert.</div>
         <div class="summary-bar" id="scoutFbTip">Nach den ersten Taps erscheint hier der Fokus.</div>
+        <div class="forms-callout" id="scoutFormsCallout"></div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:11px; color:var(--muted);">30 Sekunden beim Wechsel direkt besprechen.</span>
           <button type="button" class="btn btn-danger" id="btnScoutReset2">Nächste Person beobachten</button>
@@ -1340,8 +1424,7 @@
     <div class="modal-box">
       <div id="repModalTitle" style="font-weight:700; font-size:14px; color:#fcd34d;">Kategorie</div>
       <div class="modal-old hidden" id="repModalOld"></div>
-      <div id="repModalTeams" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(82px, 1fr)); gap:6px;"></div>
-      <input type="text" class="detail-input" id="repModalInput" placeholder="Kurze Notiz..." />
+      <input type="text" class="detail-input" id="repModalInput" placeholder="Kurze Notiz oder Name/Szene..." />
       <div style="display:flex; justify-content:space-between; gap:8px;">
         <button type="button" class="btn btn-danger" id="btnRepDeleteEntry">Löschen</button>
         <div style="display:flex; gap:6px;">
@@ -1364,8 +1447,52 @@
   </div>
 
   <script>
+    // =========================================================================
+    // MS FORMS KONFIGURATION (nur für Analyst, Coach & Scout; Reporter = 60s-Finale)
+    // In Forms aktivieren: "Nur Personen in meiner Organisation" + "Name aufzeichnen"
+    // =========================================================================
+    const FORMS_URLS = {
+      analyst: "https://forms.office.com/r/DEIN_ANALYST_FORMULAR_LINK",
+      coach: "https://forms.office.com/r/DEIN_COACH_FORMULAR_LINK",
+      scout: "https://forms.office.com/r/DEIN_SCOUT_FORMULAR_LINK"
+    };
+
+    const MIN_REPORTER_CATEGORIES = 4;
     const MAX_TEAM_COLORS = 4;
-    const STORAGE_KEY = "courtside_view_v22";
+    const STORAGE_KEY = "courtside_view_v23";
+
+    const REPORTER_TOP_6 = [
+      {
+        id: "decision",
+        title: "Moment der Entscheidung",
+        hint: "Die Szene oder Phase, ab der der Ausgang klar wurde oder die Spannung eskalierte."
+      },
+      {
+        id: "play",
+        title: "Bester Spielzug / Abschluss",
+        hint: "Die sauberste Kombination oder der spektakulärste Treffer."
+      },
+      {
+        id: "defense",
+        title: "Stärkste Verteidigung / Rettungstat",
+        hint: "Block, Ballgewinn oder Rettung, die einen sicheren Treffer verhinderte."
+      },
+      {
+        id: "hustle",
+        title: "Stärkster Einsatz",
+        hint: "Wer jedem Ball nachging, den Rhythmus hochhielt oder das Team mitzog."
+      },
+      {
+        id: "fairplay",
+        title: "Fairplay-Moment",
+        hint: "Ehrliche Regelauslegung, Hilfe für Gegner oder ruhige Kommunikation unter Druck."
+      },
+      {
+        id: "wild",
+        title: "Wildester oder lustigster Moment",
+        hint: "Das Kuriosum des Spiels für den lockeren Abschluss im Kreis."
+      }
+    ];
 
     const TEAM_COLORS = [
       { id: "red", label: "Rot", hex: "#ef4444", bg: "rgba(239, 68, 68, 0.16)", text: "#fca5a5" },
@@ -1406,14 +1533,6 @@
           { key: "off", label: "Offensive", items: ["Keine riskanten Pässe spielen!", "Keine unnötigen Dribbelläufe mit Gegnerkontakt!", "Keine Würfe von aussen!", "Keine überhasteten Würfe ohne Balance!", "Keine Bälle mit einer Hand annehmen!"] },
           { key: "def", label: "Defensive", items: ["Nach Ballverlust nicht vorne stehen bleiben!", "Keine freien Würfe zulassen!", "Keine Gegner ungedeckt lassen!", "Keine Offensivrebounds des Gegners zulassen!", "Kein Pressing über das ganze Feld!"] }
         ],
-        reporterAwards: [
-          { id: "play", title: "Bester Spielzug", hint: "z. B. 3 direkte Pässe zum Korbleger" },
-          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Rebound gegen zwei erkämpft" },
-          { id: "shot", title: "Bester Wurf / Treffer", hint: "z. B. Wichtiger Distanzwurf" },
-          { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Sauberer Block oder Ballgewinn" },
-          { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Ausball ehrlich zugegeben" },
-          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball tanzt auf dem Ring und fällt rein" }
-        ],
         scoutFoci: [
           { id: "bb_pass", label: "Passspiel", plural: "Pässe", title: "Passspiel — spielt präzise und ohne Risiko", tip: "Kurz stoppen, freien Mitspieler ansehen und sauber abspielen." },
           { id: "bb_catch", label: "Ballannahme", plural: "Ballannahmen", title: "Ballannahme — fängt den Ball sicher mit beiden Händen", tip: "Dem Ball aktiv entgegengehen und ihn sofort mit beiden Händen sichern." },
@@ -1432,14 +1551,6 @@
         zones: [{ id: "short_ez", label: "Endzone kurz", sub: "Bis ca. 10 m" }, { id: "long_ez", label: "Endzone lang", sub: "Weit / Huddle" }],
         turnovers: [{ id: "throwaway", label: "Fehlpass / Aus" }, { id: "drop", label: "Fangfehler" }, { id: "block", label: "Abgefangen" }, { id: "stall", label: "Regel / Stall" }],
         coachFoci: ["Keine wilden Weitwürfe ins Gedränge!", "Kurze, sichere Pässe spielen!", "Mit zwei Händen sicher fangen!", "Aktiv freilaufen – nicht stehen bleiben!", "Dem Werfer sofort eine nahe Anspielstation geben!", "Nach Scheibenverlust sofort verteidigen!", "Ruhig bleiben beim Anzählen (Stall-Count)!", "Laut rufen und klar miteinander reden!"],
-        reporterAwards: [
-          { id: "play", title: "Bester Spielzug", hint: "z. B. Schnelle Pass-Stafette bis in die Endzone" },
-          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Scheibe im Hechtsprung gerettet" },
-          { id: "shot", title: "Bester Punkt / Pass", hint: "z. B. Punktgenauer Pass in die Endzone" },
-          { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Scheibe sauber abgefangen" },
-          { id: "fairplay", title: "Spirit / Fairplay-Moment", hint: "z. B. Faire Einigung ohne Diskussion" },
-          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Scheibe im letzten Moment noch gefangen" }
-        ],
         scoutFoci: [
           { id: "uf_pass", label: "Passspiel", plural: "Pässe", title: "Passspiel — spielt präzise und kontrolliert", tip: "Kurz stoppen und sauber in den Lauf spielen." },
           { id: "uf_catch", label: "Fangen", plural: "Fänge", title: "Fangen — fängt die Scheibe sicher", tip: "Mit beiden Händen konsequent sichern." },
@@ -1458,14 +1569,6 @@
         zones: [{ id: "close_frame", label: "Nahwurf", sub: "Zonenrand" }, { id: "far_frame", label: "Distanzwurf", sub: "Rückraum" }],
         turnovers: [{ id: "pass_err", label: "Fehlpass" }, { id: "steps", label: "Schritt / >3 Pässe" }, { id: "zone_err", label: "Zonenfehler" }, { id: "frame_err", label: "Rahmen / Aus" }],
         coachFoci: ["Pässe mitzählen (maximal 3 Pässe)!", "Keine riskanten Pässe quer durch die Mitte!", "Sauber auf das Frame werfen (kein Rahmen)!", "Nach dem Wurf sofort bereit für den Abpraller!", "Alle bewegen sich in die Abwehr-Position!", "Nicht in die verbotene Zone treten!", "Freie Lücke am Frame suchen!", "Laut rufen, wer den Abpraller nimmt!"],
-        reporterAwards: [
-          { id: "play", title: "Bester Spielzug", hint: "z. B. Schneller Seitenwechsel und freier Wurf" },
-          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Ball knapp über dem Boden gerettet" },
-          { id: "shot", title: "Bester Wurf / Abschluss", hint: "z. B. Scharfer Wurf unhaltbar ins Feld" },
-          { id: "defense", title: "Stärkste Abwehr", hint: "z. B. Harten Wurf sauber gefangen" },
-          { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Zonenfehler selbst angezeigt" },
-          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Verrückter Winkel am Frame" }
-        ],
         scoutFoci: [
           { id: "tb_pass", label: "Passspiel", plural: "Pässe", title: "Passspiel — spielt sinnvolle und saubere Pässe", tip: "Früh anspielen, damit der Ball nicht klebt." },
           { id: "tb_catch", label: "Ballannahme", plural: "Ballannahmen", title: "Ballannahme — fängt den Ball sicher und kontrolliert", tip: "Vor dem Fang kurz abbremsen." },
@@ -1484,14 +1587,6 @@
         zones: [{ id: "slot", label: "Slot", sub: "Torraum / Nah" }, { id: "distance", label: "Distanz", sub: "Von aussen" }, { id: "counter", label: "Konter", sub: "Gegenstoss" }],
         turnovers: [{ id: "bad_pass", label: "Fehlpass" }, { id: "stick_loss", label: "Dribbling-Verlust" }, { id: "foul_play", label: "Regelverstoss" }, { id: "rink_out", label: "Über Bande" }],
         coachFoci: ["Flache, genaue Pässe spielen!", "Nicht allein festdribbeln – früh abspielen!", "Vor das Tor ziehen statt blind von aussen schiessen!", "Nach Ballverlust sofort zurück hinter den Ball!", "Schläger unten lassen – keine hohen Schläge!", "Freilaufen und dem Ballführer helfen!", "Abpraller vor dem Tor verwerten!", "Kurz rufen, wenn jemand frei steht!"],
-        reporterAwards: [
-          { id: "play", title: "Bester Spielzug", hint: "z. B. Direktpass vor das Tor und Abschluss" },
-          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Zurückgesprintet und Tor verhindert" },
-          { id: "shot", title: "Bestes Tor / Schuss", hint: "z. B. Präziser Abschluss ins Eck" },
-          { id: "defense", title: "Stärkste Verteidigung", hint: "z. B. Schuss geblockt oder Ball sauber erobert" },
-          { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Hohen Stock ehrlich zugegeben" },
-          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Ball springt über die Bande zurück" }
-        ],
         scoutFoci: [
           { id: "uh_pass", label: "Passspiel", plural: "Pässe", title: "Passspiel — spielt flach, präzise und im richtigen Moment", tip: "Kopf kurz heben und Schläger flach halten." },
           { id: "uh_trap", label: "Ballannahme", plural: "Ballannahmen", title: "Ballannahme — dämpft den Ball weich und kontrolliert", tip: "Direkt spielfähig mitnehmen." },
@@ -1510,14 +1605,6 @@
         zones: [],
         turnovers: [{ id: "net_out", label: "Netz / Aus" }, { id: "receive_err", label: "Annahme / Zuspiel" }, { id: "serve_err", label: "Service-Fehler" }, { id: "tech_foul", label: "Regel / 4x" }],
         coachFoci: ["Immer laut «Ja!» rufen, bevor der Ball gespielt wird!", "Sauber zu dritt aufbauen (Annahme – Pass – Angriff)!", "Service sicher ins Feld bringen – keine Geschenke!", "In der Verteidigung tief stehen und wach bleiben!", "Manchette und oberes Zuspiel sauber und kontrolliert spielen!", "Nach jedem Punkt kurz abklatschen und weitermachen!", "Nicht ins Netz greifen!", "Leere Lücken im gegnerischen Feld anspielen!"],
-        reporterAwards: [
-          { id: "play", title: "Bester Spielzug", hint: "z. B. Sauberer 3er-Aufbau mit Punkt" },
-          { id: "hustle", title: "Stärkster Einsatz", hint: "z. B. Ball kurz vor dem Boden noch gekratzt" },
-          { id: "shot", title: "Bester Punkt / Abschluss", hint: "z. B. Starker Angriff oder kluger Lob" },
-          { id: "defense", title: "Stärkste Abwehr", hint: "z. B. Harten Schmetterschlag sauber abgewehrt" },
-          { id: "fairplay", title: "Fairplay-Moment", hint: "z. B. Netzberührung ehrlich zugegeben" },
-          { id: "wild", title: "Wilder / Lustiger Moment", hint: "z. B. Rettung mit dem Fuss oder über die Schulter" }
-        ],
         scoutFoci: [
           { id: "vb_serve", label: "Aufschlag", plural: "Aufschläge", title: "Aufschlag — wird sicher ins Feld gespielt", tip: "Ruhig ansetzen und kontrolliert ins Feld bringen." },
           { id: "vb_manchette", label: "Manchette", plural: "Manchetten", title: "Manchette — wird sauber und kontrolliert gespielt", tip: "Unterarme früh schliessen." },
@@ -1531,7 +1618,9 @@
       }
     };
 
+    const allReporterIds = () => REPORTER_TOP_6.map((c) => c.id);
     const emptyAnalystCfg = () => ({ teams: [], categories: [], activeTeam: null, activeCategory: null });
+    const emptyReporter = () => ({ selectedCategories: allReporterIds(), includeMvp: true, entries: {}, mvpId: null });
     const emptyScout = (id) => {
       const first = SPORTS[id].scoutFoci[0].id;
       return { player: "", selectedFoci: [first], activeFocusId: first, ratings: {}, log: [], highlight: "" };
@@ -1543,11 +1632,11 @@
       analystConfig: { basketball: emptyAnalystCfg(), frisbee: emptyAnalystCfg(), tchoukball: emptyAnalystCfg(), unihockey: emptyAnalystCfg(), volleyball: emptyAnalystCfg() },
       events: { basketball: [], frisbee: [], tchoukball: [], unihockey: [], volleyball: [] },
       coach: { basketball: { color: "blue", foci: [], violations: {}, ampel: "", note: "" }, frisbee: { color: "blue", foci: [], violations: {}, ampel: "", note: "" }, tchoukball: { color: "blue", foci: [], violations: {}, ampel: "", note: "" }, unihockey: { color: "blue", foci: [], violations: {}, ampel: "", note: "" }, volleyball: { color: "blue", foci: [], violations: {}, ampel: "", note: "" } },
-      reporter: { basketball: { teams: ["blue", "red"], entries: {}, mvpId: null }, frisbee: { teams: ["blue", "red"], entries: {}, mvpId: null }, tchoukball: { teams: ["blue", "red"], entries: {}, mvpId: null }, unihockey: { teams: ["blue", "red"], entries: {}, mvpId: null }, volleyball: { teams: ["blue", "red"], entries: {}, mvpId: null } },
+      reporter: { basketball: emptyReporter(), frisbee: emptyReporter(), tchoukball: emptyReporter(), unihockey: emptyReporter(), volleyball: emptyReporter() },
       scout: { basketball: emptyScout("basketball"), frisbee: emptyScout("frisbee"), tchoukball: emptyScout("tchoukball"), unihockey: emptyScout("unihockey"), volleyball: emptyScout("volleyball") }
     };
 
-    let modalCtx = { awardId: null, team: "Neutral" };
+    let modalCtx = { awardId: null };
 
     const getColor = (id) => TEAM_COLORS.find((c) => c.id === id) || TEAM_COLORS[1];
     const isColor = (id) => TEAM_COLORS.some((c) => c.id === id);
@@ -1558,6 +1647,12 @@
       const out = [];
       list.forEach((id) => { if (isColor(id) && !out.includes(id) && out.length < MAX_TEAM_COLORS) out.push(id); });
       return out.length || allowEmpty ? out : [...fallback];
+    }
+
+    function sanitizeReporterCats(list) {
+      const valid = allReporterIds();
+      const out = Array.isArray(list) ? [...new Set(list.filter((id) => valid.includes(id)))] : [];
+      return out.length >= MIN_REPORTER_CATEGORIES ? out : [...valid];
     }
 
     const load = () => {
@@ -1591,10 +1686,13 @@
           }
           if (d.reporter?.[k]) {
             const rawR = d.reporter[k];
+            const selectedCategories = sanitizeReporterCats(rawR.selectedCategories);
+            const mvpId = selectedCategories.includes(rawR.mvpId) ? rawR.mvpId : null;
             state.reporter[k] = {
-              teams: sanitizeColors(rawR.teams, false, ["blue", "red"]),
+              selectedCategories,
+              includeMvp: rawR.includeMvp !== false,
               entries: rawR.entries && typeof rawR.entries === "object" ? rawR.entries : {},
-              mvpId: rawR.mvpId || null
+              mvpId
             };
           }
           if (d.scout?.[k]) {
@@ -1622,6 +1720,18 @@
       el.style.borderColor = active ? c.hex : "var(--line)";
       el.style.background = active ? c.bg : "var(--bg)";
       el.classList.toggle("active", active);
+    }
+
+    function renderFormsCallout(el, role, title, subtitle) {
+      if (!el) return;
+      const url = FORMS_URLS[role] || "#";
+      el.innerHTML = `
+        <div>
+          <strong>${title}</strong>
+          <span>${subtitle}</span>
+        </div>
+        <a class="btn btn-forms" href="${url}" target="_blank" rel="noopener noreferrer">Check-out in MS Forms ↗</a>
+      `;
     }
 
     function hideAll() {
@@ -1654,7 +1764,7 @@
         { k: "bad", raw: (bad / total) * 100 }
       ];
       const floors = exact.map((x) => ({ k: x.k, val: Math.floor(x.raw), rem: x.raw - Math.floor(x.raw) }));
-      let diff = 100 - floors.reduce((s, x) => s + x.val, 0);
+      const diff = 100 - floors.reduce((s, x) => s + x.val, 0);
       floors.sort((a, b) => b.rem - a.rem);
       for (let i = 0; i < diff; i++) floors[i].val += 1;
       const out = { total, goodPct: 0, okPct: 0, badPct: 0 };
@@ -1697,6 +1807,8 @@
       if (state.pillar === "analyse") {
         const cfg = state.analystConfig[state.sportId];
         btn.disabled = !(cfg.teams.length > 0 && cfg.categories.length > 0);
+      } else if (state.pillar === "reporter") {
+        btn.disabled = state.reporter[state.sportId].selectedCategories.length < MIN_REPORTER_CATEGORIES;
       } else if (state.pillar === "scout") {
         btn.disabled = !(state.scout[state.sportId].player || "").trim();
       } else {
@@ -1816,28 +1928,59 @@
         }
       } else if (state.pillar === "reporter") {
         const rep = state.reporter[sportId];
-        rep.teams = sanitizeColors(rep.teams, false, ["blue", "red"]);
+        rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
+        const count = rep.selectedCategories.length;
+        const canDeselect = count > MIN_REPORTER_CATEGORIES;
+
         const p1 = document.createElement("div");
         p1.className = "step-panel";
-        p1.innerHTML = `<div class="step-label">Beteiligte Teams (max. 4)</div><div class="color-grid" id="rColors"></div><div class="step-label" style="margin-top:2px;">Aktiv (${rep.teams.length}/${MAX_TEAM_COLORS}): ${rep.teams.map((id) => getColor(id).label).join(" · ")}</div>`;
+        p1.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="step-label">Top-6 Kategorien (min. ${MIN_REPORTER_CATEGORIES} aktiv · ohne Teamfarben)</span>
+            <span class="status-pill">${count} / ${REPORTER_TOP_6.length} gewählt</span>
+          </div>
+          <div class="cat-grid" id="rCats"></div>
+        `;
         body.appendChild(p1);
-        const cg = p1.querySelector("#rColors");
-        TEAM_COLORS.forEach((col) => {
-          const active = rep.teams.includes(col.id);
+        const rCats = p1.querySelector("#rCats");
+
+        REPORTER_TOP_6.forEach((cat) => {
+          const active = rep.selectedCategories.includes(cat.id);
+          const locked = active && !canDeselect;
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "color-btn";
-          b.textContent = col.label;
-          b.disabled = !active && rep.teams.length >= MAX_TEAM_COLORS;
-          styleColorBtn(b, col.id, active);
+          b.className = "rep-cat-btn" + (active ? " active" : "");
+          b.disabled = locked;
+          b.innerHTML = `
+            <div class="rep-cat-top"><span>${cat.title}</span><span>${active ? "✓" : ""}</span></div>
+            <div class="rep-cat-sub">${cat.hint}</div>
+          `;
           b.addEventListener("click", () => {
-            const i = rep.teams.indexOf(col.id);
-            if (i >= 0 && rep.teams.length > 1) rep.teams.splice(i, 1);
-            else if (i < 0 && rep.teams.length < MAX_TEAM_COLORS) rep.teams.push(col.id);
+            const idx = rep.selectedCategories.indexOf(cat.id);
+            if (idx >= 0) {
+              if (rep.selectedCategories.length <= MIN_REPORTER_CATEGORIES) return;
+              rep.selectedCategories.splice(idx, 1);
+              if (rep.mvpId === cat.id) rep.mvpId = null;
+            } else {
+              rep.selectedCategories.push(cat.id);
+            }
             save(); goDetails(sportId);
           });
-          cg.appendChild(b);
+          rCats.appendChild(b);
         });
+
+        const p2 = document.createElement("div");
+        p2.className = "step-panel";
+        p2.innerHTML = `
+          <div class="step-label">60-Sekunden-Finale</div>
+          <div class="color-grid">
+            <button type="button" class="pick-btn ${rep.includeMvp ? "active" : ""}" id="repMvpOn">Mit MVP-Wahl</button>
+            <button type="button" class="pick-btn ${!rep.includeMvp ? "active" : ""}" id="repMvpOff">Ohne MVP (nur Highlights)</button>
+          </div>
+        `;
+        body.appendChild(p2);
+        p2.querySelector("#repMvpOn").addEventListener("click", () => { rep.includeMvp = true; save(); goDetails(sportId); });
+        p2.querySelector("#repMvpOff").addEventListener("click", () => { rep.includeMvp = false; rep.mvpId = null; save(); goDetails(sportId); });
       } else {
         const sc = state.scout[sportId];
         const p1 = document.createElement("div");
@@ -1895,8 +2038,10 @@
         setCoachTab("record");
         renderCoach();
       } else if (state.pillar === "reporter") {
+        const rep = state.reporter[sid];
+        rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
         document.getElementById("reporterView").classList.remove("hidden");
-        document.getElementById("repMatchTag").textContent = state.reporter[sid].teams.map((id) => getColor(id).label).join(" · ");
+        document.getElementById("repMatchTag").textContent = `${rep.selectedCategories.length} Kategorien · 60s-Finale`;
         setReporterTab("collect");
         renderReporter();
       } else {
@@ -2072,6 +2217,12 @@
         grid.appendChild(panel);
       });
       document.getElementById("summaryBar").textContent = summaryParts.length ? `${sp.name} · ${summaryParts.join(" | ")}` : "Noch keine Daten erfasst.";
+      renderFormsCallout(
+        document.getElementById("analystFormsCallout"),
+        "Analyst Check-out (MS Forms)",
+        "analyst",
+        "1 Kontrastzahl als These + 1 messbarer Hebel für nächste Woche."
+      );
     }
 
     /* Coach */
@@ -2117,6 +2268,12 @@
       document.getElementById("ampelYellow").className = "ampel-btn" + (c.ampel === "yellow" ? " y" : "");
       document.getElementById("ampelRed").className = "ampel-btn" + (c.ampel === "red" ? " r" : "");
       if (document.activeElement !== document.getElementById("coachNoteInput")) document.getElementById("coachNoteInput").value = c.note || "";
+      renderFormsCallout(
+        document.getElementById("coachFormsCallout"),
+        "Coach Check-out (MS Forms)",
+        "coach",
+        "1-Satz-Ansage (was fehlte?) + konkreter Auftrag für nächste Woche."
+      );
     }
 
     /* Reporter */
@@ -2129,67 +2286,65 @@
       renderReporter();
     }
 
-    function teamLabel(t) { return t === "Neutral" ? "Allgemein" : (isColor(t) ? getColor(t).label : t); }
-
     function renderReporter() {
-      const sp = SPORTS[state.sportId];
       const rep = state.reporter[state.sportId];
+      rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
+      const activeCats = REPORTER_TOP_6.filter((c) => rep.selectedCategories.includes(c.id));
+      document.getElementById("repMatchTag").textContent = `${activeCats.length} Kategorien · 60s-Finale`;
+
       const grid = document.getElementById("awardGrid");
       grid.innerHTML = "";
-      sp.reporterAwards.forEach((aw) => {
+      activeCats.forEach((aw) => {
         const entry = rep.entries[aw.id];
-        const isMvp = rep.mvpId === aw.id && entry;
+        const isMvp = rep.includeMvp && rep.mvpId === aw.id && entry;
         const card = document.createElement("button");
         card.type = "button";
         card.className = "award-card" + (entry ? " filled" : "") + (isMvp ? " mvp" : "");
-        const pill = entry ? (isColor(entry.team) ? `<span class="award-pill" style="color:${getColor(entry.team).text};border-color:${getColor(entry.team).hex}">${getColor(entry.team).label}</span>` : `<span class="award-pill">Allgemein</span>`) : "";
-        card.innerHTML = `<div class="award-top"><span style="font-size:11px;font-weight:700;color:#fcd34d;text-transform:uppercase">${isMvp ? "★ " : ""}${aw.title}</span>${pill}</div><div style="font-size:12.5px;color:${entry ? "var(--text)" : "var(--muted)"}">${entry ? entry.note : aw.hint}</div><div style="font-size:10.5px;color:var(--muted)">${entry ? "Antippen zum Überschreiben" : "+ Aktion erfassen"}</div>`;
+        card.innerHTML = `
+          <div class="award-top">
+            <span style="font-size:11px;font-weight:700;color:#fcd34d;text-transform:uppercase">${isMvp ? "★ MVP · " : ""}${aw.title}</span>
+            ${entry ? `<span class="award-pill">Notiert</span>` : ""}
+          </div>
+          <div style="font-size:12.5px;color:${entry ? "var(--text)" : "var(--muted)"}">${entry ? entry.note : aw.hint}</div>
+          <div style="font-size:10.5px;color:var(--muted)">${entry ? "Antippen zum Bearbeiten" : "+ Stichwort erfassen"}</div>
+        `;
         card.addEventListener("click", () => {
-          const opts = [{ k: "Neutral", label: "Allgemein", colorId: null }, ...rep.teams.map((id) => ({ k: id, label: getColor(id).label, colorId: id }))];
-          modalCtx = { awardId: aw.id, team: entry && opts.some((o) => o.k === entry.team) ? entry.team : "Neutral" };
+          modalCtx = { awardId: aw.id };
           document.getElementById("repModalTitle").textContent = aw.title;
           const old = document.getElementById("repModalOld");
-          if (entry) { old.classList.remove("hidden"); old.textContent = `Aktueller Eintrag (${teamLabel(entry.team)}): «${entry.note}»`; }
+          if (entry) { old.classList.remove("hidden"); old.textContent = `Aktueller Eintrag: «${entry.note}»`; }
           else old.classList.add("hidden");
-          document.getElementById("repModalInput").value = "";
+          document.getElementById("repModalInput").value = entry ? entry.note : "";
           document.getElementById("repModalInput").placeholder = aw.hint;
           document.getElementById("btnRepDeleteEntry").classList.toggle("hidden", !entry);
-          const tw = document.getElementById("repModalTeams");
-          tw.innerHTML = "";
-          opts.forEach((opt) => {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = opt.colorId ? "color-btn" : "pick-btn";
-            b.textContent = opt.label;
-            const refresh = () => tw.querySelectorAll("button").forEach((btn, idx) => {
-              const o = opts[idx];
-              if (o.colorId) styleColorBtn(btn, o.colorId, modalCtx.team === o.k);
-              else btn.classList.toggle("active", modalCtx.team === o.k);
-            });
-            b.addEventListener("click", () => { modalCtx.team = opt.k; refresh(); });
-            tw.appendChild(b);
-            if (opt.colorId) styleColorBtn(b, opt.colorId, modalCtx.team === opt.k);
-            else b.classList.toggle("active", modalCtx.team === opt.k);
-          });
           document.getElementById("repModal").classList.remove("hidden");
           setTimeout(() => document.getElementById("repModalInput").focus(), 30);
         });
         grid.appendChild(card);
       });
 
-      const mvp = rep.mvpId ? rep.entries[rep.mvpId] : null;
-      const mvpAw = rep.mvpId ? sp.reporterAwards.find((a) => a.id === rep.mvpId) : null;
-      document.getElementById("mvpSpotlightText").textContent = (mvp && mvpAw) ? `★ ${mvpAw.title} (${teamLabel(mvp.team)}): «${mvp.note}»` : "Wähle unten die Aktion des Spiels aus.";
+      const mvpEntry = rep.includeMvp && rep.mvpId ? rep.entries[rep.mvpId] : null;
+      const mvpAw = rep.includeMvp && rep.mvpId ? activeCats.find((a) => a.id === rep.mvpId) : null;
+      document.getElementById("mvpSpotlightText").textContent = rep.includeMvp
+        ? ((mvpEntry && mvpAw) ? `★ MVP der Lektion (${mvpAw.title}): «${mvpEntry.note}»` : "Wähle unten den MVP / die prägendste Aktion für das 60-Sekunden-Finale.")
+        : "60-Sekunden-Finale ohne MVP-Wahl (nur Highlights).";
+
       const list = document.getElementById("repPlenumList");
       list.innerHTML = "";
-      sp.reporterAwards.filter((aw) => rep.entries[aw.id]).forEach((aw) => {
+      activeCats.filter((aw) => rep.entries[aw.id]).forEach((aw) => {
         const entry = rep.entries[aw.id];
-        const isMvp = rep.mvpId === aw.id;
+        const isMvp = rep.includeMvp && rep.mvpId === aw.id;
         const box = document.createElement("div");
         box.className = "stat-panel";
         if (isMvp) box.style.borderColor = "#fbbf24";
-        box.innerHTML = `<div class="stat-head"><span>${aw.title}</span><span>${teamLabel(entry.team)}</span></div><div style="margin-bottom:8px">${entry.note}</div><button type="button" class="btn ${isMvp ? "btn-active" : ""}">${isMvp ? "★ Aktion des Spiels" : "Als Aktion des Spiels wählen"}</button>`;
-        box.querySelector("button").addEventListener("click", () => { rep.mvpId = isMvp ? null : aw.id; save(); renderReporter(); });
+        box.innerHTML = `
+          <div class="stat-head"><span>${aw.title}</span><span>${isMvp ? "★ MVP" : ""}</span></div>
+          <div style="margin-bottom:8px">${entry.note}</div>
+          ${rep.includeMvp ? `<button type="button" class="btn ${isMvp ? "btn-active" : ""}">${isMvp ? "★ Als MVP markiert" : "Als MVP wählen"}</button>` : ""}
+        `;
+        if (rep.includeMvp) {
+          box.querySelector("button").addEventListener("click", () => { rep.mvpId = isMvp ? null : aw.id; save(); renderReporter(); });
+        }
         list.appendChild(box);
       });
     }
@@ -2253,6 +2408,12 @@
       const nextFocus = [...stats].sort((a, b) => (b.bad * 2 + b.ok) - (a.bad * 2 + a.ok))[0];
       document.getElementById("scoutFbHighlight").textContent = sc.highlight ? `Starke Einzelaktion: «${sc.highlight}»` : (g > 0 && best ? `${calcPct(best.good, best.ok, best.bad).goodPct}% stark bei ${best.f.label}.` : "Noch keine Einzelaktion notiert.");
       document.getElementById("scoutFbTip").textContent = nextFocus && nextFocus.total > 0 ? `${buildInsight(nextFocus.f, nextFocus.good, nextFocus.ok, nextFocus.bad)} — ${nextFocus.f.tip}` : "Nach den ersten Taps erscheint hier der Fokus.";
+      renderFormsCallout(
+        document.getElementById("scoutFormsCallout"),
+        "Scout Check-out (MS Forms)",
+        "scout",
+        "Muster ohne Vornamen + 1 Tipp für das ganze Team."
+      );
       document.getElementById("btnScoutUndo").disabled = !sc.log.length;
       const last = sc.log[sc.log.length - 1];
       document.getElementById("scoutLastInfo").innerHTML = last ? `Letzter Tap: <strong>${(sp.scoutFoci.find((x) => x.id === last.focusId)?.label || "")} · ${last.rating} (+1)</strong>` : "Bereit.";
@@ -2269,7 +2430,7 @@
       state.analystConfig[sid] = emptyAnalystCfg();
       state.events[sid] = [];
       state.coach[sid] = { color: "blue", foci: [], violations: {}, ampel: "", note: "" };
-      state.reporter[sid] = { teams: ["blue", "red"], entries: {}, mvpId: null };
+      state.reporter[sid] = emptyReporter();
       state.scout[sid] = emptyScout(sid);
       save(); goDetails(sid);
     });
@@ -2292,7 +2453,7 @@
     document.getElementById("tabRepCollect").addEventListener("click", () => setReporterTab("collect"));
     document.getElementById("tabRepPlenum").addEventListener("click", () => setReporterTab("plenum"));
     document.getElementById("btnRepCancel").addEventListener("click", () => document.getElementById("repModal").classList.add("hidden"));
-    document.getElementById("btnRepSave").addEventListener("click", () => { const note = document.getElementById("repModalInput").value.trim(); if (note) state.reporter[state.sportId].entries[modalCtx.awardId] = { team: modalCtx.team, note }; save(); document.getElementById("repModal").classList.add("hidden"); renderReporter(); });
+    document.getElementById("btnRepSave").addEventListener("click", () => { const note = document.getElementById("repModalInput").value.trim(); if (note) state.reporter[state.sportId].entries[modalCtx.awardId] = { note }; save(); document.getElementById("repModal").classList.add("hidden"); renderReporter(); });
     document.getElementById("btnRepDeleteEntry").addEventListener("click", () => { const rep = state.reporter[state.sportId]; delete rep.entries[modalCtx.awardId]; if (rep.mvpId === modalCtx.awardId) rep.mvpId = null; save(); document.getElementById("repModal").classList.add("hidden"); renderReporter(); });
     document.getElementById("repModalInput").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("btnRepSave").click(); });
     document.getElementById("btnRepReset").addEventListener("click", () => { const rep = state.reporter[state.sportId]; rep.entries = {}; rep.mvpId = null; save(); renderReporter(); });
