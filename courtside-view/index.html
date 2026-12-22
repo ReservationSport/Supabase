@@ -714,7 +714,6 @@
       <div class="stats-grid" id="statsGrid"></div>
       <div class="forms-callout" id="analystFormsCallout"></div>
       <div style="margin-top:10px; display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn" id="btnCopy">Text kopieren</button>
         <button type="button" class="btn btn-danger" id="btnReset">Reset</button>
       </div>
     </div>
@@ -1548,7 +1547,7 @@
         grid.appendChild(panel);
       });
       document.getElementById("summaryBar").textContent = summaryParts.length ? `${sp.name} · ${summaryParts.join(" | ")}` : "Noch keine Daten erfasst.";
-      renderFormsCallout(document.getElementById("analystFormsCallout"), "Analyst Check-out (MS Forms)", "analyst", "1 Kontrastzahl als These + 1 messbarer Hebel für nächste Woche.");
+      renderFormsCallout(document.getElementById("analystFormsCallout"), "Check-out (MS Forms)", "analyst", "Beenden Sie Ihre Beobachtung mit dem Ausfüllen des Auswertungs-Formulars.");
     }
 
     /* Coach */
@@ -1715,7 +1714,6 @@
     document.getElementById("btnRebDef").addEventListener("click", () => { const c = state.analystConfig[state.sportId]; state.events[state.sportId].push({ id: Date.now(), team: c.activeTeam || c.teams[0], type: "reb", rebKind: "def", text: "Defensiv-Rebound" }); save(); renderAnalyst(); });
     document.getElementById("btnUndo").addEventListener("click", () => { state.events[state.sportId].pop(); save(); renderAnalyst(); });
     document.getElementById("btnReset").addEventListener("click", () => { state.events[state.sportId] = []; save(); renderAnalyst(); renderStats(); });
-    document.getElementById("btnCopy").addEventListener("click", () => navigator.clipboard?.writeText(document.getElementById("summaryBar").textContent).catch(() => {}));
     document.getElementById("tabCoachRecord").addEventListener("click", () => setCoachTab("record"));
     document.getElementById("tabCoachPlenum").addEventListener("click", () => setCoachTab("plenum"));
     document.getElementById("btnCoachCountersReset").addEventListener("click", () => { const c = state.coach[state.sportId]; c.foci.forEach((f) => { c.violations[f] = 0; }); save(); renderCoach(); document.getElementById("coachLastViolationInfo").textContent = "Alle Verstoss-Zähler auf 0 gesetzt."; });
