@@ -564,7 +564,7 @@
       border: 1px solid var(--line);
       border-radius: 11px;
       padding: 13px 14px;
-      color: var(--text);
+      color: #fcd34d;
       text-align: left;
       cursor: pointer;
       display: flex;
@@ -574,7 +574,6 @@
       min-height: 50px;
       font-size: 13px;
       font-weight: 700;
-      color: #fcd34d;
       transition: border-color 140ms ease, background 140ms ease;
     }
 
@@ -1020,52 +1019,102 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 10px;
       overflow-y: auto;
-      align-content: stretch;
+      align-content: start;
     }
 
     .award-card {
-      background: var(--panel);
+      background: rgba(16, 22, 34, 0.65);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px 14px;
       color: var(--text);
-      cursor: pointer;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
-      overflow: hidden;
-      min-height: 112px;
+      gap: 8px;
+      min-height: 124px;
     }
 
     .award-card.filled {
-      border-color: rgba(245, 158, 11, 0.48);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--panel));
-    }
-
-    .award-card.mvp {
-      border-color: #fbbf24;
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35) inset;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.13), var(--panel));
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.18) inset;
     }
 
     .award-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .award-pill {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
       white-space: nowrap;
+    }
+
+    .award-items {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .award-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+
+    .award-item-del {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .award-item-del:hover {
+      color: #fca5a5;
+    }
+
+    .nom-pick {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nom-pick.winner {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
     }
 
     .scout-row {
@@ -1192,15 +1241,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-
-    .modal-old {
-      font-size: 11.5px;
-      color: var(--muted);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 7px 10px;
     }
 
     @media (max-width: 720px) {
@@ -1341,8 +1381,6 @@
         </button>
         <span class="topSportIconSlot"></span>
         <span class="brand">Analyst</span>
-        <span class="status-label topModeTag">0 Teams</span>
-        <span class="status-label" id="topTotalTag">0 Ereignisse</span>
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabRecord">Analyst</button>
@@ -1392,7 +1430,6 @@
         </button>
         <span class="topSportIconSlot"></span>
         <span class="brand">Coach</span>
-        <span class="status-label" id="coachTeamTag">Coach</span>
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabCoachRecord">1. Erfassen</button>
@@ -1444,33 +1481,32 @@
         </button>
         <span class="topSportIconSlot"></span>
         <span class="brand">Reporter</span>
-        <span class="status-label" id="repMatchTag">Lektions-Finale</span>
       </div>
       <div class="bar-group">
-        <button type="button" class="btn btn-active" id="tabRepCollect">1. Highlights sammeln</button>
-        <button type="button" class="btn" id="tabRepPlenum">2. 60s-Finale &amp; Wertvollster Spieler</button>
+        <button type="button" class="btn btn-active" id="tabRepCollect">Highlights sammeln</button>
+        <button type="button" class="btn" id="tabRepPlenum">Auszeichnen</button>
       </div>
     </header>
     <div class="live-shell">
       <div id="repCollectPane" style="flex:1; display:flex; flex-direction:column; gap:8px; min-height:0;">
         <div class="award-grid" id="awardGrid"></div>
         <div class="bottom-strip">
-          <span>Kategorie antippen für Notiz · Kein Forms-Check-out (Moderation am Schluss).</span>
+          <span>Szenen werden gesammelt (nicht überschrieben) · Offene Karten bleiben dezent.</span>
           <button type="button" class="btn btn-danger" id="btnRepReset">Reset</button>
         </div>
       </div>
       <div id="repPlenumPane" class="plenum-box hidden">
+        <div id="repAwardsList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:10px;"></div>
         <div class="step-panel" style="padding:12px; gap:8px;">
-          <div class="step-label" style="color:#fbbf24;">Wertvollster Spieler – Entscheidung &amp; Begründung</div>
+          <div class="step-label" style="color:#fbbf24;">Wertvollster Spieler</div>
           <div class="summary-bar" style="margin:0; border-color:rgba(251,191,36,0.55); color:var(--text);" id="mvpSpotlightText">Noch kein wertvollster Spieler festgelegt.</div>
           <input type="text" class="detail-input" id="repMvpNameInput" placeholder="Name des wertvollsten Spielers..." />
           <input type="text" class="detail-input" id="repMvpReasonInput" placeholder="Begründung für die Wahl..." />
           <div style="display:flex; justify-content:flex-end; gap:8px;">
-            <button type="button" class="btn btn-danger" id="btnRepMvpClear">Entscheidung löschen</button>
-            <button type="button" class="btn btn-active" id="btnRepMvpSave">Festlegen &amp; begründen</button>
+            <button type="button" class="btn btn-danger" id="btnRepMvpClear">Löschen</button>
+            <button type="button" class="btn btn-active" id="btnRepMvpSave">Festlegen</button>
           </div>
         </div>
-        <div id="repPlenumList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;"></div>
       </div>
     </div>
   </div>
@@ -1532,15 +1568,11 @@
   <!-- MODALS -->
   <div id="repModal" class="modal-backdrop hidden">
     <div class="modal-box">
-      <div id="repModalTitle" style="font-weight:700; font-size:14px; color:#fcd34d;">Kategorie</div>
-      <div class="modal-old hidden" id="repModalOld"></div>
-      <input type="text" class="detail-input" id="repModalInput" placeholder="Kurze Notiz oder Name/Szene..." />
-      <div style="display:flex; justify-content:space-between; gap:8px;">
-        <button type="button" class="btn btn-danger" id="btnRepDeleteEntry">Löschen</button>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn" id="btnRepCancel">Abbrechen</button>
-          <button type="button" class="btn btn-active" id="btnRepSave">Speichern</button>
-        </div>
+      <div id="repModalTitle" style="font-weight:700; font-size:14px; color:#fcd34d;">Szene hinzufügen</div>
+      <input type="text" class="detail-input" id="repModalInput" placeholder="Szene oder Name notieren..." />
+      <div style="display:flex; justify-content:flex-end; gap:6px;">
+        <button type="button" class="btn" id="btnRepCancel">Abbrechen</button>
+        <button type="button" class="btn btn-active" id="btnRepSave">Hinzufügen</button>
       </div>
     </div>
   </div>
@@ -1557,10 +1589,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // MS FORMS KONFIGURATION (nur für Analyst, Coach & Scout; Reporter = 60s-Finale)
-    // In Forms aktivieren: "Nur Personen in meiner Organisation" + "Name aufzeichnen"
-    // =========================================================================
     const FORMS_URLS = {
       analyst: "https://forms.office.com/r/DEIN_ANALYST_FORMULAR_LINK",
       coach: "https://forms.office.com/r/DEIN_COACH_FORMULAR_LINK",
@@ -1569,7 +1597,7 @@
 
     const MIN_REPORTER_CATEGORIES = 4;
     const MAX_TEAM_COLORS = 4;
-    const STORAGE_KEY = "courtside_view_v25";
+    const STORAGE_KEY = "courtside_view_v26";
 
     const REPORTER_TOP_6 = [
       { id: "decision", title: "Entscheidende Szene" },
@@ -1706,7 +1734,7 @@
 
     const allReporterIds = () => REPORTER_TOP_6.map((c) => c.id);
     const emptyAnalystCfg = () => ({ teams: [], categories: [], activeTeam: null, activeCategory: null });
-    const emptyReporter = () => ({ selectedCategories: allReporterIds(), entries: {}, mvp: null });
+    const emptyReporter = () => ({ selectedCategories: allReporterIds(), entries: {}, winners: {}, mvp: null });
     const emptyScout = (id) => {
       const first = SPORTS[id].scoutFoci[0].id;
       return { player: "", selectedFoci: [first], activeFocusId: first, ratings: {}, log: [], highlight: "" };
@@ -1741,6 +1769,22 @@
       return out.length >= MIN_REPORTER_CATEGORIES ? out : [...valid];
     }
 
+    function normalizeReporterEntries(rawEntries) {
+      const out = {};
+      if (!rawEntries || typeof rawEntries !== "object") return out;
+      Object.keys(rawEntries).forEach((catId) => {
+        const val = rawEntries[catId];
+        if (Array.isArray(val)) {
+          out[catId] = val
+            .map((item) => ({ id: String(item?.id || Math.random()), note: String(item?.note || "").trim() }))
+            .filter((item) => item.note);
+        } else if (val && typeof val === "object" && val.note) {
+          out[catId] = [{ id: String(Date.now() + Math.random()), note: String(val.note).trim() }];
+        }
+      });
+      return out;
+    }
+
     const load = () => {
       try {
         const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -1772,12 +1816,15 @@
           }
           if (d.reporter?.[k]) {
             const rawR = d.reporter[k];
+            const entries = normalizeReporterEntries(rawR.entries);
+            const winners = rawR.winners && typeof rawR.winners === "object" ? rawR.winners : {};
             const mvp = rawR.mvp && typeof rawR.mvp === "object"
               ? { name: String(rawR.mvp.name || ""), reason: String(rawR.mvp.reason || "") }
               : null;
             state.reporter[k] = {
               selectedCategories: sanitizeReporterCats(rawR.selectedCategories),
-              entries: rawR.entries && typeof rawR.entries === "object" ? rawR.entries : {},
+              entries,
+              winners,
               mvp: (mvp && (mvp.name || mvp.reason)) ? mvp : null
             };
           }
@@ -1826,9 +1873,7 @@
 
     function syncHeaders() {
       const sp = SPORTS[state.sportId];
-      const teams = state.analystConfig[state.sportId].teams || [];
       document.querySelectorAll(".topSportIconSlot").forEach((el) => { el.innerHTML = TOP_ICONS[sp.id] || ""; });
-      document.querySelectorAll(".topModeTag").forEach((el) => { el.textContent = `${teams.length} ${teams.length === 1 ? "Team" : "Teams"}`; });
     }
 
     function getCoachGroupMeta(sportId, focusText) {
@@ -2099,10 +2144,6 @@
         setAnalystTab("record");
         renderAnalyst();
       } else if (state.pillar === "coach") {
-        const c = state.coach[sid];
-        const col = getColor(c.color);
-        const tag = document.getElementById("coachTeamTag");
-        tag.textContent = col.label; tag.style.color = col.text; tag.style.borderColor = col.hex;
         document.getElementById("coachView").classList.remove("hidden");
         setCoachTab("record");
         renderCoach();
@@ -2110,7 +2151,6 @@
         const rep = state.reporter[sid];
         rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
         document.getElementById("reporterView").classList.remove("hidden");
-        document.getElementById("repMatchTag").textContent = `${rep.selectedCategories.length} Kategorien · 60s-Finale`;
         setReporterTab("collect");
         renderReporter();
       } else {
@@ -2143,7 +2183,6 @@
       const teamEv = ev.filter((e) => e.team === team);
       const hasReb = sp.analystCategories.some((c) => c.id === "reb");
 
-      document.getElementById("topTotalTag").textContent = `${ev.length} Ereignisse`;
       const tRow = document.getElementById("teamSwitchRow");
       tRow.classList.toggle("hidden", single);
       tRow.style.gridTemplateColumns = `repeat(${cfg.teams.length || 1}, 1fr)`;
@@ -2359,41 +2398,89 @@
       const rep = state.reporter[state.sportId];
       rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
       const activeCats = REPORTER_TOP_6.filter((c) => rep.selectedCategories.includes(c.id));
-      document.getElementById("repMatchTag").textContent = `${activeCats.length} Kategorien · 60s-Finale`;
 
       const grid = document.getElementById("awardGrid");
       grid.innerHTML = "";
       activeCats.forEach((aw) => {
-        const entry = rep.entries[aw.id];
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "award-card" + (entry ? " filled" : "");
+        const items = Array.isArray(rep.entries[aw.id]) ? rep.entries[aw.id] : [];
+        const hasItems = items.length > 0;
+        const card = document.createElement("div");
+        card.className = "award-card" + (hasItems ? " filled" : "");
+
+        const itemsHtml = hasItems
+          ? items.map((it) => `
+              <div class="award-item">
+                <span>${it.note}</span>
+                <button type="button" class="award-item-del" data-del="${it.id}" title="Entfernen">✕</button>
+              </div>
+            `).join("")
+          : `<div style="font-size:12px;color:var(--muted)">Noch nichts notiert</div>`;
+
         card.innerHTML = `
           <div class="award-top">
-            <span style="font-size:11.5px;font-weight:700;color:#fcd34d;text-transform:uppercase">${aw.title}</span>
-            ${entry ? `<span class="award-pill">Notiert</span>` : ""}
+            <span style="font-size:11.5px;font-weight:700;color:${hasItems ? "#fde68a" : "var(--muted)"};text-transform:uppercase">${aw.title}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${hasItems ? `<span class="award-pill">${items.length}</span>` : ""}
+              <button type="button" class="btn btn-add">+ Szene</button>
+            </div>
           </div>
-          <div style="font-size:12.5px;color:${entry ? "var(--text)" : "var(--muted)"}">${entry ? entry.note : "Noch kein Eintrag"}</div>
-          <div style="font-size:10.5px;color:var(--muted)">${entry ? "Antippen zum Bearbeiten" : "+ Stichwort erfassen"}</div>
+          <div class="award-items">${itemsHtml}</div>
         `;
-        card.addEventListener("click", () => {
+
+        card.querySelector(".btn-add").addEventListener("click", () => {
           modalCtx = { awardId: aw.id };
           document.getElementById("repModalTitle").textContent = aw.title;
-          const old = document.getElementById("repModalOld");
-          if (entry) { old.classList.remove("hidden"); old.textContent = `Aktueller Eintrag: «${entry.note}»`; }
-          else old.classList.add("hidden");
-          document.getElementById("repModalInput").value = entry ? entry.note : "";
-          document.getElementById("repModalInput").placeholder = "Kurze Notiz oder Name/Szene...";
-          document.getElementById("btnRepDeleteEntry").classList.toggle("hidden", !entry);
+          document.getElementById("repModalInput").value = "";
           document.getElementById("repModal").classList.remove("hidden");
           setTimeout(() => document.getElementById("repModalInput").focus(), 30);
         });
+
+        card.querySelectorAll(".award-item-del").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const delId = btn.dataset.del;
+            rep.entries[aw.id] = items.filter((x) => x.id !== delId);
+            if (!rep.entries[aw.id].length) delete rep.entries[aw.id];
+            if (rep.winners[aw.id] === delId) delete rep.winners[aw.id];
+            save(); renderReporter();
+          });
+        });
+
         grid.appendChild(card);
       });
 
+      const awardsList = document.getElementById("repAwardsList");
+      awardsList.innerHTML = "";
+      activeCats.forEach((aw) => {
+        const items = Array.isArray(rep.entries[aw.id]) ? rep.entries[aw.id] : [];
+        const winId = rep.winners[aw.id];
+        const box = document.createElement("div");
+        box.className = "stat-panel";
+        const bodyHtml = items.length
+          ? items.map((it) => {
+              const isWin = winId === it.id;
+              return `
+                <button type="button" class="nom-pick ${isWin ? "winner" : ""}" style="margin-top:6px;">
+                  <span>${it.note}</span>
+                  <span>${isWin ? "★ Bestes" : "Wählen"}</span>
+                </button>
+              `;
+            }).join("")
+          : `<div style="font-size:12px;color:var(--muted)">Keine Szenen erfasst.</div>`;
+
+        box.innerHTML = `<div class="stat-head"><span>${aw.title}</span></div>${bodyHtml}`;
+        box.querySelectorAll(".nom-pick").forEach((btn, idx) => {
+          const item = items[idx];
+          btn.addEventListener("click", () => {
+            if (rep.winners[aw.id] === item.id) delete rep.winners[aw.id];
+            else rep.winners[aw.id] = item.id;
+            save(); renderReporter();
+          });
+        });
+        awardsList.appendChild(box);
+      });
+
       const mvp = rep.mvp;
-      const spot = document.getElementById("mvpSpotlightText");
-      spot.textContent = (mvp && (mvp.name || mvp.reason))
+      document.getElementById("mvpSpotlightText").textContent = (mvp && (mvp.name || mvp.reason))
         ? `★ Wertvollster Spieler: ${mvp.name || "—"} — ${mvp.reason || "Keine Begründung hinterlegt."}`
         : "Noch kein wertvollster Spieler festgelegt.";
 
@@ -2401,19 +2488,6 @@
       const reasonInp = document.getElementById("repMvpReasonInput");
       if (document.activeElement !== nameInp) nameInp.value = mvp?.name || "";
       if (document.activeElement !== reasonInp) reasonInp.value = mvp?.reason || "";
-
-      const list = document.getElementById("repPlenumList");
-      list.innerHTML = "";
-      activeCats.filter((aw) => rep.entries[aw.id]).forEach((aw) => {
-        const entry = rep.entries[aw.id];
-        const box = document.createElement("div");
-        box.className = "stat-panel";
-        box.innerHTML = `
-          <div class="stat-head"><span>${aw.title}</span></div>
-          <div>${entry.note}</div>
-        `;
-        list.appendChild(box);
-      });
     }
 
     /* Scout */
@@ -2520,10 +2594,19 @@
     document.getElementById("tabRepCollect").addEventListener("click", () => setReporterTab("collect"));
     document.getElementById("tabRepPlenum").addEventListener("click", () => setReporterTab("plenum"));
     document.getElementById("btnRepCancel").addEventListener("click", () => document.getElementById("repModal").classList.add("hidden"));
-    document.getElementById("btnRepSave").addEventListener("click", () => { const note = document.getElementById("repModalInput").value.trim(); if (note) state.reporter[state.sportId].entries[modalCtx.awardId] = { note }; save(); document.getElementById("repModal").classList.add("hidden"); renderReporter(); });
-    document.getElementById("btnRepDeleteEntry").addEventListener("click", () => { const rep = state.reporter[state.sportId]; delete rep.entries[modalCtx.awardId]; save(); document.getElementById("repModal").classList.add("hidden"); renderReporter(); });
+    document.getElementById("btnRepSave").addEventListener("click", () => {
+      const note = document.getElementById("repModalInput").value.trim();
+      if (note) {
+        const rep = state.reporter[state.sportId];
+        if (!Array.isArray(rep.entries[modalCtx.awardId])) rep.entries[modalCtx.awardId] = [];
+        rep.entries[modalCtx.awardId].push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, note });
+        save();
+      }
+      document.getElementById("repModal").classList.add("hidden");
+      renderReporter();
+    });
     document.getElementById("repModalInput").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("btnRepSave").click(); });
-    document.getElementById("btnRepReset").addEventListener("click", () => { const rep = state.reporter[state.sportId]; rep.entries = {}; rep.mvp = null; save(); renderReporter(); });
+    document.getElementById("btnRepReset").addEventListener("click", () => { const rep = state.reporter[state.sportId]; rep.entries = {}; rep.winners = {}; rep.mvp = null; save(); renderReporter(); });
     document.getElementById("btnRepMvpSave").addEventListener("click", () => {
       const name = document.getElementById("repMvpNameInput").value.trim();
       const reason = document.getElementById("repMvpReasonInput").value.trim();
