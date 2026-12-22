@@ -1035,6 +1035,14 @@
       flex-direction: column;
       gap: 8px;
       min-height: 124px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
+    }
+
+    .award-card:hover {
+      background: var(--panel-hover);
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
     }
 
     .award-card.filled {
@@ -1490,8 +1498,7 @@
     <div class="live-shell">
       <div id="repCollectPane" style="flex:1; display:flex; flex-direction:column; gap:8px; min-height:0;">
         <div class="award-grid" id="awardGrid"></div>
-        <div class="bottom-strip">
-          <span>Szenen werden gesammelt (nicht überschrieben) · Offene Karten bleiben dezent.</span>
+        <div class="bottom-strip" style="justify-content:flex-end;">
           <button type="button" class="btn btn-danger" id="btnRepReset">Reset</button>
         </div>
       </div>
@@ -1597,7 +1604,7 @@
 
     const MIN_REPORTER_CATEGORIES = 4;
     const MAX_TEAM_COLORS = 4;
-    const STORAGE_KEY = "courtside_view_v26";
+    const STORAGE_KEY = "courtside_view_v27";
 
     const REPORTER_TOP_6 = [
       { id: "decision", title: "Entscheidende Szene" },
@@ -2394,6 +2401,14 @@
       renderReporter();
     }
 
+    function openRepModal(awardId, title) {
+      modalCtx = { awardId };
+      document.getElementById("repModalTitle").textContent = title;
+      document.getElementById("repModalInput").value = "";
+      document.getElementById("repModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("repModalInput").focus(), 30);
+    }
+
     function renderReporter() {
       const rep = state.reporter[state.sportId];
       rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
@@ -2419,24 +2434,19 @@
         card.innerHTML = `
           <div class="award-top">
             <span style="font-size:11.5px;font-weight:700;color:${hasItems ? "#fde68a" : "var(--muted)"};text-transform:uppercase">${aw.title}</span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              ${hasItems ? `<span class="award-pill">${items.length}</span>` : ""}
-              <button type="button" class="btn btn-add">+ Szene</button>
-            </div>
+            ${hasItems ? `<span class="award-pill">${items.length}</span>` : ""}
           </div>
           <div class="award-items">${itemsHtml}</div>
         `;
 
-        card.querySelector(".btn-add").addEventListener("click", () => {
-          modalCtx = { awardId: aw.id };
-          document.getElementById("repModalTitle").textContent = aw.title;
-          document.getElementById("repModalInput").value = "";
-          document.getElementById("repModal").classList.remove("hidden");
-          setTimeout(() => document.getElementById("repModalInput").focus(), 30);
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".award-item-del")) return;
+          openRepModal(aw.id, aw.title);
         });
 
         card.querySelectorAll(".award-item-del").forEach((btn) => {
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
             const delId = btn.dataset.del;
             rep.entries[aw.id] = items.filter((x) => x.id !== delId);
             if (!rep.entries[aw.id].length) delete rep.entries[aw.id];
