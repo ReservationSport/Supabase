@@ -307,36 +307,72 @@
     .mode-ext { margin: 0; color: var(--muted); font-size: 12.5px; }
     .mode-cta { font-size: 12px; font-weight: 600; opacity: 0.85; }
 
-    /* 2. Sport Grid */
+    /* 2. Sport Grid (gleicher Kartenaufbau wie Rollen, einheitliche Rollenfarbe) */
     .sport-grid {
       flex: 1;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
+      --mode-color: var(--accent-analyst);
     }
 
+    .sport-grid.pillar-coach { --mode-color: var(--accent-coach); }
+    .sport-grid.pillar-reporter { --mode-color: var(--accent-reporter); }
+    .sport-grid.pillar-scout { --mode-color: var(--accent-scout); }
+
     .sport-card {
-      --mode-color: var(--accent-analyst);
+      position: relative;
+      overflow: hidden;
+      text-align: left;
       border: 1px solid var(--line);
       border-left: 3px solid var(--mode-color);
       border-radius: 14px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%), var(--panel);
+      padding: 18px 20px;
       color: var(--text);
       cursor: pointer;
-      padding: 18px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+
+    .sport-card:hover {
+      background: var(--panel-hover);
+      border-color: color-mix(in srgb, var(--mode-color) 55%, var(--line-strong));
+      border-left-color: var(--mode-color);
+      transform: translateY(-2px);
+    }
+
+    .sport-card-head {
+      display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .sport-card.pillar-coach { --mode-color: var(--accent-coach); }
-    .sport-card.pillar-reporter { --mode-color: var(--accent-reporter); }
-    .sport-card.pillar-scout { --mode-color: var(--accent-scout); }
-    .sport-card-icon { width: 54px; height: 40px; object-fit: contain; border-radius: 6px; }
-    .sport-card-title { font-size: 15px; font-weight: 700; }
+    .sport-card-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sport-card-icon {
+      width: 42px;
+      height: 32px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .sport-card-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .sport-card-sub { margin: 0; color: var(--text); font-size: 12.5px; font-weight: 600; }
+    .sport-card-ext { margin: 0; color: var(--muted); font-size: 12px; }
 
     /* 3. Details Setup */
     .step-panel {
@@ -521,7 +557,7 @@
     .modal-box { width: 100%; max-width: 460px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 
     @media (max-width: 720px) {
-      .sport-grid, .coach-groups, .stats-grid, .award-grid { grid-template-columns: 1fr; }
+      .sport-grid, .coach-groups, .stats-grid, .award-grid, .bento { grid-template-columns: 1fr; }
       .scout-row { grid-template-columns: 1fr repeat(3, 1fr); }
       .scout-row > div:first-child { grid-column: 1 / -1; }
     }
@@ -926,6 +962,14 @@
 
     const PILLAR_NAMES = { analyse: "Analyst", coach: "Coach", reporter: "Reporter", scout: "Scout" };
 
+    const SPORT_CARD_META = {
+      basketball: { sub: "Würfe, Turnovers & Rebounds", ext: "Zonenbasierte Statistik und Fokus-Kriterien." },
+      frisbee: { sub: "Punkte, Scheibenverluste & Spirit", ext: "Endzonen-Auswertung und Taktik-Checks." },
+      tchoukball: { sub: "Frame-Würfe, Zonen & Abpraller", ext: "Fehlerquoten und Raumverhalten erfassen." },
+      unihockey: { sub: "Abschlüsse, Ballverluste & Slot", ext: "Tempowechsel und Spielaufbau begleiten." },
+      volleyball: { sub: "Spielaufbau, Gratis-Bälle & Fehler", ext: "Netzübergänge und Kommunikation prüfen." }
+    };
+
     const SPORTS = {
       basketball: {
         id: "basketball", name: "Basketball",
@@ -1207,11 +1251,26 @@
       document.getElementById("sportView").classList.remove("hidden");
       document.getElementById("sportScreenTitle").textContent = PILLAR_NAMES[pillar];
       const grid = document.getElementById("sportPickGrid");
+      grid.className = `sport-grid pillar-${pillar}`;
       grid.innerHTML = "";
       Object.values(SPORTS).forEach((sp) => {
+        const meta = SPORT_CARD_META[sp.id] || { sub: sp.name, ext: "Beobachtung starten." };
         const b = document.createElement("button");
-        b.type = "button"; b.className = `sport-card pillar-${pillar}`;
-        b.innerHTML = `${ICONS[sp.id]}<span class="sport-card-title">${sp.name}</span>`;
+        b.type = "button";
+        b.className = "sport-card";
+        b.innerHTML = `
+          <div class="mode-top"><span class="mode-dot"></span><span class="mode-cta">Auswählen →</span></div>
+          <div class="sport-card-head">
+            <div class="sport-card-left">
+              ${ICONS[sp.id]}
+              <span class="sport-card-title">${sp.name}</span>
+            </div>
+          </div>
+          <div class="mode-lines">
+            <p class="sport-card-sub">${meta.sub}</p>
+            <p class="sport-card-ext">${meta.ext}</p>
+          </div>
+        `;
         b.addEventListener("click", () => goDetails(sp.id));
         grid.appendChild(b);
       });
