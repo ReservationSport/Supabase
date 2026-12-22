@@ -122,24 +122,6 @@
       display: inline;
     }
 
-    @media (max-width: 720px) and (orientation: portrait) {
-      .topbar {
-        padding: 6px 10px;
-        gap: 6px;
-      }
-      .brand {
-        gap: 6px;
-        font-size: 11.5px;
-        letter-spacing: 0.04em;
-      }
-      .brand-slogan {
-        font-size: 10.5px;
-      }
-      .status-label {
-        font-size: 11px;
-      }
-    }
-
     .top-sport-icon {
       width: 26px;
       height: 20px;
@@ -229,20 +211,10 @@
       color: #a7f3d0;
     }
 
-    .btn-forms:hover {
-      background: rgba(16, 185, 129, 0.26);
-      border-color: rgba(16, 185, 129, 0.72);
-    }
-
     .btn-danger {
       color: #fecaca;
       border-color: rgba(239, 68, 68, 0.45);
       background: rgba(185, 28, 28, 0.26);
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: rgba(185, 28, 28, 0.38);
-      border-color: rgba(239, 68, 68, 0.65);
     }
 
     .shell {
@@ -267,15 +239,25 @@
 
     .page-head h1 {
       margin: 0;
-      font-size: clamp(20px, 2.8vw, 26px);
+      font-size: clamp(17px, 2vw, 21px);
       font-weight: 700;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
 
     .page-head p {
       margin: 3px 0 0;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
+    }
+
+    .page-head.compact {
+      align-items: baseline;
+      padding: 0 2px;
+    }
+
+    .page-head.compact p {
+      margin: 0;
+      font-size: 12px;
     }
 
     /* 1. Landing Bento */
@@ -295,9 +277,7 @@
       border: 1px solid var(--line);
       border-left: 3px solid var(--mode-color);
       border-radius: 14px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%),
-        var(--panel);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%), var(--panel);
       padding: 18px 20px;
       color: var(--text);
       cursor: pointer;
@@ -315,132 +295,17 @@
       transform: translateY(-2px);
     }
 
-    .mode-card:active {
-      transform: translateY(0);
-    }
-
     .mode-card[data-pillar="coach"] { --mode-color: var(--accent-coach); }
     .mode-card[data-pillar="reporter"] { --mode-color: var(--accent-reporter); }
     .mode-card[data-pillar="scout"] { --mode-color: var(--accent-scout); }
 
-    .mode-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .mode-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--mode-color);
-      box-shadow: 0 0 12px var(--mode-color);
-      flex-shrink: 0;
-    }
-
-    .mode-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .mode-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .mode-sub {
-      margin: 0;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    .mode-ext {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12.5px;
-      line-height: 1.38;
-    }
-
-    .mode-cta {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      opacity: 0.85;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 720px) and (orientation: portrait) {
-      .shell {
-        padding: 12px;
-        gap: 10px;
-      }
-      .bento {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .mode-card {
-        padding: 15px 16px;
-        gap: 8px;
-      }
-      .mode-title {
-        font-size: 18px;
-      }
-      .mode-sub {
-        font-size: 12.5px;
-      }
-      .mode-ext {
-        font-size: 12px;
-      }
-    }
-
-    @media (orientation: landscape) and (max-height: 560px) {
-      .topbar {
-        min-height: 44px;
-        padding: 4px 12px;
-      }
-      .brand-slogan {
-        font-size: 11px;
-      }
-      .shell {
-        min-height: auto;
-        height: auto;
-        padding: 10px 12px 18px;
-        gap: 8px;
-        max-width: none;
-      }
-      .page-head h1 {
-        font-size: 17px;
-      }
-      .page-head p {
-        display: none;
-      }
-      .bento {
-        flex: 0 0 auto;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .mode-card {
-        padding: 10px 12px;
-        gap: 6px;
-        justify-content: flex-start;
-      }
-      .mode-title {
-        font-size: 15px;
-      }
-      .mode-sub {
-        font-size: 11.5px;
-      }
-      .mode-ext {
-        font-size: 11px;
-      }
-    }
+    .mode-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mode-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--mode-color); box-shadow: 0 0 12px var(--mode-color); }
+    .mode-lines { display: flex; flex-direction: column; gap: 5px; }
+    .mode-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .mode-sub { margin: 0; color: var(--text); font-size: 13px; font-weight: 600; }
+    .mode-ext { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .mode-cta { font-size: 12px; font-weight: 600; opacity: 0.85; }
 
     /* 2. Sport Grid */
     .sport-grid {
@@ -453,14 +318,10 @@
 
     .sport-card {
       --mode-color: var(--accent-analyst);
-      position: relative;
-      overflow: hidden;
       border: 1px solid var(--line);
       border-left: 3px solid var(--mode-color);
       border-radius: 14px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%),
-        var(--panel);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%), var(--panel);
       color: var(--text);
       cursor: pointer;
       padding: 18px;
@@ -469,32 +330,13 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
-    }
-
-    .sport-card:hover {
-      background: var(--panel-hover);
-      border-color: color-mix(in srgb, var(--mode-color) 50%, var(--line-strong));
-      border-left-color: var(--mode-color);
-      transform: translateY(-2px);
     }
 
     .sport-card.pillar-coach { --mode-color: var(--accent-coach); }
     .sport-card.pillar-reporter { --mode-color: var(--accent-reporter); }
     .sport-card.pillar-scout { --mode-color: var(--accent-scout); }
-
-    .sport-card-icon {
-      width: 54px;
-      height: 40px;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-
-    .sport-card-title {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    .sport-card-icon { width: 54px; height: 40px; object-fit: contain; border-radius: 6px; }
+    .sport-card-title { font-size: 15px; font-weight: 700; }
 
     /* 3. Details Setup */
     .step-panel {
@@ -507,19 +349,8 @@
       gap: 10px;
     }
 
-    .step-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .color-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      gap: 8px;
-    }
+    .step-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
 
     .color-btn, .pick-btn {
       background: var(--bg);
@@ -535,29 +366,10 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: border-color 140ms ease, background 140ms ease;
     }
 
-    .color-btn.active {
-      box-shadow: 0 0 0 1px currentColor inset;
-    }
-
-    .color-btn:disabled, .pick-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .pick-btn.active {
-      background: rgba(59, 130, 246, 0.18);
-      border-color: rgba(59, 130, 246, 0.65);
-      color: #fff;
-    }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
-    }
+    .pick-btn.active { background: rgba(59, 130, 246, 0.18); border-color: rgba(59, 130, 246, 0.65); color: #fff; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
 
     .rep-cat-btn {
       background: var(--bg);
@@ -574,44 +386,12 @@
       min-height: 50px;
       font-size: 13px;
       font-weight: 700;
-      transition: border-color 140ms ease, background 140ms ease;
     }
 
-    .rep-cat-btn.active {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.65);
-    }
-
-    .rep-cat-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .coach-groups {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .coach-group {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .coach-group-head {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--line);
-    }
-
+    .rep-cat-btn.active { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.65); }
+    .coach-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .coach-group { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .coach-group-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
     .coach-group-head.off { color: #93c5fd; }
     .coach-group-head.def { color: #6ee7b7; }
 
@@ -625,55 +405,13 @@
       font-weight: 600;
       text-align: left;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
 
-    .scout-focus-btn.active {
-      background: rgba(168, 85, 247, 0.16);
-      border-color: rgba(168, 85, 247, 0.65);
-    }
-
-    .detail-input {
-      width: 100%;
-      height: 42px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      color: var(--text);
-      padding: 0 12px;
-      font-size: 13px;
-      font-family: inherit;
-      user-select: text;
-    }
-
-    .details-footer {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: auto;
-      flex-shrink: 0;
-    }
-
-    .start-cta {
-      flex: 1;
-      height: 46px;
-      border: 1px solid rgba(59, 130, 246, 0.55);
-      border-radius: 11px;
-      background: var(--accent-analyst);
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-    }
-
-    .start-cta:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
+    .scout-focus-btn.active { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.65); }
+    .detail-input { width: 100%; height: 42px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; color: var(--text); padding: 0 12px; font-size: 13px; font-family: inherit; user-select: text; }
+    .details-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; flex-shrink: 0; }
+    .start-cta { flex: 1; height: 46px; border: 1px solid rgba(59, 130, 246, 0.55); border-radius: 11px; background: var(--accent-analyst); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .start-cta:disabled { opacity: 0.35; cursor: not-allowed; }
 
     /* 4. Live Screens */
     .live-shell {
@@ -687,574 +425,103 @@
       gap: 8px;
     }
 
-    .switch-row {
-      display: grid;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .switch-row { display: grid; gap: 8px; flex-shrink: 0; }
+    .switch-btn { height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-variant-numeric: tabular-nums; gap: 8px; }
+    .switch-btn.is-active { box-shadow: 0 0 0 1px currentColor inset; }
+    .switch-btn.active-shot { background: var(--hit-bg); border-color: var(--hit-line); color: #6ee7b7; }
+    .switch-btn.active-to { background: var(--warn-bg); border-color: var(--warn-line); color: #fcd34d; }
+    .switch-btn.active-reb { background: var(--reb-bg); border-color: var(--reb-line); color: #7dd3fc; }
 
-    .switch-btn {
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      font-variant-numeric: tabular-nums;
-      gap: 8px;
-    }
+    .stage { flex: 1; min-height: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; }
+    .shots-list { flex: 1; display: flex; flex-direction: column; gap: 8px; height: 100%; }
+    .shot-line { flex: 1; display: grid; grid-template-columns: 170px 1fr 1fr; gap: 8px; min-height: 0; }
+    .shot-line.no-zone { grid-template-columns: 1fr 1fr; }
+    .shot-label { display: flex; flex-direction: column; justify-content: center; padding-left: 4px; }
+    .shot-title { font-size: 12.5px; font-weight: 700; }
+    .shot-sub { font-size: 11px; color: var(--muted); }
 
-    .switch-btn.is-active {
-      box-shadow: 0 0 0 1px currentColor inset;
-    }
+    .big-tap { border-radius: 12px; border: 1px solid var(--line); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-variant-numeric: tabular-nums; }
+    .tap-hit { background: var(--hit-bg); border-color: var(--hit-line); color: #6ee7b7; }
+    .tap-miss { background: var(--miss-bg); border-color: var(--miss-line); color: #fca5a5; }
+    .tap-neutral { background: var(--warn-bg); border-color: var(--warn-line); color: #fcd34d; }
 
-    .switch-btn.active-shot {
-      background: var(--hit-bg);
-      border-color: var(--hit-line);
-      color: #6ee7b7;
-    }
+    .to-pane { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: 100%; }
+    .to-pane.cols-2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .reb-pane { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 100%; }
+    .reb-num { font-size: 28px; font-weight: 800; color: #fff; }
 
-    .switch-btn.active-to {
-      background: var(--warn-bg);
-      border-color: var(--warn-line);
-      color: #fcd34d;
-    }
-
-    .switch-btn.active-reb {
-      background: var(--reb-bg);
-      border-color: var(--reb-line);
-      color: #7dd3fc;
-    }
-
-    .stage {
-      flex: 1;
-      min-height: 0;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .shots-list {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      height: 100%;
-    }
-
-    .shot-line {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 170px 1fr 1fr;
-      gap: 8px;
-      min-height: 0;
-    }
-
-    .shot-line.no-zone {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .shot-label {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-left: 4px;
-    }
-
-    .shot-title {
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .shot-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .big-tap {
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 14px;
-      font-variant-numeric: tabular-nums;
-      transition: transform 90ms ease;
-    }
-
-    .big-tap:active {
-      transform: scale(0.99);
-    }
-
-    .tap-hit {
-      background: var(--hit-bg);
-      border-color: var(--hit-line);
-      color: #6ee7b7;
-    }
-
-    .tap-miss {
-      background: var(--miss-bg);
-      border-color: var(--miss-line);
-      color: #fca5a5;
-    }
-
-    .tap-neutral {
-      background: var(--warn-bg);
-      border-color: var(--warn-line);
-      color: #fcd34d;
-    }
-
-    .to-pane {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      height: 100%;
-    }
-
-    .to-pane.cols-2 {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-    }
-
-    .reb-pane {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      height: 100%;
-    }
-
-    .reb-num {
-      font-size: 28px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .bottom-strip {
-      height: 40px;
-      flex-shrink: 0;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .bottom-strip strong {
-      color: var(--text);
-    }
+    .bottom-strip { height: 40px; flex-shrink: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+    .bottom-strip strong { color: var(--text); }
 
     /* Stats */
-    .stats-scroll {
-      height: calc(100dvh - 50px);
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 14px 16px 20px;
-      overflow-y: auto;
-    }
-
-    .summary-bar {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .forms-callout {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--panel));
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .forms-callout strong {
-      display: block;
-      font-size: 12.5px;
-      color: #a7f3d0;
-    }
-
-    .forms-callout span {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .stats-grid.one-col {
-      grid-template-columns: 1fr;
-    }
-
-    .stat-panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .stat-head {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .ratio-track {
-      height: 7px;
-      border-radius: 999px;
-      background: var(--bg);
-      overflow: hidden;
-      display: flex;
-      margin-bottom: 8px;
-    }
-
-    .kv {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 11.5px;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .stats-scroll { height: calc(100dvh - 50px); max-width: 1000px; margin: 0 auto; padding: 14px 16px 20px; overflow-y: auto; }
+    .summary-bar { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+    .forms-callout { background: linear-gradient(180deg, rgba(16, 185, 129, 0.1), var(--panel)); border: 1px solid rgba(16, 185, 129, 0.42); border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .forms-callout strong { display: block; font-size: 12.5px; color: #a7f3d0; }
+    .forms-callout span { font-size: 11.5px; color: var(--muted); }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stats-grid.one-col { grid-template-columns: 1fr; }
+    .stat-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .stat-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+    .ratio-track { height: 7px; border-radius: 999px; background: var(--bg); overflow: hidden; display: flex; margin-bottom: 8px; }
+    .kv { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; font-variant-numeric: tabular-nums; }
     .kv:last-child { border-bottom: none; }
     .kv span:first-child { color: var(--muted); }
 
     /* Coach / Reporter / Scout cards */
-    .coach-grid {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      overflow-y: auto;
-      align-content: start;
-    }
-
-    .coach-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .coach-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .coach-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
+    .coach-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; overflow-y: auto; align-content: start; }
+    .coach-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .coach-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .coach-badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--line); text-transform: uppercase; flex-shrink: 0; }
     .coach-badge.off { color: #93c5fd; border-color: rgba(59, 130, 246, 0.45); }
     .coach-badge.def { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .coach-tap { width: 100%; min-height: 60px; border-radius: 11px; border: 1px solid var(--miss-line); background: var(--miss-bg); color: #fca5a5; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-variant-numeric: tabular-nums; }
+    .coach-num { font-size: 26px; font-weight: 800; color: #fff; }
 
-    .coach-tap {
-      width: 100%;
-      min-height: 60px;
-      border-radius: 11px;
-      border: 1px solid var(--miss-line);
-      background: var(--miss-bg);
-      color: #fca5a5;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 14px;
-      font-variant-numeric: tabular-nums;
-    }
+    .award-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; overflow-y: auto; align-content: start; }
+    .award-card { background: rgba(16, 22, 34, 0.65); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; color: var(--text); display: flex; flex-direction: column; gap: 8px; min-height: 124px; cursor: pointer; transition: border-color 140ms ease, background 140ms ease, transform 120ms ease; }
+    .award-card:hover { background: var(--panel-hover); border-color: var(--line-strong); transform: translateY(-1px); }
+    .award-card.filled { border-color: rgba(245, 158, 11, 0.55); background: linear-gradient(180deg, rgba(245, 158, 11, 0.13), var(--panel)); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.18) inset; }
+    .award-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .award-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(253, 230, 138, 0.72); }
+    .award-card.filled .award-title { color: #fde68a; }
+    .award-empty { font-size: 12px; color: #64748b; }
+    .award-pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; white-space: nowrap; }
+    .award-items { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .award-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; }
+    .award-item-del { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 13px; line-height: 1; padding: 0 2px; }
+    .award-item-del:hover { color: #fca5a5; }
 
-    .coach-num {
-      font-size: 26px;
-      font-weight: 800;
-      color: #fff;
-    }
+    .nom-pick { width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .nom-pick.winner { border-color: #fbbf24; background: rgba(251, 191, 36, 0.14); color: #fde68a; }
 
-    .award-grid {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 10px;
-      overflow-y: auto;
-      align-content: start;
-    }
-
-    .award-card {
-      background: rgba(16, 22, 34, 0.65);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-height: 124px;
-      cursor: pointer;
-      transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
-    }
-
-    .award-card:hover {
-      background: var(--panel-hover);
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
-    }
-
-    .award-card.filled {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.13), var(--panel));
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.18) inset;
-    }
-
-    .award-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .award-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      white-space: nowrap;
-    }
-
-    .award-items {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-    }
-
-    .award-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 12px;
-    }
-
-    .award-item-del {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 13px;
-      line-height: 1;
-      padding: 0 2px;
-    }
-
-    .award-item-del:hover {
-      color: #fca5a5;
-    }
-
-    .nom-pick {
-      width: 100%;
-      text-align: left;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 8px 10px;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .nom-pick.winner {
-      border-color: #fbbf24;
-      background: rgba(251, 191, 36, 0.14);
-      color: #fde68a;
-    }
-
-    .scout-row {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: grid;
-      grid-template-columns: minmax(160px, 1.4fr) repeat(3, minmax(82px, 1fr));
-      gap: 8px;
-      align-items: center;
-    }
-
-    .scout-row.is-active {
-      border-color: rgba(168, 85, 247, 0.65);
-    }
-
-    .scout-btn {
-      min-height: 40px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .scout-row { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: minmax(160px, 1.4fr) repeat(3, minmax(82px, 1fr)); gap: 8px; align-items: center; }
+    .scout-row.is-active { border-color: rgba(168, 85, 247, 0.65); }
+    .scout-btn { min-height: 40px; border-radius: 9px; border: 1px solid var(--line); cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .scout-btn.good { background: var(--hit-bg); border-color: var(--hit-line); color: #6ee7b7; }
     .scout-btn.ok { background: var(--warn-bg); border-color: var(--warn-line); color: #fcd34d; }
     .scout-btn.bad { background: var(--miss-bg); border-color: var(--miss-line); color: #fca5a5; }
 
-    .scout-matrix-row {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .scout-pct-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--panel-2);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .scout-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .scout-pill {
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-    }
-
+    .scout-matrix-row { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-variant-numeric: tabular-nums; }
+    .scout-pct-bar { height: 8px; border-radius: 999px; background: var(--panel-2); overflow: hidden; display: flex; }
+    .scout-pills { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 700; }
+    .scout-pill { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
     .scout-pill.good { color: #6ee7b7; border-color: var(--hit-line); background: var(--hit-bg); }
     .scout-pill.ok { color: #fcd34d; border-color: var(--warn-line); background: var(--warn-bg); }
     .scout-pill.bad { color: #fca5a5; border-color: var(--miss-line); background: var(--miss-bg); }
 
-    .plenum-box {
-      flex: 1;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-    }
-
-    .ampel-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .ampel-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .plenum-box { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .ampel-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .ampel-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-weight: 700; cursor: pointer; }
     .ampel-btn.g { background: var(--hit-bg); border-color: var(--hit-line); color: #6ee7b7; }
     .ampel-btn.y { background: var(--warn-bg); border-color: var(--warn-line); color: #fcd34d; }
     .ampel-btn.r { background: var(--miss-bg); border-color: var(--miss-line); color: #fca5a5; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 14, 0.78);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 50;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: var(--panel);
-      border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 8, 14, 0.78); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+    .modal-box { width: 100%; max-width: 460px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 
     @media (max-width: 720px) {
-      .sport-grid, .coach-groups, .stats-grid, .award-grid {
-        grid-template-columns: 1fr;
-      }
+      .sport-grid, .coach-groups, .stats-grid, .award-grid { grid-template-columns: 1fr; }
       .scout-row { grid-template-columns: 1fr repeat(3, 1fr); }
       .scout-row > div:first-child { grid-column: 1 / -1; }
     }
@@ -1281,10 +548,7 @@
       </div>
       <div class="bento">
         <button type="button" class="mode-card" data-pillar="analyse">
-          <div class="mode-top">
-            <span class="mode-dot"></span>
-            <span class="mode-cta">Auswählen →</span>
-          </div>
+          <div class="mode-top"><span class="mode-dot"></span><span class="mode-cta">Auswählen →</span></div>
           <div class="mode-lines">
             <div class="mode-title">Analyst</div>
             <p class="mode-sub">Statistische Werte sammeln</p>
@@ -1292,10 +556,7 @@
           </div>
         </button>
         <button type="button" class="mode-card" data-pillar="coach">
-          <div class="mode-top">
-            <span class="mode-dot"></span>
-            <span class="mode-cta">Auswählen →</span>
-          </div>
+          <div class="mode-top"><span class="mode-dot"></span><span class="mode-cta">Auswählen →</span></div>
           <div class="mode-lines">
             <div class="mode-title">Coach</div>
             <p class="mode-sub">Taktischer Fokus vorgeben</p>
@@ -1303,10 +564,7 @@
           </div>
         </button>
         <button type="button" class="mode-card" data-pillar="reporter">
-          <div class="mode-top">
-            <span class="mode-dot"></span>
-            <span class="mode-cta">Auswählen →</span>
-          </div>
+          <div class="mode-top"><span class="mode-dot"></span><span class="mode-cta">Auswählen →</span></div>
           <div class="mode-lines">
             <div class="mode-title">Reporter</div>
             <p class="mode-sub">Highlights festhalten</p>
@@ -1314,10 +572,7 @@
           </div>
         </button>
         <button type="button" class="mode-card" data-pillar="scout">
-          <div class="mode-top">
-            <span class="mode-dot"></span>
-            <span class="mode-cta">Auswählen →</span>
-          </div>
+          <div class="mode-top"><span class="mode-dot"></span><span class="mode-cta">Auswählen →</span></div>
           <div class="mode-lines">
             <div class="mode-title">Scout</div>
             <p class="mode-sub">Gezielt beobachten</p>
@@ -1396,6 +651,13 @@
       </div>
     </header>
     <div id="recordView" class="live-shell">
+      <div class="page-head compact">
+        <div>
+          <h1>Beobachtung erfassen</h1>
+          <p>Einträge für die Auswertung sammeln</p>
+        </div>
+        <span class="status-label" id="analystLiveSport"></span>
+      </div>
       <div class="switch-row" id="teamSwitchRow"></div>
       <div class="switch-row" id="categorySwitchRow"></div>
       <div class="stage">
@@ -1446,6 +708,13 @@
     </header>
     <div class="live-shell">
       <div id="coachRecordPane" style="flex:1; display:flex; flex-direction:column; gap:8px; min-height:0;">
+        <div class="page-head compact">
+          <div>
+            <h1>Beobachtung erfassen</h1>
+            <p>Einträge für die Auswertung sammeln</p>
+          </div>
+          <span class="status-label" id="coachLiveSport"></span>
+        </div>
         <div class="bottom-strip" style="height:auto; padding:8px 12px;">
           <span class="step-label">Verstösse gegen gewählte Taktikelemente (Tap = +1)</span>
           <span class="status-pill" id="coachFocusCountTag">0 Elemente</span>
@@ -1497,6 +766,13 @@
     </header>
     <div class="live-shell">
       <div id="repCollectPane" style="flex:1; display:flex; flex-direction:column; gap:8px; min-height:0;">
+        <div class="page-head compact">
+          <div>
+            <h1>Beobachtung erfassen</h1>
+            <p>Einträge für die Auswertung sammeln</p>
+          </div>
+          <span class="status-label" id="repLiveSport"></span>
+        </div>
         <div class="award-grid" id="awardGrid"></div>
         <div class="bottom-strip" style="justify-content:flex-end;">
           <button type="button" class="btn btn-danger" id="btnRepReset">Reset</button>
@@ -1536,6 +812,13 @@
     </header>
     <div class="live-shell">
       <div id="scoutLivePane" style="flex:1; display:flex; flex-direction:column; gap:8px; min-height:0;">
+        <div class="page-head compact">
+          <div>
+            <h1>Beobachtung erfassen</h1>
+            <p>Einträge für die Auswertung sammeln</p>
+          </div>
+          <span class="status-label" id="scoutLiveSport"></span>
+        </div>
         <div class="bottom-strip" style="height:auto; padding:8px 12px;">
           <strong id="scoutPlayerFixed">—</strong>
           <button type="button" class="btn" id="btnScoutStar">★ Einzelaktion notieren</button>
@@ -1604,7 +887,7 @@
 
     const MIN_REPORTER_CATEGORIES = 4;
     const MAX_TEAM_COLORS = 4;
-    const STORAGE_KEY = "courtside_view_v27";
+    const STORAGE_KEY = "courtside_view_v28";
 
     const REPORTER_TOP_6 = [
       { id: "decision", title: "Entscheidende Szene" },
@@ -1866,10 +1149,7 @@
       if (!el) return;
       const url = FORMS_URLS[role] || "#";
       el.innerHTML = `
-        <div>
-          <strong>${title}</strong>
-          <span>${subtitle}</span>
-        </div>
+        <div><strong>${title}</strong><span>${subtitle}</span></div>
         <a class="btn btn-forms" href="${url}" target="_blank" rel="noopener noreferrer">Check-out in MS Forms ↗</a>
       `;
     }
@@ -1881,6 +1161,10 @@
     function syncHeaders() {
       const sp = SPORTS[state.sportId];
       document.querySelectorAll(".topSportIconSlot").forEach((el) => { el.innerHTML = TOP_ICONS[sp.id] || ""; });
+      document.getElementById("analystLiveSport").textContent = sp.name;
+      document.getElementById("coachLiveSport").textContent = sp.name;
+      document.getElementById("repLiveSport").textContent = sp.name;
+      document.getElementById("scoutLiveSport").textContent = sp.name;
     }
 
     function getCoachGroupMeta(sportId, focusText) {
@@ -1896,11 +1180,7 @@
     function calcPct(good, ok, bad) {
       const total = good + ok + bad;
       if (!total) return { total: 0, goodPct: 0, okPct: 0, badPct: 0 };
-      const exact = [
-        { k: "good", raw: (good / total) * 100 },
-        { k: "ok", raw: (ok / total) * 100 },
-        { k: "bad", raw: (bad / total) * 100 }
-      ];
+      const exact = [{ k: "good", raw: (good / total) * 100 }, { k: "ok", raw: (ok / total) * 100 }, { k: "bad", raw: (bad / total) * 100 }];
       const floors = exact.map((x) => ({ k: x.k, val: Math.floor(x.raw), rem: x.raw - Math.floor(x.raw) }));
       const diff = 100 - floors.reduce((s, x) => s + x.val, 0);
       floors.sort((a, b) => b.rem - a.rem);
@@ -1923,17 +1203,14 @@
     function goLanding() { hideAll(); document.getElementById("landingView").classList.remove("hidden"); }
 
     function goSportSelect(pillar) {
-      state.pillar = pillar;
-      save();
-      hideAll();
+      state.pillar = pillar; save(); hideAll();
       document.getElementById("sportView").classList.remove("hidden");
       document.getElementById("sportScreenTitle").textContent = PILLAR_NAMES[pillar];
       const grid = document.getElementById("sportPickGrid");
       grid.innerHTML = "";
       Object.values(SPORTS).forEach((sp) => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = `sport-card pillar-${pillar}`;
+        b.type = "button"; b.className = `sport-card pillar-${pillar}`;
         b.innerHTML = `${ICONS[sp.id]}<span class="sport-card-title">${sp.name}</span>`;
         b.addEventListener("click", () => goDetails(sp.id));
         grid.appendChild(b);
@@ -1955,13 +1232,9 @@
     }
 
     function goDetails(sportId) {
-      state.sportId = sportId;
-      save();
-      syncHeaders();
-      hideAll();
+      state.sportId = sportId; save(); syncHeaders(); hideAll();
       document.getElementById("detailsView").classList.remove("hidden");
       document.getElementById("detailsRoleTitle").textContent = PILLAR_NAMES[state.pillar];
-
       const body = document.getElementById("detailsBody");
       const sp = SPORTS[sportId];
       body.innerHTML = "";
@@ -1976,21 +1249,17 @@
         TEAM_COLORS.forEach((col) => {
           const active = cfg.teams.includes(col.id);
           const b = document.createElement("button");
-          b.type = "button";
-          b.className = "color-btn";
-          b.textContent = col.label;
+          b.type = "button"; b.className = "color-btn"; b.textContent = col.label;
           b.disabled = !active && cfg.teams.length >= MAX_TEAM_COLORS;
           styleColorBtn(b, col.id, active);
           b.addEventListener("click", () => {
             const idx = cfg.teams.indexOf(col.id);
-            if (idx >= 0) cfg.teams.splice(idx, 1);
-            else cfg.teams.push(col.id);
+            if (idx >= 0) cfg.teams.splice(idx, 1); else cfg.teams.push(col.id);
             if (!cfg.teams.includes(cfg.activeTeam)) cfg.activeTeam = cfg.teams[0] || null;
             save(); goDetails(sportId);
           });
           cg.appendChild(b);
         });
-
         const p2 = document.createElement("div");
         p2.className = "step-panel";
         p2.innerHTML = `<div class="step-label">Analyse-Kategorien (min. 1)</div><div class="cat-grid" id="dCats"></div>`;
@@ -1999,13 +1268,10 @@
         sp.analystCategories.forEach((cat) => {
           const active = cfg.categories.includes(cat.id);
           const b = document.createElement("button");
-          b.type = "button";
-          b.className = "pick-btn" + (active ? " active" : "");
-          b.textContent = cat.label;
+          b.type = "button"; b.className = "pick-btn" + (active ? " active" : ""); b.textContent = cat.label;
           b.addEventListener("click", () => {
             const idx = cfg.categories.indexOf(cat.id);
-            if (idx >= 0) cfg.categories.splice(idx, 1);
-            else cfg.categories.push(cat.id);
+            if (idx >= 0) cfg.categories.splice(idx, 1); else cfg.categories.push(cat.id);
             if (!cfg.categories.includes(cfg.activeCategory)) cfg.activeCategory = cfg.categories[0] || null;
             save(); goDetails(sportId);
           });
@@ -2020,14 +1286,11 @@
         const cg = p1.querySelector("#cColors");
         TEAM_COLORS.forEach((col) => {
           const b = document.createElement("button");
-          b.type = "button";
-          b.className = "color-btn";
-          b.textContent = col.label;
+          b.type = "button"; b.className = "color-btn"; b.textContent = col.label;
           styleColorBtn(b, col.id, c.color === col.id);
           b.addEventListener("click", () => { c.color = col.id; save(); goDetails(sportId); });
           cg.appendChild(b);
         });
-
         const p2 = document.createElement("div");
         p2.className = "step-panel";
         p2.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><span class="step-label">Taktikelemente für Verstoss-Zähler</span><span class="status-pill">${c.foci.length} gewählt</span></div><div id="cFoci"></div>`;
@@ -2035,32 +1298,25 @@
         const wrap = p2.querySelector("#cFoci");
         const addFocusBtn = (parent, f) => {
           const b = document.createElement("button");
-          b.type = "button";
-          b.className = "pick-btn" + (c.foci.includes(f) ? " active" : "");
-          b.style.justifyContent = "flex-start";
-          b.textContent = f;
+          b.type = "button"; b.className = "pick-btn" + (c.foci.includes(f) ? " active" : ""); b.style.justifyContent = "flex-start"; b.textContent = f;
           b.addEventListener("click", () => {
             const i = c.foci.indexOf(f);
-            if (i >= 0) c.foci.splice(i, 1);
-            else { c.foci.push(f); if (typeof c.violations[f] !== "number") c.violations[f] = 0; }
+            if (i >= 0) c.foci.splice(i, 1); else { c.foci.push(f); if (typeof c.violations[f] !== "number") c.violations[f] = 0; }
             save(); goDetails(sportId);
           });
           parent.appendChild(b);
         };
         if (sp.coachGroups) {
-          const g = document.createElement("div");
-          g.className = "coach-groups";
+          const g = document.createElement("div"); g.className = "coach-groups";
           sp.coachGroups.forEach((grp) => {
-            const box = document.createElement("div");
-            box.className = "coach-group";
+            const box = document.createElement("div"); box.className = "coach-group";
             box.innerHTML = `<div class="coach-group-head ${grp.key}">${grp.label}</div>`;
             grp.items.forEach((f) => addFocusBtn(box, f));
             g.appendChild(box);
           });
           wrap.appendChild(g);
         } else {
-          const g = document.createElement("div");
-          g.className = "cat-grid";
+          const g = document.createElement("div"); g.className = "cat-grid";
           (sp.coachFoci || []).forEach((f) => addFocusBtn(g, f));
           wrap.appendChild(g);
         }
@@ -2069,35 +1325,21 @@
         rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
         const count = rep.selectedCategories.length;
         const canDeselect = count > MIN_REPORTER_CATEGORIES;
-
         const p1 = document.createElement("div");
         p1.className = "step-panel";
-        p1.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="step-label">Kategorien (mindestens 4 auswählen)</span>
-            <span class="status-pill">${count} / ${REPORTER_TOP_6.length}</span>
-          </div>
-          <div class="cat-grid" id="rCats"></div>
-        `;
+        p1.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="step-label">Kategorien (mindestens 4 auswählen)</span><span class="status-pill">${count} / ${REPORTER_TOP_6.length}</span></div><div class="cat-grid" id="rCats"></div>`;
         body.appendChild(p1);
         const rCats = p1.querySelector("#rCats");
-
         REPORTER_TOP_6.forEach((cat) => {
           const active = rep.selectedCategories.includes(cat.id);
           const locked = active && !canDeselect;
           const b = document.createElement("button");
-          b.type = "button";
-          b.className = "rep-cat-btn" + (active ? " active" : "");
-          b.disabled = locked;
+          b.type = "button"; b.className = "rep-cat-btn" + (active ? " active" : ""); b.disabled = locked;
           b.innerHTML = `<span>${cat.title}</span><span>${active ? "✓" : ""}</span>`;
           b.addEventListener("click", () => {
             const idx = rep.selectedCategories.indexOf(cat.id);
-            if (idx >= 0) {
-              if (rep.selectedCategories.length <= MIN_REPORTER_CATEGORIES) return;
-              rep.selectedCategories.splice(idx, 1);
-            } else {
-              rep.selectedCategories.push(cat.id);
-            }
+            if (idx >= 0) { if (rep.selectedCategories.length <= MIN_REPORTER_CATEGORIES) return; rep.selectedCategories.splice(idx, 1); }
+            else rep.selectedCategories.push(cat.id);
             save(); goDetails(sportId);
           });
           rCats.appendChild(b);
@@ -2109,7 +1351,6 @@
         p1.innerHTML = `<div class="step-label">Beobachtete Person</div><input class="detail-input" id="scName" value="${(sc.player || "").replace(/"/g, "&quot;")}" placeholder="Name" />`;
         body.appendChild(p1);
         p1.querySelector("#scName").addEventListener("input", (e) => { sc.player = e.target.value; save(); syncStartBtn(); });
-
         const p2 = document.createElement("div");
         p2.className = "step-panel";
         p2.innerHTML = `<div class="step-label">Fokus-Kriterien</div><div class="coach-groups" id="scFoci"></div>`;
@@ -2118,18 +1359,11 @@
         sp.scoutFoci.forEach((f) => {
           const active = sc.selectedFoci.includes(f.id);
           const b = document.createElement("button");
-          b.type = "button";
-          b.className = "scout-focus-btn" + (active ? " active" : "");
-          b.textContent = f.title;
+          b.type = "button"; b.className = "scout-focus-btn" + (active ? " active" : ""); b.textContent = f.title;
           b.addEventListener("click", () => {
             const i = sc.selectedFoci.indexOf(f.id);
-            if (i >= 0 && sc.selectedFoci.length > 1) {
-              sc.selectedFoci.splice(i, 1);
-              if (sc.activeFocusId === f.id) sc.activeFocusId = sc.selectedFoci[0];
-            } else if (i < 0) {
-              sc.selectedFoci.push(f.id);
-              if (!sc.activeFocusId) sc.activeFocusId = f.id;
-            }
+            if (i >= 0 && sc.selectedFoci.length > 1) { sc.selectedFoci.splice(i, 1); if (sc.activeFocusId === f.id) sc.activeFocusId = sc.selectedFoci[0]; }
+            else if (i < 0) { sc.selectedFoci.push(f.id); if (!sc.activeFocusId) sc.activeFocusId = f.id; }
             save(); goDetails(sportId);
           });
           sg.appendChild(b);
@@ -2139,8 +1373,7 @@
     }
 
     function startLive() {
-      hideAll();
-      syncHeaders();
+      hideAll(); syncHeaders();
       const sid = state.sportId;
       if (state.pillar === "analyse") {
         const cfg = state.analystConfig[sid];
@@ -2148,24 +1381,20 @@
         if (!cfg.activeTeam || !cfg.teams.includes(cfg.activeTeam)) cfg.activeTeam = cfg.teams[0];
         if (!cfg.activeCategory || !cfg.categories.includes(cfg.activeCategory)) cfg.activeCategory = cfg.categories[0];
         document.getElementById("gameView").classList.remove("hidden");
-        setAnalystTab("record");
-        renderAnalyst();
+        setAnalystTab("record"); renderAnalyst();
       } else if (state.pillar === "coach") {
         document.getElementById("coachView").classList.remove("hidden");
-        setCoachTab("record");
-        renderCoach();
+        setCoachTab("record"); renderCoach();
       } else if (state.pillar === "reporter") {
         const rep = state.reporter[sid];
         rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
         document.getElementById("reporterView").classList.remove("hidden");
-        setReporterTab("collect");
-        renderReporter();
+        setReporterTab("collect"); renderReporter();
       } else {
         const sc = state.scout[sid];
         if (!(sc.player || "").trim()) { document.getElementById("scName")?.focus(); return; }
         document.getElementById("scoutView").classList.remove("hidden");
-        setScoutTab("live");
-        renderScout();
+        setScoutTab("live"); renderScout();
       }
     }
 
@@ -2180,10 +1409,7 @@
     }
 
     function renderAnalyst() {
-      const sid = state.sportId;
-      const sp = SPORTS[sid];
-      const cfg = state.analystConfig[sid];
-      const ev = state.events[sid];
+      const sid = state.sportId, sp = SPORTS[sid], cfg = state.analystConfig[sid], ev = state.events[sid];
       const single = cfg.teams.length === 1;
       const team = single ? cfg.teams[0] : (cfg.teams.includes(cfg.activeTeam) ? cfg.activeTeam : cfg.teams[0]);
       const cat = cfg.categories.includes(cfg.activeCategory) ? cfg.activeCategory : cfg.categories[0];
@@ -2195,16 +1421,10 @@
       tRow.style.gridTemplateColumns = `repeat(${cfg.teams.length || 1}, 1fr)`;
       tRow.innerHTML = "";
       cfg.teams.forEach((id) => {
-        const col = getColor(id);
-        const te = ev.filter((e) => e.team === id);
-        const sh = te.filter((e) => e.type === "shot").length;
-        const to = te.filter((e) => e.type === "to").length;
-        const reb = te.filter((e) => e.type === "reb").length;
-        const isAct = id === team;
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "switch-btn" + (isAct ? " is-active" : "");
-        b.style.color = col.text;
+        const col = getColor(id), te = ev.filter((e) => e.team === id);
+        const sh = te.filter((e) => e.type === "shot").length, to = te.filter((e) => e.type === "to").length, reb = te.filter((e) => e.type === "reb").length;
+        const isAct = id === team, b = document.createElement("button");
+        b.type = "button"; b.className = "switch-btn" + (isAct ? " is-active" : ""); b.style.color = col.text;
         if (isAct) { b.style.borderColor = col.hex; b.style.background = col.bg; }
         b.innerHTML = `<span>${col.label}${isAct ? " *" : ""}</span><span>${hasReb ? `${sh} · ${to} · ${reb}` : `${sh} · ${to}`}</span>`;
         b.addEventListener("click", () => { cfg.activeTeam = id; save(); renderAnalyst(); });
@@ -2215,22 +1435,16 @@
       cRow.style.gridTemplateColumns = `repeat(${cfg.categories.length || 1}, 1fr)`;
       cRow.innerHTML = "";
       cfg.categories.forEach((id) => {
-        const meta = sp.analystCategories.find((c) => c.id === id);
-        const cnt = teamEv.filter((e) => e.type === id).length;
+        const meta = sp.analystCategories.find((c) => c.id === id), cnt = teamEv.filter((e) => e.type === id).length;
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = "switch-btn" + (id === cat ? ` active-${id}` : "");
+        b.type = "button"; b.className = "switch-btn" + (id === cat ? ` active-${id}` : "");
         b.innerHTML = `<span>${meta.label}</span><span>${cnt}</span>`;
         b.addEventListener("click", () => { cfg.activeCategory = id; save(); renderAnalyst(); });
         cRow.appendChild(b);
       });
 
-      const shotsPane = document.getElementById("shotsPane");
-      const toPane = document.getElementById("toPane");
-      const rebPane = document.getElementById("rebPane");
-      shotsPane.classList.toggle("hidden", cat !== "shot");
-      toPane.classList.toggle("hidden", cat !== "to");
-      rebPane.classList.toggle("hidden", cat !== "reb");
+      const shotsPane = document.getElementById("shotsPane"), toPane = document.getElementById("toPane"), rebPane = document.getElementById("rebPane");
+      shotsPane.classList.toggle("hidden", cat !== "shot"); toPane.classList.toggle("hidden", cat !== "to"); rebPane.classList.toggle("hidden", cat !== "reb");
 
       if (cat === "shot") {
         shotsPane.innerHTML = "";
@@ -2241,20 +1455,16 @@
           save(); renderAnalyst();
         };
         if (!sp.zones.length) {
-          const h = teamEv.filter((e) => e.type === "shot" && e.made).length;
-          const m = teamEv.filter((e) => e.type === "shot" && !e.made).length;
-          const line = document.createElement("div");
-          line.className = "shot-line no-zone";
+          const h = teamEv.filter((e) => e.type === "shot" && e.made).length, m = teamEv.filter((e) => e.type === "shot" && !e.made).length;
+          const line = document.createElement("div"); line.className = "shot-line no-zone";
           line.innerHTML = `<button type="button" class="big-tap tap-hit" style="flex-direction:column;justify-content:center;gap:6px;"><span>${sp.hit}</span><span class="reb-num">${h}</span></button><button type="button" class="big-tap ${missCls}" style="flex-direction:column;justify-content:center;gap:6px;"><span>${sp.miss}</span><span class="reb-num">${m}</span></button>`;
           line.querySelectorAll("button")[0].addEventListener("click", () => pushShot("general", true));
           line.querySelectorAll("button")[1].addEventListener("click", () => pushShot("general", false));
           shotsPane.appendChild(line);
         } else {
           sp.zones.forEach((z) => {
-            const h = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && e.made).length;
-            const m = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && !e.made).length;
-            const line = document.createElement("div");
-            line.className = "shot-line";
+            const h = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && e.made).length, m = teamEv.filter((e) => e.type === "shot" && e.zoneId === z.id && !e.made).length;
+            const line = document.createElement("div"); line.className = "shot-line";
             line.innerHTML = `<div class="shot-label"><span class="shot-title">${z.label}</span><span class="shot-sub">${z.sub}</span></div><button type="button" class="big-tap tap-hit"><span>${sp.hit}</span><span>${h}</span></button><button type="button" class="big-tap ${missCls}"><span>${sp.miss}</span><span>${m}</span></button>`;
             line.querySelectorAll("button")[0].addEventListener("click", () => pushShot(z.id, true));
             line.querySelectorAll("button")[1].addEventListener("click", () => pushShot(z.id, false));
@@ -2262,13 +1472,10 @@
           });
         }
       } else if (cat === "to") {
-        toPane.classList.toggle("cols-2", sp.toCols === 2);
-        toPane.innerHTML = "";
+        toPane.classList.toggle("cols-2", sp.toCols === 2); toPane.innerHTML = "";
         sp.turnovers.forEach((t) => {
           const cnt = teamEv.filter((e) => e.type === "to" && e.toId === t.id).length;
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "big-tap tap-neutral";
+          const b = document.createElement("button"); b.type = "button"; b.className = "big-tap tap-neutral";
           b.innerHTML = `<span>${t.label}</span><span>${cnt}</span>`;
           b.addEventListener("click", () => { ev.push({ id: Date.now() + Math.random(), team, type: "to", toId: t.id, text: t.label }); save(); renderAnalyst(); });
           toPane.appendChild(b);
@@ -2285,59 +1492,25 @@
     }
 
     function renderStats() {
-      const sid = state.sportId;
-      const sp = SPORTS[sid];
-      const cfg = state.analystConfig[sid];
-      const grid = document.getElementById("statsGrid");
-      grid.classList.toggle("one-col", cfg.teams.length === 1);
-      grid.innerHTML = "";
+      const sid = state.sportId, sp = SPORTS[sid], cfg = state.analystConfig[sid], grid = document.getElementById("statsGrid");
+      grid.classList.toggle("one-col", cfg.teams.length === 1); grid.innerHTML = "";
       const summaryParts = [];
-
       cfg.teams.forEach((id) => {
-        const col = getColor(id);
-        const list = state.events[sid].filter((e) => e.team === id);
-        const shots = list.filter((e) => e.type === "shot");
-        const hits = shots.filter((e) => e.made).length;
-        const tos = list.filter((e) => e.type === "to");
-        const ro = list.filter((e) => e.type === "reb" && e.rebKind === "off").length;
-        const rd = list.filter((e) => e.type === "reb" && e.rebKind === "def").length;
-        const pct = shots.length ? Math.round((hits / shots.length) * 100) : 0;
-        const total = shots.length + tos.length;
-        const sPct = total ? Math.round((shots.length / total) * 100) : 0;
+        const col = getColor(id), list = state.events[sid].filter((e) => e.team === id);
+        const shots = list.filter((e) => e.type === "shot"), hits = shots.filter((e) => e.made).length, tos = list.filter((e) => e.type === "to");
+        const ro = list.filter((e) => e.type === "reb" && e.rebKind === "off").length, rd = list.filter((e) => e.type === "reb" && e.rebKind === "def").length;
+        const pct = shots.length ? Math.round((hits / shots.length) * 100) : 0, total = shots.length + tos.length, sPct = total ? Math.round((shots.length / total) * 100) : 0;
         summaryParts.push(`${col.label}: ${hits}/${shots.length} (${pct}%) · ${tos.length} TO`);
-
         const toBreakdown = sp.turnovers.map((t) => ({ label: t.label, count: tos.filter((e) => e.toId === t.id).length }));
         const topTo = tos.length ? ([...toBreakdown].sort((a, b) => b.count - a.count)[0]?.label || "—") : "—";
-        const zRows = cfg.categories.includes("shot") && sp.zones.length
-          ? sp.zones.map((z) => {
-              const zs = shots.filter((e) => e.zoneId === z.id);
-              const zh = zs.filter((e) => e.made).length;
-              return `<div class="kv"><span>${z.label}</span><span>${zh}/${zs.length} (${zs.length ? Math.round(zh / zs.length * 100) : 0}%)</span></div>`;
-            }).join("")
-          : "";
-        const toRows = cfg.categories.includes("to")
-          ? toBreakdown.map((t) => `<div class="kv"><span>${t.label}</span><span>${t.count}</span></div>`).join("")
-          : "";
-
-        const panel = document.createElement("div");
-        panel.className = "stat-panel";
-        panel.innerHTML = `
-          <div class="stat-head"><span style="color:${col.text}">${col.label}</span><span>${list.length} Einträge</span></div>
-          ${cfg.categories.includes("shot") && cfg.categories.includes("to") ? `<div class="ratio-track"><div style="width:${sPct}%;background:var(--hit)"></div><div style="width:${total ? 100 - sPct : 0}%;background:var(--warn)"></div></div>` : ""}
-          ${cfg.categories.includes("shot") ? `<div class="kv"><span>${sp.shotMetricLabel}</span><span>${hits}/${shots.length} (${pct}%)</span></div>` : ""}
-          ${cfg.categories.includes("to") ? `<div class="kv"><span>${sp.toMetricLabel}</span><span>${tos.length} (Top: ${topTo})</span></div>` : ""}
-          ${cfg.categories.includes("reb") ? `<div class="kv"><span>Rebounds (Off / Def)</span><span>${ro + rd} (${ro} / ${rd})</span></div>` : ""}
-          ${zRows}${toRows}
-        `;
+        const zRows = cfg.categories.includes("shot") && sp.zones.length ? sp.zones.map((z) => { const zs = shots.filter((e) => e.zoneId === z.id), zh = zs.filter((e) => e.made).length; return `<div class="kv"><span>${z.label}</span><span>${zh}/${zs.length} (${zs.length ? Math.round(zh / zs.length * 100) : 0}%)</span></div>`; }).join("") : "";
+        const toRows = cfg.categories.includes("to") ? toBreakdown.map((t) => `<div class="kv"><span>${t.label}</span><span>${t.count}</span></div>`).join("") : "";
+        const panel = document.createElement("div"); panel.className = "stat-panel";
+        panel.innerHTML = `<div class="stat-head"><span style="color:${col.text}">${col.label}</span><span>${list.length} Einträge</span></div>${cfg.categories.includes("shot") && cfg.categories.includes("to") ? `<div class="ratio-track"><div style="width:${sPct}%;background:var(--hit)"></div><div style="width:${total ? 100 - sPct : 0}%;background:var(--warn)"></div></div>` : ""}${cfg.categories.includes("shot") ? `<div class="kv"><span>${sp.shotMetricLabel}</span><span>${hits}/${shots.length} (${pct}%)</span></div>` : ""}${cfg.categories.includes("to") ? `<div class="kv"><span>${sp.toMetricLabel}</span><span>${tos.length} (Top: ${topTo})</span></div>` : ""}${cfg.categories.includes("reb") ? `<div class="kv"><span>Rebounds (Off / Def)</span><span>${ro + rd} (${ro} / ${rd})</span></div>` : ""}${zRows}${toRows}`;
         grid.appendChild(panel);
       });
       document.getElementById("summaryBar").textContent = summaryParts.length ? `${sp.name} · ${summaryParts.join(" | ")}` : "Noch keine Daten erfasst.";
-      renderFormsCallout(
-        document.getElementById("analystFormsCallout"),
-        "Analyst Check-out (MS Forms)",
-        "analyst",
-        "1 Kontrastzahl als These + 1 messbarer Hebel für nächste Woche."
-      );
+      renderFormsCallout(document.getElementById("analystFormsCallout"), "Analyst Check-out (MS Forms)", "analyst", "1 Kontrastzahl als These + 1 messbarer Hebel für nächste Woche.");
     }
 
     /* Coach */
@@ -2353,28 +1526,16 @@
     function renderCoach() {
       const c = state.coach[state.sportId];
       document.getElementById("coachFocusCountTag").textContent = `${c.foci.length} ${c.foci.length === 1 ? "Element" : "Elemente"}`;
-      const grid = document.getElementById("coachCountersGrid");
-      grid.innerHTML = "";
+      const grid = document.getElementById("coachCountersGrid"); grid.innerHTML = "";
       if (!c.foci.length) {
         grid.innerHTML = `<div class="summary-bar" style="grid-column:1/-1;">Keine Taktikelemente gewählt.</div>`;
       } else {
         c.foci.forEach((f) => {
-          const val = Number(c.violations[f] || 0);
-          const grp = getCoachGroupMeta(state.sportId, f);
-          const card = document.createElement("div");
-          card.className = "coach-card";
-          card.innerHTML = `
-            <div class="coach-card-head"><div style="font-weight:700">${f}</div>${grp.label ? `<span class="coach-badge ${grp.key}">${grp.label}</span>` : ""}</div>
-            <button type="button" class="coach-tap"><span class="coach-num">${val}</span><span style="font-weight:800">+1 Verstoss</span></button>
-            <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:var(--muted)">Tap zählt +1</span><button type="button" class="btn" ${val === 0 ? "disabled" : ""}>– 1</button></div>
-          `;
-          card.querySelector(".coach-tap").addEventListener("click", () => {
-            c.violations[f] = val + 1; save(); renderCoach();
-            document.getElementById("coachLastViolationInfo").innerHTML = `Verstoss: <strong>${f}</strong> (${val + 1})`;
-          });
-          card.querySelector(".btn").addEventListener("click", () => {
-            c.violations[f] = Math.max(0, val - 1); save(); renderCoach();
-          });
+          const val = Number(c.violations[f] || 0), grp = getCoachGroupMeta(state.sportId, f);
+          const card = document.createElement("div"); card.className = "coach-card";
+          card.innerHTML = `<div class="coach-card-head"><div style="font-weight:700">${f}</div>${grp.label ? `<span class="coach-badge ${grp.key}">${grp.label}</span>` : ""}</div><button type="button" class="coach-tap"><span class="coach-num">${val}</span><span style="font-weight:800">+1 Verstoss</span></button><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:var(--muted)">Tap zählt +1</span><button type="button" class="btn" ${val === 0 ? "disabled" : ""}>– 1</button></div>`;
+          card.querySelector(".coach-tap").addEventListener("click", () => { c.violations[f] = val + 1; save(); renderCoach(); document.getElementById("coachLastViolationInfo").innerHTML = `Verstoss: <strong>${f}</strong> (${val + 1})`; });
+          card.querySelector(".btn").addEventListener("click", () => { c.violations[f] = Math.max(0, val - 1); save(); renderCoach(); });
           grid.appendChild(card);
         });
       }
@@ -2383,12 +1544,7 @@
       document.getElementById("ampelYellow").className = "ampel-btn" + (c.ampel === "yellow" ? " y" : "");
       document.getElementById("ampelRed").className = "ampel-btn" + (c.ampel === "red" ? " r" : "");
       if (document.activeElement !== document.getElementById("coachNoteInput")) document.getElementById("coachNoteInput").value = c.note || "";
-      renderFormsCallout(
-        document.getElementById("coachFormsCallout"),
-        "Coach Check-out (MS Forms)",
-        "coach",
-        "1-Satz-Ansage (was fehlte?) + konkreter Auftrag für nächste Woche."
-      );
+      renderFormsCallout(document.getElementById("coachFormsCallout"), "Coach Check-out (MS Forms)", "coach", "1-Satz-Ansage (was fehlte?) + konkreter Auftrag für nächste Woche.");
     }
 
     /* Reporter */
@@ -2413,37 +1569,15 @@
       const rep = state.reporter[state.sportId];
       rep.selectedCategories = sanitizeReporterCats(rep.selectedCategories);
       const activeCats = REPORTER_TOP_6.filter((c) => rep.selectedCategories.includes(c.id));
-
-      const grid = document.getElementById("awardGrid");
-      grid.innerHTML = "";
+      const grid = document.getElementById("awardGrid"); grid.innerHTML = "";
       activeCats.forEach((aw) => {
-        const items = Array.isArray(rep.entries[aw.id]) ? rep.entries[aw.id] : [];
-        const hasItems = items.length > 0;
-        const card = document.createElement("div");
-        card.className = "award-card" + (hasItems ? " filled" : "");
-
+        const items = Array.isArray(rep.entries[aw.id]) ? rep.entries[aw.id] : [], hasItems = items.length > 0;
+        const card = document.createElement("div"); card.className = "award-card" + (hasItems ? " filled" : "");
         const itemsHtml = hasItems
-          ? items.map((it) => `
-              <div class="award-item">
-                <span>${it.note}</span>
-                <button type="button" class="award-item-del" data-del="${it.id}" title="Entfernen">✕</button>
-              </div>
-            `).join("")
-          : `<div style="font-size:12px;color:var(--muted)">Noch nichts notiert</div>`;
-
-        card.innerHTML = `
-          <div class="award-top">
-            <span style="font-size:11.5px;font-weight:700;color:${hasItems ? "#fde68a" : "var(--muted)"};text-transform:uppercase">${aw.title}</span>
-            ${hasItems ? `<span class="award-pill">${items.length}</span>` : ""}
-          </div>
-          <div class="award-items">${itemsHtml}</div>
-        `;
-
-        card.addEventListener("click", (e) => {
-          if (e.target.closest(".award-item-del")) return;
-          openRepModal(aw.id, aw.title);
-        });
-
+          ? items.map((it) => `<div class="award-item"><span>${it.note}</span><button type="button" class="award-item-del" data-del="${it.id}" title="Entfernen">✕</button></div>`).join("")
+          : `<div class="award-empty">Noch nichts notiert</div>`;
+        card.innerHTML = `<div class="award-top"><span class="award-title">${aw.title}</span>${hasItems ? `<span class="award-pill">${items.length}</span>` : ""}</div><div class="award-items">${itemsHtml}</div>`;
+        card.addEventListener("click", (e) => { if (e.target.closest(".award-item-del")) return; openRepModal(aw.id, aw.title); });
         card.querySelectorAll(".award-item-del").forEach((btn) => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -2454,48 +1588,27 @@
             save(); renderReporter();
           });
         });
-
         grid.appendChild(card);
       });
 
-      const awardsList = document.getElementById("repAwardsList");
-      awardsList.innerHTML = "";
+      const awardsList = document.getElementById("repAwardsList"); awardsList.innerHTML = "";
       activeCats.forEach((aw) => {
-        const items = Array.isArray(rep.entries[aw.id]) ? rep.entries[aw.id] : [];
-        const winId = rep.winners[aw.id];
-        const box = document.createElement("div");
-        box.className = "stat-panel";
+        const items = Array.isArray(rep.entries[aw.id]) ? rep.entries[aw.id] : [], winId = rep.winners[aw.id];
+        const box = document.createElement("div"); box.className = "stat-panel";
         const bodyHtml = items.length
-          ? items.map((it) => {
-              const isWin = winId === it.id;
-              return `
-                <button type="button" class="nom-pick ${isWin ? "winner" : ""}" style="margin-top:6px;">
-                  <span>${it.note}</span>
-                  <span>${isWin ? "★ Bestes" : "Wählen"}</span>
-                </button>
-              `;
-            }).join("")
-          : `<div style="font-size:12px;color:var(--muted)">Keine Szenen erfasst.</div>`;
-
+          ? items.map((it) => `<button type="button" class="nom-pick ${winId === it.id ? "winner" : ""}" style="margin-top:6px;"><span>${it.note}</span><span>${winId === it.id ? "★ Bestes" : "Wählen"}</span></button>`).join("")
+          : `<div class="award-empty">Keine Szenen erfasst.</div>`;
         box.innerHTML = `<div class="stat-head"><span>${aw.title}</span></div>${bodyHtml}`;
         box.querySelectorAll(".nom-pick").forEach((btn, idx) => {
           const item = items[idx];
-          btn.addEventListener("click", () => {
-            if (rep.winners[aw.id] === item.id) delete rep.winners[aw.id];
-            else rep.winners[aw.id] = item.id;
-            save(); renderReporter();
-          });
+          btn.addEventListener("click", () => { if (rep.winners[aw.id] === item.id) delete rep.winners[aw.id]; else rep.winners[aw.id] = item.id; save(); renderReporter(); });
         });
         awardsList.appendChild(box);
       });
 
       const mvp = rep.mvp;
-      document.getElementById("mvpSpotlightText").textContent = (mvp && (mvp.name || mvp.reason))
-        ? `★ Wertvollster Spieler: ${mvp.name || "—"} — ${mvp.reason || "Keine Begründung hinterlegt."}`
-        : "Noch kein wertvollster Spieler festgelegt.";
-
-      const nameInp = document.getElementById("repMvpNameInput");
-      const reasonInp = document.getElementById("repMvpReasonInput");
+      document.getElementById("mvpSpotlightText").textContent = (mvp && (mvp.name || mvp.reason)) ? `★ Wertvollster Spieler: ${mvp.name || "—"} — ${mvp.reason || "Keine Begründung hinterlegt."}` : "Noch kein wertvollster Spieler festgelegt.";
+      const nameInp = document.getElementById("repMvpNameInput"), reasonInp = document.getElementById("repMvpReasonInput");
       if (document.activeElement !== nameInp) nameInp.value = mvp?.name || "";
       if (document.activeElement !== reasonInp) reasonInp.value = mvp?.reason || "";
     }
@@ -2511,60 +1624,35 @@
     }
 
     function renderScout() {
-      const sp = SPORTS[state.sportId];
-      const sc = state.scout[state.sportId];
-      const playerName = (sc.player || "").trim() || "—";
+      const sp = SPORTS[state.sportId], sc = state.scout[state.sportId], playerName = (sc.player || "").trim() || "—";
       document.getElementById("scoutPlayerFixed").textContent = playerName;
-
-      const live = document.getElementById("scoutLiveMatrix");
-      live.innerHTML = "";
+      const live = document.getElementById("scoutLiveMatrix"); live.innerHTML = "";
       let g = 0, o = 0, b = 0;
-
       const stats = sc.selectedFoci.map((id) => {
-        const f = sp.scoutFoci.find((x) => x.id === id) || sp.scoutFoci[0];
-        const r = sc.ratings[id] || { good: 0, ok: 0, bad: 0 };
+        const f = sp.scoutFoci.find((x) => x.id === id) || sp.scoutFoci[0], r = sc.ratings[id] || { good: 0, ok: 0, bad: 0 };
         g += r.good; o += r.ok; b += r.bad;
-
-        const row = document.createElement("div");
-        row.className = "scout-row" + (id === sc.activeFocusId ? " is-active" : "");
+        const row = document.createElement("div"); row.className = "scout-row" + (id === sc.activeFocusId ? " is-active" : "");
         row.innerHTML = `<div style="font-weight:700">${f.title}</div><button type="button" class="scout-btn good"><span>Gut</span><span>${r.good}</span></button><button type="button" class="scout-btn ok"><span>OK</span><span>${r.ok}</span></button><button type="button" class="scout-btn bad"><span>Schwach</span><span>${r.bad}</span></button>`;
         const [bg, bo, bb] = row.querySelectorAll("button");
         const tap = (k) => { sc.activeFocusId = id; sc.ratings[id] = { ...r, [k]: (r[k] || 0) + 1 }; sc.log.push({ focusId: id, rating: k }); save(); renderScout(); };
-        bg.addEventListener("click", () => tap("good"));
-        bo.addEventListener("click", () => tap("ok"));
-        bb.addEventListener("click", () => tap("bad"));
+        bg.addEventListener("click", () => tap("good")); bo.addEventListener("click", () => tap("ok")); bb.addEventListener("click", () => tap("bad"));
         live.appendChild(row);
         return { f, good: r.good, ok: r.ok, bad: r.bad, total: r.good + r.ok + r.bad };
       });
-
       const overall = calcPct(g, o, b);
       document.getElementById("scoutFbPlayer").textContent = playerName;
       document.getElementById("scoutFbFocus").textContent = `${sc.selectedFoci.length} gewählte Kriterien`;
       document.getElementById("scoutFbRatio").textContent = overall.total ? `${overall.goodPct}% Gut · ${overall.okPct}% OK · ${overall.badPct}% Schwach` : "0% Gut · 0% OK · 0% Schwach";
-
-      const matrix = document.getElementById("scoutMatrix");
-      matrix.innerHTML = "";
+      const matrix = document.getElementById("scoutMatrix"); matrix.innerHTML = "";
       stats.forEach(({ f, good, ok, bad, total }) => {
-        const p = calcPct(good, ok, bad);
-        const row = document.createElement("div");
-        row.className = "scout-matrix-row";
-        row.innerHTML = `
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${f.label}</strong><span>${buildInsight(f, good, ok, bad)}</span></div>
-          ${total ? `<div class="scout-pct-bar"><div style="width:${p.goodPct}%;background:var(--hit)"></div><div style="width:${p.okPct}%;background:var(--warn)"></div><div style="width:${p.badPct}%;background:var(--miss)"></div></div><div class="scout-pills"><span class="scout-pill good">${p.goodPct}% gut</span><span class="scout-pill ok">${p.okPct}% OK</span><span class="scout-pill bad">${p.badPct}% schwach</span></div>` : `<div style="font-size:11px;color:var(--muted)">Noch keine Taps.</div>`}
-        `;
+        const p = calcPct(good, ok, bad), row = document.createElement("div"); row.className = "scout-matrix-row";
+        row.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${f.label}</strong><span>${buildInsight(f, good, ok, bad)}</span></div>${total ? `<div class="scout-pct-bar"><div style="width:${p.goodPct}%;background:var(--hit)"></div><div style="width:${p.okPct}%;background:var(--warn)"></div><div style="width:${p.badPct}%;background:var(--miss)"></div></div><div class="scout-pills"><span class="scout-pill good">${p.goodPct}% gut</span><span class="scout-pill ok">${p.okPct}% OK</span><span class="scout-pill bad">${p.badPct}% schwach</span></div>` : `<div style="font-size:11px;color:var(--muted)">Noch keine Taps.</div>`}`;
         matrix.appendChild(row);
       });
-
-      const best = [...stats].sort((a, b) => (b.good - b.bad) - (a.good - a.bad))[0];
-      const nextFocus = [...stats].sort((a, b) => (b.bad * 2 + b.ok) - (a.bad * 2 + a.ok))[0];
+      const best = [...stats].sort((a, b) => (b.good - b.bad) - (a.good - a.bad))[0], nextFocus = [...stats].sort((a, b) => (b.bad * 2 + b.ok) - (a.bad * 2 + a.ok))[0];
       document.getElementById("scoutFbHighlight").textContent = sc.highlight ? `Starke Einzelaktion: «${sc.highlight}»` : (g > 0 && best ? `${calcPct(best.good, best.ok, best.bad).goodPct}% stark bei ${best.f.label}.` : "Noch keine Einzelaktion notiert.");
       document.getElementById("scoutFbTip").textContent = nextFocus && nextFocus.total > 0 ? `${buildInsight(nextFocus.f, nextFocus.good, nextFocus.ok, nextFocus.bad)} — ${nextFocus.f.tip}` : "Nach den ersten Taps erscheint hier der Fokus.";
-      renderFormsCallout(
-        document.getElementById("scoutFormsCallout"),
-        "Scout Check-out (MS Forms)",
-        "scout",
-        "Muster ohne Vornamen + 1 Tipp für das ganze Team."
-      );
+      renderFormsCallout(document.getElementById("scoutFormsCallout"), "Scout Check-out (MS Forms)", "scout", "Muster ohne Vornamen + 1 Tipp für das ganze Team.");
       document.getElementById("btnScoutUndo").disabled = !sc.log.length;
       const last = sc.log[sc.log.length - 1];
       document.getElementById("scoutLastInfo").innerHTML = last ? `Letzter Tap: <strong>${(sp.scoutFoci.find((x) => x.id === last.focusId)?.label || "")} · ${last.rating} (+1)</strong>` : "Bereit.";
@@ -2578,14 +1666,11 @@
     document.getElementById("btnStartFromDetails").addEventListener("click", startLive);
     document.getElementById("btnDetailsReset").addEventListener("click", () => {
       const sid = state.sportId;
-      state.analystConfig[sid] = emptyAnalystCfg();
-      state.events[sid] = [];
+      state.analystConfig[sid] = emptyAnalystCfg(); state.events[sid] = [];
       state.coach[sid] = { color: "blue", foci: [], violations: {}, ampel: "", note: "" };
-      state.reporter[sid] = emptyReporter();
-      state.scout[sid] = emptyScout(sid);
+      state.reporter[sid] = emptyReporter(); state.scout[sid] = emptyScout(sid);
       save(); goDetails(sid);
     });
-
     document.getElementById("tabRecord").addEventListener("click", () => setAnalystTab("record"));
     document.getElementById("tabStats").addEventListener("click", () => setAnalystTab("stats"));
     document.getElementById("btnRebOff").addEventListener("click", () => { const c = state.analystConfig[state.sportId]; state.events[state.sportId].push({ id: Date.now(), team: c.activeTeam || c.teams[0], type: "reb", rebKind: "off", text: "Offensiv-Rebound" }); save(); renderAnalyst(); });
@@ -2593,48 +1678,29 @@
     document.getElementById("btnUndo").addEventListener("click", () => { state.events[state.sportId].pop(); save(); renderAnalyst(); });
     document.getElementById("btnReset").addEventListener("click", () => { state.events[state.sportId] = []; save(); renderAnalyst(); renderStats(); });
     document.getElementById("btnCopy").addEventListener("click", () => navigator.clipboard?.writeText(document.getElementById("summaryBar").textContent).catch(() => {}));
-
     document.getElementById("tabCoachRecord").addEventListener("click", () => setCoachTab("record"));
     document.getElementById("tabCoachPlenum").addEventListener("click", () => setCoachTab("plenum"));
     document.getElementById("btnCoachCountersReset").addEventListener("click", () => { const c = state.coach[state.sportId]; c.foci.forEach((f) => { c.violations[f] = 0; }); save(); renderCoach(); document.getElementById("coachLastViolationInfo").textContent = "Alle Verstoss-Zähler auf 0 gesetzt."; });
     document.getElementById("btnCoachReset").addEventListener("click", () => { state.coach[state.sportId] = { color: state.coach[state.sportId].color || "blue", foci: [], violations: {}, ampel: "", note: "" }; save(); renderCoach(); });
     ["Green", "Yellow", "Red"].forEach((k) => document.getElementById("ampel" + k).addEventListener("click", () => { state.coach[state.sportId].ampel = k.toLowerCase(); save(); renderCoach(); }));
     document.getElementById("coachNoteInput").addEventListener("input", (e) => { state.coach[state.sportId].note = e.target.value; save(); });
-
     document.getElementById("tabRepCollect").addEventListener("click", () => setReporterTab("collect"));
     document.getElementById("tabRepPlenum").addEventListener("click", () => setReporterTab("plenum"));
     document.getElementById("btnRepCancel").addEventListener("click", () => document.getElementById("repModal").classList.add("hidden"));
     document.getElementById("btnRepSave").addEventListener("click", () => {
       const note = document.getElementById("repModalInput").value.trim();
-      if (note) {
-        const rep = state.reporter[state.sportId];
-        if (!Array.isArray(rep.entries[modalCtx.awardId])) rep.entries[modalCtx.awardId] = [];
-        rep.entries[modalCtx.awardId].push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, note });
-        save();
-      }
-      document.getElementById("repModal").classList.add("hidden");
-      renderReporter();
+      if (note) { const rep = state.reporter[state.sportId]; if (!Array.isArray(rep.entries[modalCtx.awardId])) rep.entries[modalCtx.awardId] = []; rep.entries[modalCtx.awardId].push({ id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, note }); save(); }
+      document.getElementById("repModal").classList.add("hidden"); renderReporter();
     });
     document.getElementById("repModalInput").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("btnRepSave").click(); });
     document.getElementById("btnRepReset").addEventListener("click", () => { const rep = state.reporter[state.sportId]; rep.entries = {}; rep.winners = {}; rep.mvp = null; save(); renderReporter(); });
-    document.getElementById("btnRepMvpSave").addEventListener("click", () => {
-      const name = document.getElementById("repMvpNameInput").value.trim();
-      const reason = document.getElementById("repMvpReasonInput").value.trim();
-      state.reporter[state.sportId].mvp = (name || reason) ? { name, reason } : null;
-      save(); renderReporter();
-    });
-    document.getElementById("btnRepMvpClear").addEventListener("click", () => {
-      state.reporter[state.sportId].mvp = null;
-      document.getElementById("repMvpNameInput").value = "";
-      document.getElementById("repMvpReasonInput").value = "";
-      save(); renderReporter();
-    });
-
+    document.getElementById("btnRepMvpSave").addEventListener("click", () => { const name = document.getElementById("repMvpNameInput").value.trim(), reason = document.getElementById("repMvpReasonInput").value.trim(); state.reporter[state.sportId].mvp = (name || reason) ? { name, reason } : null; save(); renderReporter(); });
+    document.getElementById("btnRepMvpClear").addEventListener("click", () => { state.reporter[state.sportId].mvp = null; document.getElementById("repMvpNameInput").value = ""; document.getElementById("repMvpReasonInput").value = ""; save(); renderReporter(); });
     document.getElementById("tabScoutLive").addEventListener("click", () => setScoutTab("live"));
     document.getElementById("tabScoutFeedback").addEventListener("click", () => setScoutTab("feedback"));
     document.getElementById("btnScoutUndo").addEventListener("click", () => { const sc = state.scout[state.sportId]; const last = sc.log.pop(); if (last && sc.ratings[last.focusId]?.[last.rating] > 0) sc.ratings[last.focusId][last.rating] -= 1; save(); renderScout(); });
     document.getElementById("btnScoutZero").addEventListener("click", () => { const sc = state.scout[state.sportId]; sc.ratings = {}; sc.log = []; save(); renderScout(); });
-    document.getElementById("btnScoutReset2").addEventListener("click", () => { const sid = state.sportId; const prev = [...state.scout[sid].selectedFoci]; state.scout[sid] = { ...emptyScout(sid), selectedFoci: prev, activeFocusId: prev[0] }; save(); goDetails(sid); });
+    document.getElementById("btnScoutReset2").addEventListener("click", () => { const sid = state.sportId, prev = [...state.scout[sid].selectedFoci]; state.scout[sid] = { ...emptyScout(sid), selectedFoci: prev, activeFocusId: prev[0] }; save(); goDetails(sid); });
     document.getElementById("btnScoutStar").addEventListener("click", () => { document.getElementById("scoutStarInput").value = state.scout[state.sportId].highlight || ""; document.getElementById("scoutModal").classList.remove("hidden"); setTimeout(() => document.getElementById("scoutStarInput").focus(), 30); });
     document.getElementById("btnScoutStarCancel").addEventListener("click", () => document.getElementById("scoutModal").classList.add("hidden"));
     document.getElementById("btnScoutStarSave").addEventListener("click", () => { state.scout[state.sportId].highlight = document.getElementById("scoutStarInput").value.trim(); save(); document.getElementById("scoutModal").classList.add("hidden"); renderScout(); });
