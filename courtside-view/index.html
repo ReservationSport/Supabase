@@ -376,7 +376,6 @@
       white-space: nowrap;
     }
 
-    /* Handy Hochkant */
     @media (max-width: 720px) and (orientation: portrait) {
       .shell {
         padding: 12px;
@@ -401,7 +400,6 @@
       }
     }
 
-    /* Handy / Tablet Querformat mit geringer Höhe */
     @media (orientation: landscape) and (max-height: 560px) {
       .topbar {
         min-height: 44px;
@@ -557,7 +555,7 @@
 
     .cat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 8px;
     }
 
@@ -565,13 +563,18 @@
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 11px;
-      padding: 11px 13px;
+      padding: 13px 14px;
       color: var(--text);
       text-align: left;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fcd34d;
       transition: border-color 140ms ease, background 140ms ease;
     }
 
@@ -583,22 +586,6 @@
     .rep-cat-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
-    }
-
-    .rep-cat-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #fcd34d;
-    }
-
-    .rep-cat-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.35;
     }
 
     .coach-groups {
@@ -1461,7 +1448,7 @@
       </div>
       <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabRepCollect">1. Highlights sammeln</button>
-        <button type="button" class="btn" id="tabRepPlenum">2. 60s-Finale &amp; MVP</button>
+        <button type="button" class="btn" id="tabRepPlenum">2. 60s-Finale &amp; Wertvollster Spieler</button>
       </div>
     </header>
     <div class="live-shell">
@@ -1473,7 +1460,16 @@
         </div>
       </div>
       <div id="repPlenumPane" class="plenum-box hidden">
-        <div class="summary-bar" style="border-color:rgba(251,191,36,0.55); color:var(--text);" id="mvpSpotlightText">Wähle unten den MVP / die Aktion der Lektion aus.</div>
+        <div class="step-panel" style="padding:12px; gap:8px;">
+          <div class="step-label" style="color:#fbbf24;">Wertvollster Spieler – Entscheidung &amp; Begründung</div>
+          <div class="summary-bar" style="margin:0; border-color:rgba(251,191,36,0.55); color:var(--text);" id="mvpSpotlightText">Noch kein wertvollster Spieler festgelegt.</div>
+          <input type="text" class="detail-input" id="repMvpNameInput" placeholder="Name des wertvollsten Spielers..." />
+          <input type="text" class="detail-input" id="repMvpReasonInput" placeholder="Begründung für die Wahl..." />
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-danger" id="btnRepMvpClear">Entscheidung löschen</button>
+            <button type="button" class="btn btn-active" id="btnRepMvpSave">Festlegen &amp; begründen</button>
+          </div>
+        </div>
         <div id="repPlenumList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;"></div>
       </div>
     </div>
@@ -1573,39 +1569,15 @@
 
     const MIN_REPORTER_CATEGORIES = 4;
     const MAX_TEAM_COLORS = 4;
-    const STORAGE_KEY = "courtside_view_v24";
+    const STORAGE_KEY = "courtside_view_v25";
 
     const REPORTER_TOP_6 = [
-      {
-        id: "decision",
-        title: "Moment der Entscheidung",
-        hint: "Die Szene oder Phase, ab der der Ausgang klar wurde oder die Spannung eskalierte."
-      },
-      {
-        id: "play",
-        title: "Bester Spielzug / Abschluss",
-        hint: "Die sauberste Kombination oder der spektakulärste Treffer."
-      },
-      {
-        id: "defense",
-        title: "Stärkste Verteidigung / Rettungstat",
-        hint: "Block, Ballgewinn oder Rettung, die einen sicheren Treffer verhinderte."
-      },
-      {
-        id: "hustle",
-        title: "Stärkster Einsatz",
-        hint: "Wer jedem Ball nachging, den Rhythmus hochhielt oder das Team mitzog."
-      },
-      {
-        id: "fairplay",
-        title: "Fairplay-Moment",
-        hint: "Ehrliche Regelauslegung, Hilfe für Gegner oder ruhige Kommunikation unter Druck."
-      },
-      {
-        id: "wild",
-        title: "Wildester oder lustigster Moment",
-        hint: "Das Kuriosum des Spiels für den lockeren Abschluss im Kreis."
-      }
+      { id: "decision", title: "Entscheidende Szene" },
+      { id: "attack", title: "Beste Angriffs-Aktion" },
+      { id: "defense", title: "Beste Verteidigungs-Aktion" },
+      { id: "fairplay", title: "Schönster Fairplay-Moment" },
+      { id: "hustle", title: "Auffälligster Einsatz" },
+      { id: "wild", title: "Wildester/Lustigster Moment" }
     ];
 
     const TEAM_COLORS = [
@@ -1734,7 +1706,7 @@
 
     const allReporterIds = () => REPORTER_TOP_6.map((c) => c.id);
     const emptyAnalystCfg = () => ({ teams: [], categories: [], activeTeam: null, activeCategory: null });
-    const emptyReporter = () => ({ selectedCategories: allReporterIds(), includeMvp: true, entries: {}, mvpId: null });
+    const emptyReporter = () => ({ selectedCategories: allReporterIds(), entries: {}, mvp: null });
     const emptyScout = (id) => {
       const first = SPORTS[id].scoutFoci[0].id;
       return { player: "", selectedFoci: [first], activeFocusId: first, ratings: {}, log: [], highlight: "" };
@@ -1800,13 +1772,13 @@
           }
           if (d.reporter?.[k]) {
             const rawR = d.reporter[k];
-            const selectedCategories = sanitizeReporterCats(rawR.selectedCategories);
-            const mvpId = selectedCategories.includes(rawR.mvpId) ? rawR.mvpId : null;
+            const mvp = rawR.mvp && typeof rawR.mvp === "object"
+              ? { name: String(rawR.mvp.name || ""), reason: String(rawR.mvp.reason || "") }
+              : null;
             state.reporter[k] = {
-              selectedCategories,
-              includeMvp: rawR.includeMvp !== false,
+              selectedCategories: sanitizeReporterCats(rawR.selectedCategories),
               entries: rawR.entries && typeof rawR.entries === "object" ? rawR.entries : {},
-              mvpId
+              mvp: (mvp && (mvp.name || mvp.reason)) ? mvp : null
             };
           }
           if (d.scout?.[k]) {
@@ -2050,8 +2022,8 @@
         p1.className = "step-panel";
         p1.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="step-label">Top-6 Kategorien (min. ${MIN_REPORTER_CATEGORIES} aktiv · ohne Teamfarben)</span>
-            <span class="status-pill">${count} / ${REPORTER_TOP_6.length} gewählt</span>
+            <span class="step-label">Kategorien (mindestens 4 auswählen)</span>
+            <span class="status-pill">${count} / ${REPORTER_TOP_6.length}</span>
           </div>
           <div class="cat-grid" id="rCats"></div>
         `;
@@ -2065,16 +2037,12 @@
           b.type = "button";
           b.className = "rep-cat-btn" + (active ? " active" : "");
           b.disabled = locked;
-          b.innerHTML = `
-            <div class="rep-cat-top"><span>${cat.title}</span><span>${active ? "✓" : ""}</span></div>
-            <div class="rep-cat-sub">${cat.hint}</div>
-          `;
+          b.innerHTML = `<span>${cat.title}</span><span>${active ? "✓" : ""}</span>`;
           b.addEventListener("click", () => {
             const idx = rep.selectedCategories.indexOf(cat.id);
             if (idx >= 0) {
               if (rep.selectedCategories.length <= MIN_REPORTER_CATEGORIES) return;
               rep.selectedCategories.splice(idx, 1);
-              if (rep.mvpId === cat.id) rep.mvpId = null;
             } else {
               rep.selectedCategories.push(cat.id);
             }
@@ -2082,19 +2050,6 @@
           });
           rCats.appendChild(b);
         });
-
-        const p2 = document.createElement("div");
-        p2.className = "step-panel";
-        p2.innerHTML = `
-          <div class="step-label">60-Sekunden-Finale</div>
-          <div class="color-grid">
-            <button type="button" class="pick-btn ${rep.includeMvp ? "active" : ""}" id="repMvpOn">Mit MVP-Wahl</button>
-            <button type="button" class="pick-btn ${!rep.includeMvp ? "active" : ""}" id="repMvpOff">Ohne MVP (nur Highlights)</button>
-          </div>
-        `;
-        body.appendChild(p2);
-        p2.querySelector("#repMvpOn").addEventListener("click", () => { rep.includeMvp = true; save(); goDetails(sportId); });
-        p2.querySelector("#repMvpOff").addEventListener("click", () => { rep.includeMvp = false; rep.mvpId = null; save(); goDetails(sportId); });
       } else {
         const sc = state.scout[sportId];
         const p1 = document.createElement("div");
@@ -2410,16 +2365,15 @@
       grid.innerHTML = "";
       activeCats.forEach((aw) => {
         const entry = rep.entries[aw.id];
-        const isMvp = rep.includeMvp && rep.mvpId === aw.id && entry;
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "award-card" + (entry ? " filled" : "") + (isMvp ? " mvp" : "");
+        card.className = "award-card" + (entry ? " filled" : "");
         card.innerHTML = `
           <div class="award-top">
-            <span style="font-size:11px;font-weight:700;color:#fcd34d;text-transform:uppercase">${isMvp ? "★ MVP · " : ""}${aw.title}</span>
+            <span style="font-size:11.5px;font-weight:700;color:#fcd34d;text-transform:uppercase">${aw.title}</span>
             ${entry ? `<span class="award-pill">Notiert</span>` : ""}
           </div>
-          <div style="font-size:12.5px;color:${entry ? "var(--text)" : "var(--muted)"}">${entry ? entry.note : aw.hint}</div>
+          <div style="font-size:12.5px;color:${entry ? "var(--text)" : "var(--muted)"}">${entry ? entry.note : "Noch kein Eintrag"}</div>
           <div style="font-size:10.5px;color:var(--muted)">${entry ? "Antippen zum Bearbeiten" : "+ Stichwort erfassen"}</div>
         `;
         card.addEventListener("click", () => {
@@ -2429,7 +2383,7 @@
           if (entry) { old.classList.remove("hidden"); old.textContent = `Aktueller Eintrag: «${entry.note}»`; }
           else old.classList.add("hidden");
           document.getElementById("repModalInput").value = entry ? entry.note : "";
-          document.getElementById("repModalInput").placeholder = aw.hint;
+          document.getElementById("repModalInput").placeholder = "Kurze Notiz oder Name/Szene...";
           document.getElementById("btnRepDeleteEntry").classList.toggle("hidden", !entry);
           document.getElementById("repModal").classList.remove("hidden");
           setTimeout(() => document.getElementById("repModalInput").focus(), 30);
@@ -2437,28 +2391,27 @@
         grid.appendChild(card);
       });
 
-      const mvpEntry = rep.includeMvp && rep.mvpId ? rep.entries[rep.mvpId] : null;
-      const mvpAw = rep.includeMvp && rep.mvpId ? activeCats.find((a) => a.id === rep.mvpId) : null;
-      document.getElementById("mvpSpotlightText").textContent = rep.includeMvp
-        ? ((mvpEntry && mvpAw) ? `★ MVP der Lektion (${mvpAw.title}): «${mvpEntry.note}»` : "Wähle unten den MVP / die prägendste Aktion für das 60-Sekunden-Finale.")
-        : "60-Sekunden-Finale ohne MVP-Wahl (nur Highlights).";
+      const mvp = rep.mvp;
+      const spot = document.getElementById("mvpSpotlightText");
+      spot.textContent = (mvp && (mvp.name || mvp.reason))
+        ? `★ Wertvollster Spieler: ${mvp.name || "—"} — ${mvp.reason || "Keine Begründung hinterlegt."}`
+        : "Noch kein wertvollster Spieler festgelegt.";
+
+      const nameInp = document.getElementById("repMvpNameInput");
+      const reasonInp = document.getElementById("repMvpReasonInput");
+      if (document.activeElement !== nameInp) nameInp.value = mvp?.name || "";
+      if (document.activeElement !== reasonInp) reasonInp.value = mvp?.reason || "";
 
       const list = document.getElementById("repPlenumList");
       list.innerHTML = "";
       activeCats.filter((aw) => rep.entries[aw.id]).forEach((aw) => {
         const entry = rep.entries[aw.id];
-        const isMvp = rep.includeMvp && rep.mvpId === aw.id;
         const box = document.createElement("div");
         box.className = "stat-panel";
-        if (isMvp) box.style.borderColor = "#fbbf24";
         box.innerHTML = `
-          <div class="stat-head"><span>${aw.title}</span><span>${isMvp ? "★ MVP" : ""}</span></div>
-          <div style="margin-bottom:8px">${entry.note}</div>
-          ${rep.includeMvp ? `<button type="button" class="btn ${isMvp ? "btn-active" : ""}">${isMvp ? "★ Als MVP markiert" : "Als MVP wählen"}</button>` : ""}
+          <div class="stat-head"><span>${aw.title}</span></div>
+          <div>${entry.note}</div>
         `;
-        if (rep.includeMvp) {
-          box.querySelector("button").addEventListener("click", () => { rep.mvpId = isMvp ? null : aw.id; save(); renderReporter(); });
-        }
         list.appendChild(box);
       });
     }
@@ -2568,9 +2521,21 @@
     document.getElementById("tabRepPlenum").addEventListener("click", () => setReporterTab("plenum"));
     document.getElementById("btnRepCancel").addEventListener("click", () => document.getElementById("repModal").classList.add("hidden"));
     document.getElementById("btnRepSave").addEventListener("click", () => { const note = document.getElementById("repModalInput").value.trim(); if (note) state.reporter[state.sportId].entries[modalCtx.awardId] = { note }; save(); document.getElementById("repModal").classList.add("hidden"); renderReporter(); });
-    document.getElementById("btnRepDeleteEntry").addEventListener("click", () => { const rep = state.reporter[state.sportId]; delete rep.entries[modalCtx.awardId]; if (rep.mvpId === modalCtx.awardId) rep.mvpId = null; save(); document.getElementById("repModal").classList.add("hidden"); renderReporter(); });
+    document.getElementById("btnRepDeleteEntry").addEventListener("click", () => { const rep = state.reporter[state.sportId]; delete rep.entries[modalCtx.awardId]; save(); document.getElementById("repModal").classList.add("hidden"); renderReporter(); });
     document.getElementById("repModalInput").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("btnRepSave").click(); });
-    document.getElementById("btnRepReset").addEventListener("click", () => { const rep = state.reporter[state.sportId]; rep.entries = {}; rep.mvpId = null; save(); renderReporter(); });
+    document.getElementById("btnRepReset").addEventListener("click", () => { const rep = state.reporter[state.sportId]; rep.entries = {}; rep.mvp = null; save(); renderReporter(); });
+    document.getElementById("btnRepMvpSave").addEventListener("click", () => {
+      const name = document.getElementById("repMvpNameInput").value.trim();
+      const reason = document.getElementById("repMvpReasonInput").value.trim();
+      state.reporter[state.sportId].mvp = (name || reason) ? { name, reason } : null;
+      save(); renderReporter();
+    });
+    document.getElementById("btnRepMvpClear").addEventListener("click", () => {
+      state.reporter[state.sportId].mvp = null;
+      document.getElementById("repMvpNameInput").value = "";
+      document.getElementById("repMvpReasonInput").value = "";
+      save(); renderReporter();
+    });
 
     document.getElementById("tabScoutLive").addEventListener("click", () => setScoutTab("live"));
     document.getElementById("tabScoutFeedback").addEventListener("click", () => setScoutTab("feedback"));
