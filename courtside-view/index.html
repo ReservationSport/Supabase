@@ -282,12 +282,13 @@
       background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 45%),
         var(--panel);
-      padding: 20px 22px;
+      padding: 18px 20px;
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
       transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
     }
 
@@ -309,7 +310,8 @@
     .mode-top {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .mode-dot {
@@ -318,28 +320,74 @@
       border-radius: 999px;
       background: var(--mode-color);
       box-shadow: 0 0 12px var(--mode-color);
+      flex-shrink: 0;
+    }
+
+    .mode-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .mode-title {
-      margin: 4px 0 6px;
-      font-size: 21px;
+      margin: 0;
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    .mode-desc {
+    .mode-sub {
+      margin: 0;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .mode-ext {
       margin: 0;
       color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.4;
+      font-size: 12.5px;
+      line-height: 1.38;
     }
 
     .mode-cta {
-      margin-top: 16px;
       font-size: 12px;
       font-weight: 600;
       color: var(--text);
       opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      html, body {
+        overflow: auto;
+        height: auto;
+      }
+      .shell {
+        height: auto;
+        min-height: calc(100dvh - 50px);
+        padding: 12px;
+        gap: 10px;
+      }
+      .bento {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .mode-card {
+        padding: 15px 16px;
+        gap: 8px;
+      }
+      .mode-title {
+        font-size: 18px;
+      }
+      .mode-sub {
+        font-size: 12.5px;
+      }
+      .mode-ext {
+        font-size: 12px;
+      }
     }
 
     /* 2. Sport Grid */
@@ -1115,7 +1163,7 @@
     }
 
     @media (max-width: 720px) {
-      .bento, .sport-grid, .coach-groups, .stats-grid, .award-grid {
+      .sport-grid, .coach-groups, .stats-grid, .award-grid {
         grid-template-columns: 1fr;
       }
       .scout-row { grid-template-columns: 1fr repeat(3, 1fr); }
@@ -1144,36 +1192,48 @@
       </div>
       <div class="bento">
         <button type="button" class="mode-card" data-pillar="analyse">
-          <div class="mode-top"><span class="mode-dot"></span></div>
-          <div>
-            <div class="mode-title">Analyst</div>
-            <p class="mode-desc">Spielstatistiken erfassen &amp; Check-out abgeben</p>
+          <div class="mode-top">
+            <span class="mode-dot"></span>
+            <span class="mode-cta">Auswählen →</span>
           </div>
-          <span class="mode-cta">Auswählen →</span>
+          <div class="mode-lines">
+            <div class="mode-title">Analyst</div>
+            <p class="mode-sub">Statistische Werte sammeln</p>
+            <p class="mode-ext">Aus den nackten Zahlen Erkenntnisse gewinnen.</p>
+          </div>
         </button>
         <button type="button" class="mode-card" data-pillar="coach">
-          <div class="mode-top"><span class="mode-dot"></span></div>
-          <div>
-            <div class="mode-title">Coach</div>
-            <p class="mode-desc">Team lenken &amp; Check-out abgeben</p>
+          <div class="mode-top">
+            <span class="mode-dot"></span>
+            <span class="mode-cta">Auswählen →</span>
           </div>
-          <span class="mode-cta">Auswählen →</span>
+          <div class="mode-lines">
+            <div class="mode-title">Coach</div>
+            <p class="mode-sub">Taktischer Fokus vorgeben</p>
+            <p class="mode-ext">Aus gemachten Fehlern lernen.</p>
+          </div>
         </button>
         <button type="button" class="mode-card" data-pillar="reporter">
-          <div class="mode-top"><span class="mode-dot"></span></div>
-          <div>
-            <div class="mode-title">Reporter</div>
-            <p class="mode-desc">Highlights sammeln &amp; 60s-Finale moderieren</p>
+          <div class="mode-top">
+            <span class="mode-dot"></span>
+            <span class="mode-cta">Auswählen →</span>
           </div>
-          <span class="mode-cta">Auswählen →</span>
+          <div class="mode-lines">
+            <div class="mode-title">Reporter</div>
+            <p class="mode-sub">Highlights festhalten</p>
+            <p class="mode-ext">Lektion mit Rückblick abrunden.</p>
+          </div>
         </button>
         <button type="button" class="mode-card" data-pillar="scout">
-          <div class="mode-top"><span class="mode-dot"></span></div>
-          <div>
-            <div class="mode-title">Scout</div>
-            <p class="mode-desc">Gezielt beobachten &amp; Check-out abgeben</p>
+          <div class="mode-top">
+            <span class="mode-dot"></span>
+            <span class="mode-cta">Auswählen →</span>
           </div>
-          <span class="mode-cta">Auswählen →</span>
+          <div class="mode-lines">
+            <div class="mode-title">Scout</div>
+            <p class="mode-sub">Gezielt beobachten</p>
+            <p class="mode-ext">Muster erkennen und für alle ableiten.</p>
+          </div>
         </button>
       </div>
     </main>
@@ -1459,7 +1519,7 @@
 
     const MIN_REPORTER_CATEGORIES = 4;
     const MAX_TEAM_COLORS = 4;
-    const STORAGE_KEY = "courtside_view_v23";
+    const STORAGE_KEY = "courtside_view_v24";
 
     const REPORTER_TOP_6 = [
       {
@@ -1722,7 +1782,7 @@
       el.classList.toggle("active", active);
     }
 
-    function renderFormsCallout(el, role, title, subtitle) {
+    function renderFormsCallout(el, title, role, subtitle) {
       if (!el) return;
       const url = FORMS_URLS[role] || "#";
       el.innerHTML = `
