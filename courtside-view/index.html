@@ -127,8 +127,6 @@
       height: 20px;
       border-radius: 5px;
       object-fit: contain;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.03);
       flex-shrink: 0;
       display: block;
     }
@@ -336,6 +334,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      min-height: 152px;
       transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
     }
 
@@ -346,33 +345,28 @@
       transform: translateY(-2px);
     }
 
-    .sport-card-head {
+    .sport-card-bottom {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .sport-card-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
     }
 
     .sport-card-icon {
-      width: 42px;
+      width: 44px;
       height: 32px;
       object-fit: contain;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line);
       flex-shrink: 0;
+      display: block;
     }
 
-    .sport-card-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-    .sport-card-sub { margin: 0; color: var(--text); font-size: 12.5px; font-weight: 600; }
-    .sport-card-ext { margin: 0; color: var(--muted); font-size: 12px; }
+    .sport-card-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
 
     /* 3. Details Setup */
     .step-panel {
@@ -962,14 +956,6 @@
 
     const PILLAR_NAMES = { analyse: "Analyst", coach: "Coach", reporter: "Reporter", scout: "Scout" };
 
-    const SPORT_CARD_META = {
-      basketball: { sub: "Würfe, Turnovers & Rebounds", ext: "Zonenbasierte Statistik und Fokus-Kriterien." },
-      frisbee: { sub: "Punkte, Scheibenverluste & Spirit", ext: "Endzonen-Auswertung und Taktik-Checks." },
-      tchoukball: { sub: "Frame-Würfe, Zonen & Abpraller", ext: "Fehlerquoten und Raumverhalten erfassen." },
-      unihockey: { sub: "Abschlüsse, Ballverluste & Slot", ext: "Tempowechsel und Spielaufbau begleiten." },
-      volleyball: { sub: "Spielaufbau, Gratis-Bälle & Fehler", ext: "Netzübergänge und Kommunikation prüfen." }
-    };
-
     const SPORTS = {
       basketball: {
         id: "basketball", name: "Basketball",
@@ -1254,21 +1240,14 @@
       grid.className = `sport-grid pillar-${pillar}`;
       grid.innerHTML = "";
       Object.values(SPORTS).forEach((sp) => {
-        const meta = SPORT_CARD_META[sp.id] || { sub: sp.name, ext: "Beobachtung starten." };
         const b = document.createElement("button");
         b.type = "button";
         b.className = "sport-card";
         b.innerHTML = `
           <div class="mode-top"><span class="mode-dot"></span><span class="mode-cta">Auswählen →</span></div>
-          <div class="sport-card-head">
-            <div class="sport-card-left">
-              ${ICONS[sp.id]}
-              <span class="sport-card-title">${sp.name}</span>
-            </div>
-          </div>
-          <div class="mode-lines">
-            <p class="sport-card-sub">${meta.sub}</p>
-            <p class="sport-card-ext">${meta.ext}</p>
+          <div class="sport-card-bottom">
+            <span class="sport-card-title">${sp.name}</span>
+            ${ICONS[sp.id]}
           </div>
         `;
         b.addEventListener("click", () => goDetails(sp.id));
