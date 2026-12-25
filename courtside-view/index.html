@@ -122,6 +122,18 @@
       display: inline;
     }
 
+    .top-context {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
     .top-sport-icon {
       width: 26px;
       height: 20px;
@@ -634,7 +646,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           <span>Zurück</span>
         </button>
-        <span class="brand" id="sportScreenTitle">Analyst</span>
+      </div>
+      <div class="bar-group">
+        <span class="top-context" id="sportScreenTitle">Analyst</span>
       </div>
     </header>
     <main class="shell">
@@ -656,8 +670,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           <span>Zurück</span>
         </button>
-        <span class="topSportIconSlot"></span>
-        <span class="brand" id="detailsRoleTitle">Analyst</span>
+      </div>
+      <div class="bar-group">
+        <span class="top-context">
+          <span id="detailsRoleTitle">Analyst</span>
+          <span class="topSportIconSlot"></span>
+        </span>
       </div>
     </header>
     <main class="shell">
@@ -683,12 +701,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           <span>Zurück</span>
         </button>
-        <span class="topSportIconSlot"></span>
-        <span class="brand">Analyst</span>
-      </div>
-      <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabRecord">Statistik erfassen</button>
         <button type="button" class="btn" id="tabStats">Auswerten</button>
+      </div>
+      <div class="bar-group">
+        <span class="top-context">
+          <span>Analyst</span>
+          <span class="topSportIconSlot"></span>
+        </span>
       </div>
     </header>
     <div id="recordView" class="live-shell">
@@ -738,12 +758,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           <span>Zurück</span>
         </button>
-        <span class="topSportIconSlot"></span>
-        <span class="brand">Coach</span>
-      </div>
-      <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabCoachRecord">1. Erfassen</button>
         <button type="button" class="btn" id="tabCoachPlenum">2. Pause &amp; Plenum</button>
+      </div>
+      <div class="bar-group">
+        <span class="top-context">
+          <span>Coach</span>
+          <span class="topSportIconSlot"></span>
+        </span>
       </div>
     </header>
     <div class="live-shell">
@@ -796,12 +818,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           <span>Zurück</span>
         </button>
-        <span class="topSportIconSlot"></span>
-        <span class="brand">Reporter</span>
-      </div>
-      <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabRepCollect">Highlights sammeln</button>
         <button type="button" class="btn" id="tabRepPlenum">Auszeichnen</button>
+      </div>
+      <div class="bar-group">
+        <span class="top-context">
+          <span>Reporter</span>
+          <span class="topSportIconSlot"></span>
+        </span>
       </div>
     </header>
     <div class="live-shell">
@@ -842,12 +866,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           <span>Zurück</span>
         </button>
-        <span class="topSportIconSlot"></span>
-        <span class="brand">Scout</span>
-      </div>
-      <div class="bar-group">
         <button type="button" class="btn btn-active" id="tabScoutLive">Beobachten</button>
         <button type="button" class="btn" id="tabScoutFeedback">Auswertung</button>
+      </div>
+      <div class="bar-group">
+        <span class="top-context">
+          <span>Scout</span>
+          <span class="topSportIconSlot"></span>
+        </span>
       </div>
     </header>
     <div class="live-shell">
