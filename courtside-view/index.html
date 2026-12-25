@@ -505,9 +505,10 @@
     .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .stats-grid.one-col { grid-template-columns: 1fr; }
     .stat-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
-    .stat-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
-    .ratio-track { height: 7px; border-radius: 999px; background: var(--bg); overflow: hidden; display: flex; margin-bottom: 8px; }
+    .stat-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    .ratio-track { height: 7px; border-radius: 999px; background: var(--bg); overflow: hidden; display: flex; margin: 6px 0; }
     .stat-section-gap { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line-strong); }
+    .stat-section-gap:first-child { margin-top: 0; padding-top: 0; border-top: none; }
     .kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; font-variant-numeric: tabular-nums; }
     .kv:last-child { border-bottom: none; }
     .kv span:first-child { color: var(--muted); }
@@ -578,7 +579,7 @@
     .modal-box { width: 100%; max-width: 460px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 
     @media (max-width: 720px) {
-      .sport-grid, .coach-groups, .stats-grid, .award-grid, .bento { grid-template-columns: 1fr; }
+      .sport-grid, .coach-groups, .stats-grid, .award-grid, .bento, .shot-line.no-zone { grid-template-columns: 1fr; }
       .to-pane.cols-3-rows-2 { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
       .scout-row { grid-template-columns: 1fr repeat(3, 1fr); }
       .scout-row > div:first-child { grid-column: 1 / -1; }
@@ -955,7 +956,7 @@
 
     const MIN_REPORTER_CATEGORIES = 4;
     const MAX_TEAM_COLORS = 4;
-    const STORAGE_KEY = "courtside_view_v29";
+    const STORAGE_KEY = "courtside_view_v31";
 
     const REPORTER_TOP_6 = [
       { id: "decision", title: "Entscheidende Szene" },
@@ -1072,8 +1073,16 @@
       },
       volleyball: {
         id: "volleyball", name: "Volleyball",
-        analystCategories: [{ id: "to", label: "Fehler (Punkte für den Gegner)" }, { id: "shot", label: "Spielaufbau vs. Gratis-Ball" }],
-        shotMetricLabel: "Rückgaben übers Netz", toMetricLabel: "Eigenfehler", hit: "Spielaufbau", miss: "Gratis-Ball", missTone: "neutral", toCols: 6,
+        analystCategories: [
+          { id: "to", label: "Fehler (Punkte Gegner)" },
+          { id: "shot", label: "Spielaufbau" }
+        ],
+        shotMetricLabel: "Spielaufbau",
+        toMetricLabel: "Fehler (Punkte Gegner)",
+        hit: "Aufbau (A–P–A)",
+        miss: "Gratisball",
+        missTone: "neutral",
+        toCols: 6,
         zones: [],
         turnovers: [
           { id: "serve_err", label: "Service-Fehler" },
@@ -1588,48 +1597,52 @@
         const col = getColor(id), list = state.events[sid].filter((e) => e.team === id);
         const shots = list.filter((e) => e.type === "shot");
         const hits = shots.filter((e) => e.made).length;
+        const misses = shots.length - hits;
         const tos = list.filter((e) => e.type === "to");
         const ro = list.filter((e) => e.type === "reb" && e.rebKind === "off").length;
         const rd = list.filter((e) => e.type === "reb" && e.rebKind === "def").length;
         const pct = shots.length ? Math.round((hits / shots.length) * 100) : 0;
-        const totalShotTo = shots.length + tos.length;
-        const sPct = totalShotTo ? Math.round((shots.length / totalShotTo) * 100) : 0;
-
-        const sParts = [];
-        if (hasShot) sParts.push(`${sp.hit}: ${hits}/${shots.length} (${pct}%)`);
-        if (hasTo) sParts.push(`${tos.length} TO`);
-        if (hasReb) sParts.push(`REB ${ro + rd} (${ro}/${rd})`);
-        summaryParts.push(`${col.label}: ${sParts.length ? sParts.join(" · ") : `${list.length} Einträge`}`);
-
-        const toBreakdown = sp.turnovers.map((t) => ({ label: t.label, count: tos.filter((e) => e.toId === t.id).length }));
-        const zoneBreakdown = sp.zones.length
-          ? sp.zones.map((z) => {
-              const zs = shots.filter((e) => e.zoneId === z.id);
-              const zh = zs.filter((e) => e.made).length;
-              const zPct = zs.length ? Math.round((zh / zs.length) * 100) : 0;
-              return `<div class="kv sub"><span>${z.label}</span><span>${zh}/${zs.length} (${zPct}%)</span></div>`;
-            }).join("")
-          : "";
-        const toSubRows = toBreakdown.map((t) => `<div class="kv sub"><span>${t.label}</span><span>${t.count}</span></div>`).join("");
+        const missPct = shots.length ? 100 - pct : 0;
 
         const sections = [];
+        const sParts = [];
 
         if (hasShot) {
+          const zoneBreakdown = sp.zones.length
+            ? sp.zones.map((z) => {
+                const zs = shots.filter((e) => e.zoneId === z.id);
+                const zh = zs.filter((e) => e.made).length;
+                const zPct = zs.length ? Math.round((zh / zs.length) * 100) : 0;
+                return `<div class="kv sub"><span>${z.label}</span><span>${zh}/${zs.length} (${zPct}%)</span></div>`;
+              }).join("")
+            : `<div class="kv sub"><span>${sp.hit}</span><span>${hits} (${pct}%)</span></div><div class="kv sub"><span>${sp.miss}</span><span>${misses} (${missPct}%)</span></div>`;
+          const shotBar = sid === "volleyball" && shots.length
+            ? `<div class="ratio-track"><div style="width:${pct}%;background:var(--hit)"></div><div style="width:${missPct}%;background:var(--warn)"></div></div>`
+            : "";
           sections.push(`
             <div class="stat-section-gap">
               <div class="kv main"><span>${sp.shotMetricLabel}</span><span>${hits}/${shots.length} (${pct}%)</span></div>
+              ${shotBar}
               ${zoneBreakdown}
             </div>
           `);
+          sParts.push(`${sp.shotMetricLabel}: ${pct}% ${sp.hit}`);
         }
 
         if (hasTo) {
+          const toTotal = tos.length;
+          const toSubRows = sp.turnovers.map((t) => {
+            const cnt = tos.filter((e) => e.toId === t.id).length;
+            const tPct = toTotal ? Math.round((cnt / toTotal) * 100) : 0;
+            return `<div class="kv sub"><span>${t.label}</span><span>${cnt} (${tPct}%)</span></div>`;
+          }).join("");
           sections.push(`
             <div class="stat-section-gap">
-              <div class="kv main"><span>${sp.toMetricLabel}</span><span>${tos.length}</span></div>
+              <div class="kv main"><span>${sp.toMetricLabel}</span><span>${toTotal}</span></div>
               ${toSubRows}
             </div>
           `);
+          sParts.push(`Fehler: ${toTotal}`);
         }
 
         if (hasReb) {
@@ -1640,13 +1653,15 @@
               <div class="kv sub"><span>Defensiv-Rebounds</span><span>${rd}</span></div>
             </div>
           `);
+          sParts.push(`REB ${ro + rd} (${ro}/${rd})`);
         }
+
+        summaryParts.push(`${col.label}: ${sParts.join(" · ")}`);
 
         const panel = document.createElement("div");
         panel.className = "stat-panel";
         panel.innerHTML = `
-          <div class="stat-head"><span style="color:${col.text}">${col.label}</span><span>${list.length} Einträge</span></div>
-          ${hasShot && hasTo ? `<div class="ratio-track"><div style="width:${sPct}%;background:var(--hit)"></div><div style="width:${totalShotTo ? 100 - sPct : 0}%;background:var(--warn)"></div></div>` : ""}
+          <div class="stat-head"><span style="color:${col.text}">${col.label}</span></div>
           ${sections.join("")}
         `;
         grid.appendChild(panel);
