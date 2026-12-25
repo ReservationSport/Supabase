@@ -489,6 +489,7 @@
 
     .to-pane { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: 100%; }
     .to-pane.cols-2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .to-pane.cols-3-rows-2 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
     .reb-pane { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 100%; }
     .reb-num { font-size: 28px; font-weight: 800; color: #fff; }
 
@@ -578,6 +579,7 @@
 
     @media (max-width: 720px) {
       .sport-grid, .coach-groups, .stats-grid, .award-grid, .bento { grid-template-columns: 1fr; }
+      .to-pane.cols-3-rows-2 { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
       .scout-row { grid-template-columns: 1fr repeat(3, 1fr); }
       .scout-row > div:first-child { grid-column: 1 / -1; }
     }
@@ -953,7 +955,7 @@
 
     const MIN_REPORTER_CATEGORIES = 4;
     const MAX_TEAM_COLORS = 4;
-    const STORAGE_KEY = "courtside_view_v28";
+    const STORAGE_KEY = "courtside_view_v29";
 
     const REPORTER_TOP_6 = [
       { id: "decision", title: "Entscheidende Szene" },
@@ -1071,9 +1073,16 @@
       volleyball: {
         id: "volleyball", name: "Volleyball",
         analystCategories: [{ id: "to", label: "Fehler (Punkte für den Gegner)" }, { id: "shot", label: "Spielaufbau vs. Gratis-Ball" }],
-        shotMetricLabel: "Rückgaben übers Netz", toMetricLabel: "Eigenfehler", hit: "Spielaufbau", miss: "Gratis-Ball", missTone: "neutral", toCols: 2,
+        shotMetricLabel: "Rückgaben übers Netz", toMetricLabel: "Eigenfehler", hit: "Spielaufbau", miss: "Gratis-Ball", missTone: "neutral", toCols: 6,
         zones: [],
-        turnovers: [{ id: "net_out", label: "Netz / Aus" }, { id: "receive_err", label: "Annahme / Zuspiel" }, { id: "serve_err", label: "Service-Fehler" }, { id: "tech_foul", label: "Regel / 4x" }],
+        turnovers: [
+          { id: "serve_err", label: "Service-Fehler" },
+          { id: "receive_err", label: "Annahme / Aufbau" },
+          { id: "attack_err", label: "Angriff Aus / Netz" },
+          { id: "tech_err", label: "Technik / Ball" },
+          { id: "net_line", label: "Netz / Linie / Block" },
+          { id: "misc_err", label: "Absprache / Sonst." }
+        ],
         coachFoci: ["Immer laut «Ja!» rufen, bevor der Ball gespielt wird!", "Sauber zu dritt aufbauen (Annahme – Pass – Angriff)!", "Service sicher ins Feld bringen – keine Geschenke!", "In der Verteidigung tief stehen und wach bleiben!", "Manchette und oberes Zuspiel sauber und kontrolliert spielen!", "Nach jedem Punkt kurz abklatschen und weitermachen!", "Nicht ins Netz greifen!", "Leere Lücken im gegnerischen Feld anspielen!"],
         scoutFoci: [
           { id: "vb_serve", label: "Aufschlag", plural: "Aufschläge", title: "Aufschlag — wird sicher ins Feld gespielt", tip: "Ruhig ansetzen und kontrolliert ins Feld bringen." },
@@ -1546,7 +1555,9 @@
           });
         }
       } else if (cat === "to") {
-        toPane.classList.toggle("cols-2", sp.toCols === 2); toPane.innerHTML = "";
+        toPane.classList.toggle("cols-2", sp.toCols === 2);
+        toPane.classList.toggle("cols-3-rows-2", sp.toCols === 6);
+        toPane.innerHTML = "";
         sp.turnovers.forEach((t) => {
           const cnt = teamEv.filter((e) => e.type === "to" && e.toId === t.id).length;
           const b = document.createElement("button"); b.type = "button"; b.className = "big-tap tap-neutral";
